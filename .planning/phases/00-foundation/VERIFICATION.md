@@ -1,5 +1,8 @@
 # Verificação da Fase 00 — 2026-11-29
 
+> Registro do baseline inicial. A remediação posterior e os resultados atuais estão em [REMEDIATION.md](REMEDIATION.md). As 26 ocorrências abaixo são históricas.
+
+
 ## Estado e escopo
 
 Fase 00 retomada no ambiente local/Work; o bloqueio anterior de DNS foi superado.

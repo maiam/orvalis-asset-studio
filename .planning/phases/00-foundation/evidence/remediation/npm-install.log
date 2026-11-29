@@ -1,0 +1,16 @@
+
+> piskel@0.15.2-SNAPSHOT prepare
+> husky
+
+
+added 9 packages, removed 181 packages, changed 31 packages, and audited 153 packages in 18s
+
+36 packages are looking for funding
+  run `npm fund` for details
+
+1 critical severity vulnerability
+
+To address all issues, run:
+  npm audit fix
+
+Run `npm audit` for details.

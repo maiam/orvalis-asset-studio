@@ -1,0 +1,15 @@
+gif.js v0.1.6 fe18289fa675333d36ba4cd9f86a56ffc20c3c5a
+gif.js v0.1.6 README contains full 2013 Johan Nordberg MIT license.
+libgif license commit 8f57a8d0ebf6f815b42faa6291a5ea3f98698fb7
+libgif license predates Piskel import a59bfcab (2014-04-12).
+libgif comparison source 54c543b360ec41636633bc09a5c5d500ccc05d43
+Piskel files are modified derivatives, not byte-identical upstream distributions.
+canvas-toBlob: no implementation/reference in src; README credit preserved.
+Noun undo #10033 author Kyle Levi Fox confirmed: https://thenounproject.com/icon/undo-10033/
+Noun sheep #8389 author Unrecognized MJ confirmed: https://thenounproject.com/icon/sheep-8389/
+Current platform terms: https://thenounproject.com/legal/creator-terms/icons/
+Original downloaded license files declare CC Attribution without version; no paid exemption assumed.
+Folder by Simple Icons: original source ID / asset provenance still unconfirmed.
+Folder working SVG found: misc/icons/source/settings-open-folder-white.svg.
+History: a96bc0c7 (retina icons). Its RDF metadata contains no creator, rights or license link.
+This internal SVG does not establish the external Noun Project source ID or grant.

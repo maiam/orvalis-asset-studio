@@ -14,3 +14,8 @@ Changes from the baseline: GSD documentation, publication safeguards, test exit 
 handling and CI targeting main. See .planning/phases/00-foundation/VERIFICATION.md.
 No upstream NOTICE file exists at this baseline. Third-party notices remain in their
 original source locations; see THIRD_PARTY_NOTICES.md for the audit and open gaps.
+
+Foundation remediation updates build tools and jQuery/UI, adds an independently
+checked local PNG compositor, ships third-party license texts and preserves
+legacy UI behavior. The imported baseline remains unchanged in history; see
+.planning/phases/00-foundation/REMEDIATION.md for changes, checks and open provenance.

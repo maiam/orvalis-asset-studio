@@ -27,3 +27,11 @@ comparação visual de referência é válida no container Linux fixado pelo ups
 Empacotamento e distribuição desktop não foram executados nem aprovados.
 A proposta de biblioteca/presets/procedural/voxel/IA continua sendo roadmap;
 contratos desses módulos não foram implementados ou aprovados nesta fase.
+
+## Remediação da Fase 00
+
+Build usa Vite 8.4.0, compositor PNG local e verificador independente de RGBA/CSS.
+As cópias de jQuery 3.7.1 e UI 1.14.2 (custom Sortable) são geradas dos pacotes
+fixados no lock. A máscara externa dos frames recorta os avisos e não é rolável;
+a lista interna continua responsável pela rolagem. Licenças/atribuições acompanham
+o produto gerado. Ver phases/00-foundation/REMEDIATION.md.

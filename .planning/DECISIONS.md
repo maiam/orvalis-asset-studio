@@ -26,5 +26,11 @@
 - ADR-014: jQuery 3.7.1 e UI 1.14.2 custom Sortable fixados no npm/lock; gerar as
   cópias vendorizadas de forma reproduzível e incluir seus textos MIT no build.
 - ADR-015: npm audit passa a ser obrigatório na CI. Sem npm publish ou releases.
-- ADR-016: usuário não dispõe da origem do Folder by Simple Icons. Preservar
-  créditos e registrar a pendência; não presumir licença ou aprovação de release.
+- ADR-016: não há fonte externa identificada para Folder by Simple Icons nos
+  registros disponíveis. Preservar créditos e registrar a pendência de liberação.
+
+- ADR-017: preservar a interface de referência após atualizar jQuery, usando HTML
+  válido no Spectrum, tolerância por ponteiro na paleta e recorte não rolável na
+  máscara externa dos frames. Rolagem real permanece na lista interna.
+- ADR-018: comparar os 79 testes visuais três vezes, sem retries, no container
+  upstream fixado. Não regenerar snapshots para aceitar regressões.

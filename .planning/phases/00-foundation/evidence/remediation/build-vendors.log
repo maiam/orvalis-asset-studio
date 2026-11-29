@@ -1,0 +1,5 @@
+
+> piskel@0.15.2-SNAPSHOT build:vendors
+> node scripts/vendor-jquery.js
+
+Vendored jquery@3.7.1 and jquery-ui@1.14.2 modules: version.js, disable-selection.js, unique-id.js, keycode.js, widget.js, widgets/mouse.js, data.js, scroll-parent.js, widgets/sortable.js

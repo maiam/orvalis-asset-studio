@@ -1,0 +1,5 @@
+
+> piskel@0.15.2-SNAPSHOT check:sprites
+> node scripts/check-sprites.js
+
+PASS: 74 icons, all RGBA pixels and CSS coordinates, normal and retina.

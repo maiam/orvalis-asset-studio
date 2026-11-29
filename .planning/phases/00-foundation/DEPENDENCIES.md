@@ -1,5 +1,8 @@
 # Auditoria de dependências — 2026-11-29
 
+> Registro do baseline inicial. A remediação posterior e os resultados atuais estão em [REMEDIATION.md](REMEDIATION.md). As 26 ocorrências abaixo são históricas.
+
+
 Baseline preservado: 13ada0e22d71712cd5b06586c9a13a48a389689e.
 `npm ci` instalou 370 pacotes pelo package-lock.json importado, sem alterar suas
 versões. Ambiente local: Node 23.7.0 / npm 11.5.2; CI configurada para Node 22.

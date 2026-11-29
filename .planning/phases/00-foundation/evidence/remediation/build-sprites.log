@@ -1,0 +1,9 @@
+
+> piskel@0.15.2-SNAPSHOT build:sprites
+> node scripts/sprite.js
+
+Generating sprites...
+  Created src/img/icons.png (37 icons)
+  Created src/img/icons@2x.png (37 icons)
+  Created src/css/icons.css
+Sprites generated successfully.

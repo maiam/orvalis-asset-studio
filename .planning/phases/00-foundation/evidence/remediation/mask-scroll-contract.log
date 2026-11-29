@@ -1,0 +1,3 @@
+Non-overflow mask first; then 13 frames to verify real inner scrolling.
+{"legacyMaskScrollTop": 20, "clippedMaskScrollTop": 0, "innerScrollerScrollTop": 40}
+PASS
