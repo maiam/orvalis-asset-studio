@@ -1,5 +1,5 @@
 import type { EventArgs, EventName, PublishArgs } from "@/Events";
-import type { JQueryEvent } from "./jquery-1.8.0";
+import type { JQueryEvent } from "./jquery-3.7.1";
 
 export type PubSub = {
   subscribe<E extends EventName>(

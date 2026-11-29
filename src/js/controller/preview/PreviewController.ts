@@ -1,6 +1,6 @@
 import { Constants } from "@/Constants";
 import { Events } from "@/Events";
-import type { JQueryEvent } from "@/lib/jquery-1.8.0";
+import type { JQueryEvent } from "@/lib/jquery-3.7.1";
 import { BackgroundImageFrameRenderer } from "@/rendering/frame/BackgroundImageFrameRenderer";
 import { Dom } from "@/utils/Dom";
 import { LayerUtils } from "@/utils/LayerUtils";

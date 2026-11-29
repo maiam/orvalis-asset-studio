@@ -2,7 +2,7 @@ import { Constants } from "@/Constants";
 import { Events } from "@/Events";
 import { app } from "@/app";
 import type { PublicPiskelController } from "@/controller/piskel/PublicPiskelController";
-import type { JQueryEvent } from "@/lib/jquery-1.8.0";
+import type { JQueryEvent } from "@/lib/jquery-3.7.1";
 import type { Frame } from "@/model/Frame";
 import { HistoryService } from "@/service/HistoryService";
 import { Shortcuts } from "@/service/keyboard/Shortcuts";

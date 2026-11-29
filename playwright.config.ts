@@ -51,6 +51,8 @@ export default defineConfig({
   // Run a local server before starting the tests
   webServer: {
     command: 'npm run start:test',
+    // Cold local builds can exceed Playwright's default 60s.
+    timeout: 180000,
     url: baseUrl,
     reuseExistingServer: true,
     stdout: 'ignore',

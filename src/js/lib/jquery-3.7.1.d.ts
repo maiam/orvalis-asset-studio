@@ -1,5 +1,5 @@
 import type { BootstrapMethods } from "./bootstrap/bootstrap";
-import type { JQueryUiMethods } from "./jquery-ui-1.10.3.custom";
+import type { JQueryUiMethods } from "./jquery-ui-1.14.2.custom";
 import type { PubSub } from "./pubsub";
 import type { SpectrumMethods } from "./spectrum/spectrum";
 

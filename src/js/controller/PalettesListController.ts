@@ -1,7 +1,7 @@
 import { Constants } from "@/Constants";
 import { Events } from "@/Events";
 import { app } from "@/app";
-import type { JQueryEvent } from "@/lib/jquery-1.8.0";
+import type { JQueryEvent } from "@/lib/jquery-3.7.1";
 import type { CurrentColorsService } from "@/service/CurrentColorsService";
 import { Shortcuts } from "@/service/keyboard/Shortcuts";
 import type {

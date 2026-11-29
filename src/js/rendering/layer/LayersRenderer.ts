@@ -1,6 +1,6 @@
 import { Events, type UserSettingValue } from "@/Events";
 import type { PublicPiskelController } from "@/controller/piskel/PublicPiskelController";
-import type { JQueryEvent } from "@/lib/jquery-1.8.0";
+import type { JQueryEvent } from "@/lib/jquery-3.7.1";
 import { LayerUtils } from "@/utils/LayerUtils";
 import { UserSettings } from "@/utils/UserSettings";
 import { CompositeRenderer } from "@/rendering/CompositeRenderer";

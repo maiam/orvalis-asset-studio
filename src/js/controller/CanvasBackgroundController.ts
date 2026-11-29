@@ -1,5 +1,5 @@
 import { Events, type UserSettingValue } from "@/Events";
-import type { JQueryEvent } from "@/lib/jquery-1.8.0";
+import type { JQueryEvent } from "@/lib/jquery-3.7.1";
 import { UserSettings } from "@/utils/UserSettings";
 
 export class CanvasBackgroundController {

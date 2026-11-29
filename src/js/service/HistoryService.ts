@@ -2,7 +2,7 @@ import { Events, type SaveStateInfo } from "@/Events";
 import { app } from "@/app";
 import type { PiskelController } from "@/controller/piskel/PiskelController";
 import type { PublicPiskelController } from "@/controller/piskel/PublicPiskelController";
-import type { JQueryEvent } from "@/lib/jquery-1.8.0";
+import type { JQueryEvent } from "@/lib/jquery-3.7.1";
 import type { Piskel } from "@/model/Piskel";
 import { Uuid } from "@/utils/Uuid";
 import { assertInitialized } from "@/utils/core";

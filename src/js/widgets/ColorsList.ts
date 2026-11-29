@@ -1,4 +1,4 @@
-import type { SortableUi } from "@/lib/jquery-ui-1.10.3.custom";
+import type { SortableUi } from "@/lib/jquery-ui-1.14.2.custom";
 import type { TinyColor } from "@/lib/spectrum/spectrum";
 import { Palette } from "@/model/Palette";
 import { Dom } from "@/utils/Dom";

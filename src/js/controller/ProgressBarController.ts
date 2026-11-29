@@ -1,5 +1,5 @@
 import { Events, type ProgressInfo, type ProgressUpdate } from "@/Events";
-import type { JQueryEvent } from "@/lib/jquery-1.8.0";
+import type { JQueryEvent } from "@/lib/jquery-3.7.1";
 import { Dom } from "@/utils/Dom";
 import { Template } from "@/utils/Template";
 import { assertInitialized } from "@/utils/core";

@@ -1,7 +1,7 @@
 import { Constants } from "@/Constants";
 import { Events } from "@/Events";
 import type { PublicPiskelController } from "@/controller/piskel/PublicPiskelController";
-import type { JQueryEvent } from "@/lib/jquery-1.8.0";
+import type { JQueryEvent } from "@/lib/jquery-3.7.1";
 import type { Frame } from "@/model/Frame";
 import { Layer } from "@/model/Layer";
 import { Piskel } from "@/model/Piskel";

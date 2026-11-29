@@ -1,6 +1,6 @@
 import { type DialogShowInfo, Events } from "@/Events";
 import { app } from "@/app";
-import type { JQueryEvent } from "@/lib/jquery-1.8.0";
+import type { JQueryEvent } from "@/lib/jquery-3.7.1";
 import type { Shortcut } from "@/service/keyboard/Shortcut";
 import { Shortcuts } from "@/service/keyboard/Shortcuts";
 import { Dom } from "@/utils/Dom";

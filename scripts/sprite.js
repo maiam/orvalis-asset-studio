@@ -7,9 +7,8 @@
  * Output: src/img/icons.png, src/img/icons@2x.png, src/css/icons.css
  */
 
-const Spritesmith = require('spritesmith');
+const { PNG } = require('pngjs');
 const templater = require('spritesheet-templates');
-const glob = require('path');
 const fs = require('fs');
 const path = require('path');
 
@@ -41,13 +40,70 @@ function getSpriteName(filePath) {
   return parsed.name.replace(/@2x$/, '');
 }
 
-function runSpritesmith(files) {
-  return new Promise((resolve, reject) => {
-    Spritesmith.run({ src: files }, (err, result) => {
-      if (err) reject(err);
-      else resolve(result);
-    });
+// Pack local PNGs only. The old spritesmith chain pulled in request/get-pixels
+// (including network decoders) although this build only accepts local PNG files.
+function packSprites(files, normalLayout) {
+  const images = files.map(file => {
+    const bytes = fs.readFileSync(file);
+    // Three upstream PNGs have bytes after IEND. Keep the originals untouched
+    // and decode only their PNG stream; pngjs still validates chunk CRCs.
+    let offset = 8;
+    while (offset + 12 <= bytes.length) {
+      const size = bytes.readUInt32BE(offset);
+      const end = offset + size + 12;
+      if (end > bytes.length) break;
+      if (bytes.toString('ascii', offset + 4, offset + 8) === 'IEND') {
+        return { file, png: PNG.sync.read(bytes.subarray(0, end)) };
+      }
+      offset = end;
+    }
+    throw new Error('Missing PNG IEND: ' + file);
   });
+  const coordinates = {};
+  let width = 0;
+  let height = 0;
+  if (normalLayout) {
+    width = normalLayout.properties.width * 2;
+    height = normalLayout.properties.height * 2;
+    const byName = new Map(Object.entries(normalLayout.coordinates).map(
+      ([file, rect]) => [getSpriteName(file), rect]
+    ));
+    if (images.length !== byName.size) throw new Error('Retina icon set must match normal icons');
+    for (const { file, png } of images) {
+      const rect = byName.get(getSpriteName(file));
+      if (!rect || png.width !== rect.width * 2 || png.height !== rect.height * 2) {
+        throw new Error('Retina dimensions do not match: ' + file);
+      }
+      coordinates[file] = { x: rect.x * 2, y: rect.y * 2, width: png.width, height: png.height };
+    }
+  } else {
+    const rowLimit = Math.max(256, ...images.map(({ png }) => png.width));
+    let x = 0;
+    let y = 0;
+    let rowHeight = 0;
+    for (const { file, png } of images) {
+      if (x + png.width > rowLimit) {
+        x = 0;
+        y += rowHeight;
+        rowHeight = 0;
+      }
+      coordinates[file] = { x, y, width: png.width, height: png.height };
+      width = Math.max(width, x + png.width);
+      rowHeight = Math.max(rowHeight, png.height);
+      x += png.width;
+    }
+    height = y + rowHeight;
+  }
+  const atlas = new PNG({ width, height });
+  atlas.data.fill(0);
+  for (const { file, png } of images) {
+    const { x, y } = coordinates[file];
+    for (let row = 0; row < png.height; row++) {
+      png.data.copy(atlas.data, ((y + row) * width + x) * 4,
+        row * png.width * 4, (row + 1) * png.width * 4);
+    }
+  }
+  return { coordinates, properties: { width, height }, image: PNG.sync.write(atlas) };
 }
 
 async function main() {
@@ -64,14 +120,14 @@ async function main() {
   }
 
   // Generate 1x spritesheet
-  const normalResult = await runSpritesmith(normalFiles);
+  const normalResult = packSprites(normalFiles);
   fs.writeFileSync(OUTPUT_IMAGE, normalResult.image);
   console.log(`  Created ${path.relative(ROOT, OUTPUT_IMAGE)} (${normalFiles.length} icons)`);
 
   // Generate 2x retina spritesheet
   let retinaResult = null;
   if (retinaFiles.length > 0) {
-    retinaResult = await runSpritesmith(retinaFiles);
+    retinaResult = packSprites(retinaFiles, normalResult);
     fs.writeFileSync(OUTPUT_RETINA, retinaResult.image);
     console.log(`  Created ${path.relative(ROOT, OUTPUT_RETINA)} (${retinaFiles.length} icons)`);
   }

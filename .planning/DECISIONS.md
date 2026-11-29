@@ -17,3 +17,14 @@
   do npm audit e lacunas de licenças são pendências explícitas, sem aceite de release.
 - ADR-011: CI em main e PRs, Node 22, conteúdo somente leitura, lint/build/spec-check,
   testes unitários/integração em Linux/macOS e visual no container upstream fixado.
+
+
+- ADR-012 (2026-11-29): após baseline verificado, corrigir a árvore de ferramentas
+  dentro da Fase 00. O baseline importado permanece imutável no histórico.
+- ADR-013: usar compositor local PNG com verificador independente de pixels; remover
+  spritesmith/request e rmdir, mantendo as imagens originais intactas.
+- ADR-014: jQuery 3.7.1 e UI 1.14.2 custom Sortable fixados no npm/lock; gerar as
+  cópias vendorizadas de forma reproduzível e incluir seus textos MIT no build.
+- ADR-015: npm audit passa a ser obrigatório na CI. Sem npm publish ou releases.
+- ADR-016: usuário não dispõe da origem do Folder by Simple Icons. Preservar
+  créditos e registrar a pendência; não presumir licença ou aprovação de release.

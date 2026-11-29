@@ -1,4 +1,4 @@
-import type { JQueryCollection } from "./jquery-1.8.0";
+import type { JQueryCollection } from "./jquery-3.7.1";
 
 export type SortableUi = { item: { get(index: number): HTMLElement } };
 

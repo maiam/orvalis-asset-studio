@@ -18,10 +18,17 @@ Fase 01 não iniciada. Release v0.1.0 não aprovado e não publicado.
 - Evidências: phases/00-foundation/VERIFICATION.md e evidence/ci-run.json.
 - Publicação npm automática removida; pacote privado; workflows sem push automático.
 
-Pendências de aprovação: 26 vulnerabilidades na árvore npm (7 críticas, 7 altas,
-12 moderadas) e confirmação de textos/proveniência de algumas licenças de terceiros.
-Ver phases/00-foundation/DEPENDENCIES.md e THIRD_PARTY_NOTICES.md.
+## Remediação em andamento — 2026-11-29
 
-Próxima ação: tratar as pendências de segurança/licenças da Fase 00 e a lentidão
-de inicialização local, repetir verificações afetadas e revisar antes de propor
-aprovação. Não avançar à Fase 01.
+As 26 ocorrências npm foram tratadas: audit atualizado retorna zero. Removidos
+spritesmith e rmdir; atualizados Vite, adm-zip, nw-builder e transitivas compatíveis.
+Novo compositor PNG verifica os pixels dos 74 ícones e suas coordenadas CSS.
+Varredura adicional encontrou jQuery 1.8.0 e alertas por versão do UI custom;
+substituídos por jQuery 3.7.1 e UI 1.14.2 (Sortable e dependências necessárias).
+
+Licenças MIT de gif.js/libgif e aviso NeuQuant recuperados e incluídos no build,
+com atribuições preservadas. Origem exata do ícone Folder by Simple Icons ainda
+não confirmada; nenhuma licença paga ou versão histórica foi presumida.
+
+Validação final das correções em andamento; ver phases/00-foundation/REMEDIATION.md.
+Fase 01 não iniciada. Sem pacote, tag ou release aprovado/publicado.

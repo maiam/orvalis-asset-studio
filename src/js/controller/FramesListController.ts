@@ -1,7 +1,7 @@
 import { Constants } from "@/Constants";
 import { Events } from "@/Events";
-import type { JQueryEvent } from "@/lib/jquery-1.8.0";
-import type { SortableUi } from "@/lib/jquery-ui-1.10.3.custom";
+import type { JQueryEvent } from "@/lib/jquery-3.7.1";
+import type { SortableUi } from "@/lib/jquery-ui-1.14.2.custom";
 import type { Frame } from "@/model/Frame";
 import { CachedFrameProcessor } from "@/model/frame/CachedFrameProcessor";
 import type { RenderedFrame } from "@/model/frame/RenderedFrame";

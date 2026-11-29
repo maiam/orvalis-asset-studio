@@ -2,7 +2,7 @@ import { Dom } from "@/utils/Dom";
 import { Constants } from "@/Constants";
 import { Events } from "@/Events";
 import { app } from "@/app";
-import type { JQueryEvent } from "@/lib/jquery-1.8.0";
+import type { JQueryEvent } from "@/lib/jquery-3.7.1";
 import type { Frame } from "@/model/Frame";
 import type { RenderedFrame } from "@/model/frame/RenderedFrame";
 import { CanvasUtils } from "@/utils/CanvasUtils";

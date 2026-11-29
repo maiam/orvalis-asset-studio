@@ -1,6 +1,6 @@
 import { Events } from "@/Events";
 import { app } from "@/app";
-import type { JQueryEvent } from "@/lib/jquery-1.8.0";
+import type { JQueryEvent } from "@/lib/jquery-3.7.1";
 import { ToolIconBuilder } from "@/tools/ToolIconBuilder";
 import type { BaseTool } from "@/tools/drawing/BaseTool";
 import { Circle } from "@/tools/drawing/Circle";

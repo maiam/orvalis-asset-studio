@@ -1,6 +1,6 @@
 import { Constants } from "@/Constants";
 import { Events } from "@/Events";
-import type { JQueryEvent } from "@/lib/jquery-1.8.0";
+import type { JQueryEvent } from "@/lib/jquery-3.7.1";
 
 export class SelectedColorsService {
   primaryColor_: string;

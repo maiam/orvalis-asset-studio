@@ -102,6 +102,20 @@ function bundleClassic({ rootDir, version }) {
         source: result.map
       });
 
+      // Ship full license texts and attribution alongside both JS bundles.
+      const licenseFiles = [
+        path.resolve(rootDir, 'LICENSE'),
+        path.resolve(rootDir, 'THIRD_PARTY_NOTICES.md'),
+        ...walkDir(path.resolve(rootDir, 'licenses'))
+      ];
+      for (const fullPath of licenseFiles) {
+        this.emitFile({
+          type: 'asset',
+          fileName: path.relative(rootDir, fullPath).split(path.sep).join('/'),
+          source: fs.readFileSync(fullPath)
+        });
+      }
+
       // Static assets. CSS url() references may already have emitted some.
       const staticFiles = [
         path.resolve(srcDir, 'logo.png'),

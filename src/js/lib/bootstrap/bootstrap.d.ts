@@ -1,4 +1,4 @@
-import type { JQueryCollection } from "@/lib/jquery-1.8.0";
+import type { JQueryCollection } from "@/lib/jquery-3.7.1";
 
 export type BootstrapMethods = {
   tooltip(options: { selector: string }): JQueryCollection;

@@ -1,7 +1,6 @@
 /**
  * DEPRECATED: copies the build to the legacy piskel-website project (App Engine).
  */
-const rmdir = require('rmdir');
 const path = require('path');
 const fs = require('fs');
 const fse = require('fs-extra');
@@ -53,8 +52,9 @@ function onCopyNewPartial(err) {
   }
 
   console.log('Main partial copied...');
-  rmdir(
+  fs.rm(
     path.resolve(PISKELAPP_PATH, "static/editor/piskelapp-partials/"),
+    { recursive: true, force: true },
     onDeleteTempPartial
   );
 }

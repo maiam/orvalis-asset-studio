@@ -1,6 +1,6 @@
 import { Events } from "@/Events";
 import { app } from "@/app";
-import type { JQueryEvent } from "@/lib/jquery-1.8.0";
+import type { JQueryEvent } from "@/lib/jquery-3.7.1";
 import { Dom } from "@/utils/Dom";
 import { assertInitialized } from "@/utils/core";
 import type { PublicPiskelController } from "./piskel/PublicPiskelController";
