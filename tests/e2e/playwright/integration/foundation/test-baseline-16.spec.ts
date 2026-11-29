@@ -3,7 +3,7 @@ import {
   openEditor, resizeSprite, assertSpriteSize, clickTool, setPrimaryColor,
   drawAtPixel, assertColorRows, undo, redo, getAddLayerButton, getLayerItems,
   getAddFrameButton, assertFrameCount, downloadPiskelFile, importPiskelFile,
-  openExportSettingsPanel, downloadPngExport, selectExportTab, testId,
+  openExportSettingsPanel, downloadPngExport, selectExportTab, testId, wait,
 } from '../../testutils';
 
 test('Fase 00: 16x16 drawing, history, layers, frames and file reopening', {
@@ -19,6 +19,8 @@ test('Fase 00: 16x16 drawing, history, layers, frames and file reopening', {
   await assertColorRows(page, red);
   await undo(page);
   await assertColorRows(page, empty);
+  // Upstream ignores successive undo/redo shortcuts within 50ms.
+  await wait(100);
   await redo(page);
   await assertColorRows(page, red);
   await getAddLayerButton(page).click();
