@@ -39,7 +39,8 @@ export class ColorsList {
     $(container).sortable({
       placeholder: "colors-list-drop-proxy",
       update: this.onColorDrop_.bind(this),
-      items: ".create-palette-color"
+      items: ".create-palette-color",
+      tolerance: "pointer"
     });
 
     EventUtils.addEventListener(

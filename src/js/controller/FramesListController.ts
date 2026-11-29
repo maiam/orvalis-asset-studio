@@ -304,8 +304,6 @@ export class FramesListController {
       stop: this.onSortableStop_.bind(this),
       items: ".preview-tile",
       axis: "y",
-      // Keep the frame column stationary during drag, as in the baseline.
-      scroll: false,
       tolerance: "pointer"
     });
     $(this.previewList).disableSelection();
