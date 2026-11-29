@@ -8,6 +8,7 @@ export type SortableOptions = {
   items?: string;
   tolerance?: string;
   axis?: string;
+  scroll?: boolean;
   update?: (event: Event, ui: SortableUi) => void;
   stop?: (event: Event, ui: SortableUi) => void;
   start?: (event: Event, ui: SortableUi) => void;
