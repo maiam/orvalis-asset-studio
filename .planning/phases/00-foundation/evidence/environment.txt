@@ -1,0 +1,5 @@
+Local: macOS arm64
+Node: v23.7.0
+npm: 11.5.2
+Git: 2.54.0 (Apple Git-157)
+CI: Node 22, Linux/macOS, Playwright v1.61.1-noble for visual comparisons

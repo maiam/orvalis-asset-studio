@@ -1,0 +1,190 @@
+
+> piskel@0.15.2-SNAPSHOT lint
+> biome check src/ tests/unit-tests/ && tsc --noEmit && node scripts/check-forbidden-patterns.js
+
+tests/unit-tests/rendering/OnionSkinRendererTest.ts:13:9 lint/correctness/noUnusedVariables  FIXABLE  ━━━━━━━━━━
+
+  ! This variable WHITE is unused.
+  
+    11 │ describe("Onion Skin Renderer test", function () {
+    12 │   const BLACK = "#000000";
+  > 13 │   const WHITE = "#ffffff";
+       │         ^^^^^
+    14 │   const TRANS = Constants.TRANSPARENT_COLOR;
+    15 │ 
+  
+  i Unused variables are often the result of typos, incomplete refactors, or other sources of bugs.
+  
+  i Unsafe fix: If this is intentional, prepend WHITE with an underscore.
+  
+     11  11 │   describe("Onion Skin Renderer test", function () {
+     12  12 │     const BLACK = "#000000";
+     13     │ - ··const·WHITE·=·"#ffffff";
+         13 │ + ··const·_WHITE·=·"#ffffff";
+     14  14 │     const TRANS = Constants.TRANSPARENT_COLOR;
+     15  15 │   
+  
+
+tests/unit-tests/service/keyboard/ShortcutServiceTest.ts:52:9 lint/correctness/noUnusedVariables  FIXABLE  ━━━━━━━━━━
+
+  ! This variable setTargetName is unused.
+  
+    50 │   };
+    51 │ 
+  > 52 │   const setTargetName = function (
+       │         ^^^^^^^^^^^^^
+    53 │     evt: { target: { nodeName: string } },
+    54 │     targetName: string
+  
+  i Unused variables are often the result of typos, incomplete refactors, or other sources of bugs.
+  
+  i Unsafe fix: If this is intentional, prepend setTargetName with an underscore.
+  
+     50  50 │     };
+     51  51 │   
+     52     │ - ··const·setTargetName·=·function·(
+         52 │ + ··const·_setTargetName·=·function·(
+     53  53 │       evt: { target: { nodeName: string } },
+     54  54 │       targetName: string
+  
+
+tests/unit-tests/service/keyboard/ShortcutServiceTest.ts:263:11 lint/correctness/noUnusedVariables  FIXABLE  ━━━━━━━━━━
+
+  ! This variable callbackCalled is unused.
+  
+    261 │   it("supports meta modifiers", function () {
+    262 │     console.log("[ShortcutService] triggers shortcut");
+  > 263 │     const callbackCalled = false;
+        │           ^^^^^^^^^^^^^^
+    264 │ 
+    265 │     console.log(
+  
+  i Unused variables are often the result of typos, incomplete refactors, or other sources of bugs.
+  
+  i Unsafe fix: If this is intentional, prepend callbackCalled with an underscore.
+  
+    261 261 │     it("supports meta modifiers", function () {
+    262 262 │       console.log("[ShortcutService] triggers shortcut");
+    263     │ - ····const·callbackCalled·=·false;
+        263 │ + ····const·_callbackCalled·=·false;
+    264 264 │   
+    265 265 │       console.log(
+  
+
+tests/unit-tests/utils/FrameUtilsTest.ts:52:9 lint/correctness/noUnusedVariables  FIXABLE  ━━━━━━━━━━
+
+  ! This variable checkPixelsColor is unused.
+  
+    50 │   });
+    51 │ 
+  > 52 │   const checkPixelsColor = function (
+       │         ^^^^^^^^^^^^^^^^
+    53 │     frame: Frame,
+    54 │     pixels: number[][],
+  
+  i Unused variables are often the result of typos, incomplete refactors, or other sources of bugs.
+  
+  i Unsafe fix: If this is intentional, prepend checkPixelsColor with an underscore.
+  
+     50  50 │     });
+     51  51 │   
+     52     │ - ··const·checkPixelsColor·=·function·(
+         52 │ + ··const·_checkPixelsColor·=·function·(
+     53  53 │       frame: Frame,
+     54  54 │       pixels: number[][],
+  
+
+tests/unit-tests/utils/LayerUtilsTest.ts:79:11 lint/correctness/noUnusedVariables  FIXABLE  ━━━━━━━━━━
+
+  ! This variable clonedFrame is unused.
+  
+    77 │     // then
+    78 │     const clone = LayerUtils.clone(layer);
+  > 79 │     const clonedFrame = clone.getFrameAt(0);
+       │           ^^^^^^^^^^^
+    80 │ 
+    81 │     // verify
+  
+  i Unused variables are often the result of typos, incomplete refactors, or other sources of bugs.
+  
+  i Unsafe fix: If this is intentional, prepend clonedFrame with an underscore.
+  
+    77 77 │       // then
+    78 78 │       const clone = LayerUtils.clone(layer);
+    79    │ - ····const·clonedFrame·=·clone.getFrameAt(0);
+       79 │ + ····const·_clonedFrame·=·clone.getFrameAt(0);
+    80 80 │   
+    81 81 │       // verify
+  
+
+tests/unit-tests/utils/MergeUtilsTest.ts:11:9 lint/correctness/noUnusedVariables  FIXABLE  ━━━━━━━━━━
+
+  ! This variable T is unused.
+  
+     9 │   const B = "#000000";
+    10 │   const R = "#ff0000";
+  > 11 │   const T = Constants.TRANSPARENT_COLOR;
+       │         ^
+    12 │ 
+    13 │   const createPiskelFromGrid = function (
+  
+  i Unused variables are often the result of typos, incomplete refactors, or other sources of bugs.
+  
+  i Unsafe fix: If this is intentional, prepend T with an underscore.
+  
+      9   9 │     const B = "#000000";
+     10  10 │     const R = "#ff0000";
+     11     │ - ··const·T·=·Constants.TRANSPARENT_COLOR;
+         11 │ + ··const·_T·=·Constants.TRANSPARENT_COLOR;
+     12  12 │   
+     13  13 │     const createPiskelFromGrid = function (
+  
+
+tests/unit-tests/utils/PixelUtilsTest.ts:22:9 lint/correctness/noUnusedVariables  FIXABLE  ━━━━━━━━━━
+
+  ! This variable logPixels is unused.
+  
+    20 │   };
+    21 │ 
+  > 22 │   const logPixels = function (pixels: PixelCoords[]) {
+       │         ^^^^^^^^^
+    23 │     const buffer: string[] = [];
+    24 │     pixels.forEach(function (p: PixelCoords) {
+  
+  i Unused variables are often the result of typos, incomplete refactors, or other sources of bugs.
+  
+  i Unsafe fix: If this is intentional, prepend logPixels with an underscore.
+  
+     20  20 │     };
+     21  21 │   
+     22     │ - ··const·logPixels·=·function·(pixels:·PixelCoords[])·{
+         22 │ + ··const·_logPixels·=·function·(pixels:·PixelCoords[])·{
+     23  23 │       const buffer: string[] = [];
+     24  24 │       pixels.forEach(function (p: PixelCoords) {
+  
+
+tests/unit-tests/utils/PixelUtilsTest_visit_connected.ts:12:5 lint/correctness/noUnusedVariables  FIXABLE  ━━━━━━━━━━
+
+  ! This variable R is unused.
+  
+    10 │   const transparent = Constants.TRANSPARENT_COLOR;
+    11 │   const B = black,
+  > 12 │     R = red,
+       │     ^
+    13 │     T = transparent;
+    14 │ 
+  
+  i Unused variables are often the result of typos, incomplete refactors, or other sources of bugs.
+  
+  i Unsafe fix: If this is intentional, prepend R with an underscore.
+  
+    10 10 │     const transparent = Constants.TRANSPARENT_COLOR;
+    11 11 │     const B = black,
+    12    │ - ····R·=·red,
+       12 │ + ····_R·=·red,
+    13 13 │       T = transparent;
+    14 14 │   
+  
+
+Checked 311 files in 288ms. No fixes applied.
+Found 8 warnings.

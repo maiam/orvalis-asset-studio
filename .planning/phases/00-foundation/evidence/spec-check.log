@@ -1,0 +1,5 @@
+
+> piskel@0.15.2-SNAPSHOT spec-check
+> node scripts/spec-check.js
+
+324 spec claims, 324 referenced by tests, 0 untested.

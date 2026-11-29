@@ -1,0 +1,8 @@
+unit=0, e2e=0: exit=0, expected=0
+unit=1, e2e=0: exit=1, expected=1
+unit=0, e2e=1: exit=1, expected=1
+unit=255, e2e=1: exit=1, expected=1
+npm test shell: unit=0, e2e=0: exit=0, expected=0
+npm test shell: unit=1, e2e=0: exit=1, expected=1
+npm test shell: unit=0, e2e=1: exit=1, expected=1
+npm test shell: unit=255, e2e=1: exit=255, expected=255

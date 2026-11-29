@@ -1,0 +1,23 @@
+$ git rev-parse --is-shallow-repository
+false
+exit=0
+
+$ git rev-list --count 13ada0e22d71712cd5b06586c9a13a48a389689e
+2090
+exit=0
+
+$ git log -1 --format=%H%n%P
+2e3dc4cc928a5fa5f2ac73065aaed6dfb258d59f
+bd191f42e5f5c429c0a3b5ef12fbc1cebdec6874
+exit=0
+
+$ git merge-base --is-ancestor c66a9ba HEAD
+exit=0
+
+$ git merge-base --is-ancestor 13ada0e HEAD
+exit=0
+
+$ git diff 13ada0e -- LICENSE README.md package-lock.json
+exit=0
+
+private=True; postversion absent=True

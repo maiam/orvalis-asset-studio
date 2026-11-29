@@ -6,3 +6,14 @@
 - ADR-004: armazenamento local primeiro; MVP v0.5.0.
 - ADR-005: repositório existente é público; visibilidade não foi alterada.
 - ADR-006: documentos GSD iniciais em commit independente; integrar posteriormente ao histórico upstream sem apagar commits.
+
+- ADR-007 (2026-11-29): merge de históricos não relacionados com pais c66a9ba e
+  13ada0e; push fast-forward em main; sem rebase, force push ou tags de release.
+- ADR-008: private=true e remoção de postversion impedem publicação npm automática;
+  workflow manual de baselines entrega artefato para revisão e não faz commits/push.
+- ADR-009: npm test usa &&; test-ci executa ambas as suítes e retorna 1 se qualquer
+  uma falhar, inclusive combinação 255+1 que antes poderia resultar em status zero.
+- ADR-010: manter as versões do lockfile para o baseline auditável. As 26 ocorrências
+  do npm audit e lacunas de licenças são pendências explícitas, sem aceite de release.
+- ADR-011: CI em main e PRs, Node 22, conteúdo somente leitura, lint/build/spec-check,
+  testes unitários/integração em Linux/macOS e visual no container upstream fixado.

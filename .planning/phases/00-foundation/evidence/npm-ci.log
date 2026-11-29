@@ -1,0 +1,28 @@
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: 'vitest@5.1.0',
+npm warn EBADENGINE   required: { node: '^22.12.0 || ^24.0.0 || >=26.0.0' },
+npm warn EBADENGINE   current: { node: 'v23.7.0', npm: '11.5.2' }
+npm warn EBADENGINE }
+npm warn deprecated har-validator@5.1.5: this library is no longer supported
+npm warn deprecated uuid@3.4.0: Please upgrade  to version 7 or higher.  Older versions may use Math.random() in certain circumstances, which is known to be problematic.  See https://v8.dev/blog/math-random for details.
+npm warn deprecated request@2.88.2: request has been deprecated, see https://github.com/request/request/issues/3142
+npm warn deprecated glob@10.5.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+
+> piskel@0.15.2-SNAPSHOT prepare
+> husky
+
+
+added 370 packages, and audited 371 packages in 6s
+
+64 packages are looking for funding
+  run `npm fund` for details
+
+26 vulnerabilities (12 moderate, 7 high, 7 critical)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.

@@ -1,0 +1,14 @@
+
+Running 3 tests using 1 worker
+
+(node:4454) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [integration] › tests/e2e/playwright/integration/foundation/test-baseline-16.spec.ts:9:5 › Fase 00: 16x16 drawing, history, layers, frames and file reopening @drawing-tools.undo @layers.add @save-and-storage.piskel-file @export.png-spritesheet (4.5s)
+(node:4489) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  2 [integration] › tests/e2e/playwright/integration/foundation/test-baseline-16.spec.ts:9:5 › Fase 00: 16x16 drawing, history, layers, frames and file reopening @drawing-tools.undo @layers.add @save-and-storage.piskel-file @export.png-spritesheet (4.6s)
+(node:4517) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  3 [integration] › tests/e2e/playwright/integration/foundation/test-baseline-16.spec.ts:9:5 › Fase 00: 16x16 drawing, history, layers, frames and file reopening @drawing-tools.undo @layers.add @save-and-storage.piskel-file @export.png-spritesheet (4.5s)
+
+  3 passed (15.8s)

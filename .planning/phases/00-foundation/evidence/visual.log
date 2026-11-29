@@ -1,0 +1,6 @@
+
+> piskel@0.15.2-SNAPSHOT visual
+> npx playwright test --project=visual --workers=2
+
+Error: Timed out waiting 60000ms from config.webServer.
+
