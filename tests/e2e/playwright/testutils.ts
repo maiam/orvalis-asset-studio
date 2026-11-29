@@ -3797,9 +3797,7 @@ export const expectVisualState = async (
   name: string,
   options?: { mask?: Locator[] }
 ): Promise<void> => {
-  if (name.startsWith('frames--')) console.log('LAYOUT_BEFORE', name, JSON.stringify(await target.evaluate(el => ({target: el.getBoundingClientRect().toJSON(), nodes: Array.from(document.querySelectorAll('*')).filter(n => n.scrollTop || n.id === 'preview-list-scroller' || n.id === 'preview-list-wrapper' || n.id === 'preview-list').map(n => ({tag:n.tagName,id:n.id,scrollTop:n.scrollTop,height:n.clientHeight,scrollHeight:n.scrollHeight,rect:n.getBoundingClientRect().toJSON(),margin:getComputedStyle(n).margin}))}))));
   await expect.soft(target).toHaveScreenshot(`${name}.png`, options);
-  if (name.startsWith('frames--')) console.log('LAYOUT_AFTER', name, JSON.stringify(await target.evaluate(el => ({target: el.getBoundingClientRect().toJSON(), nodes: Array.from(document.querySelectorAll('*')).filter(n => n.scrollTop || n.id === 'preview-list-scroller' || n.id === 'preview-list-wrapper' || n.id === 'preview-list').map(n => ({tag:n.tagName,id:n.id,scrollTop:n.scrollTop,height:n.clientHeight,scrollHeight:n.scrollHeight,rect:n.getBoundingClientRect().toJSON(),margin:getComputedStyle(n).margin}))}))));
 };
 
 /** Wait for the debounced relayout of the canvas, after a load or a resize */

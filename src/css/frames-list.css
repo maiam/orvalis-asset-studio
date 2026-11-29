@@ -1,7 +1,8 @@
 .preview-list-wrapper {
   position: relative;
   height: 100%;
-  overflow: hidden;
+  /* Clip overflow hints without making the outer mask programmatically scrollable. */
+  overflow: clip;
 }
 
 .preview-list-scroller {
