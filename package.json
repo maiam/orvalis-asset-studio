@@ -22,7 +22,7 @@
   "main": "./dest/prod/index.html",
   "scripts": {
     "prepare": "husky",
-    "build": "npm run build:icons && npm run build:vendors && npm run build:sprites && npm run check:sprites && vite build && node scripts/partials.js && npm run check:original-ui",
+    "build": "npm run build:icons && npm run build:vendors && npm run build:sprites && npm run check:sprites && node scripts/build-studio-gradients.js --check && vite build && node scripts/partials.js && npm run check:original-ui",
     "build:sprites": "node scripts/sprite.js",
     "start": "npm run build && node scripts/serve.js",
     "start:test": "npm run build && node scripts/serve.js --test",
