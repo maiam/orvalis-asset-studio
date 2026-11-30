@@ -6,8 +6,7 @@ import type { JQueryEvent } from "@/lib/jquery-3.7.1";
 import type { Piskel } from "@/model/Piskel";
 import { Uuid } from "@/utils/Uuid";
 import { assertInitialized } from "@/utils/core";
-import { ArrayBufferDeserializer } from "@/utils/serialization/arraybuffer/ArrayBufferDeserializer";
-import { ArrayBufferSerializer } from "@/utils/serialization/arraybuffer/ArrayBufferSerializer";
+import { NativeHistory } from "@/studio/precision/NativeHistory";
 import type { ShortcutService } from "./keyboard/ShortcutService";
 import { Shortcuts } from "./keyboard/Shortcuts";
 
@@ -50,8 +49,8 @@ export class HistoryService {
       shortcutService || app.shortcutService,
       "shortcutService"
     );
-    this.deserializer = deserializer || ArrayBufferDeserializer;
-    this.serializer = serializer || ArrayBufferSerializer;
+    this.deserializer = deserializer || NativeHistory;
+    this.serializer = serializer || NativeHistory;
 
     this.stateQueue = [];
     this.currentIndex = -1;

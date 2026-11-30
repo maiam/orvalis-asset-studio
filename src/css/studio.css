@@ -647,3 +647,45 @@ body .color-picker-slider input[type="range"] {
   opacity: 0.45;
   cursor: default;
 }
+
+/* Precision controls are modal; long diagnostics stay scrollable on small screens. */
+.studio-precision {
+  box-sizing: border-box;
+  width: min(620px, calc(100vw - 24px));
+  max-height: calc(100vh - 24px);
+  overflow: auto;
+  padding: 20px;
+  color: var(--studio-text, #e8e4db);
+  background: var(--studio-panel, #20252c);
+  border: 1px solid #657077;
+  border-radius: 10px;
+}
+.studio-precision::backdrop {
+  background: #0009;
+}
+.studio-precision label {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin: 12px 0;
+}
+.studio-precision label span {
+  flex: 1;
+}
+.studio-precision select,
+.studio-precision textarea {
+  max-width: 60%;
+  color: #e8e4db;
+  background: #151b21;
+  padding: 6px;
+}
+.studio-precision .studio-button {
+  margin: 4px;
+}
+.studio-precision #precision-result {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 240px;
+  overflow: auto;
+  font-size: 12px;
+}

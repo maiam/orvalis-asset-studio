@@ -1,3 +1,4 @@
+import { exportNativePng } from "@/studio/precision/NativePng";
 import { Events } from "@/Events";
 import { PiskelRenderer } from "@/rendering/PiskelRenderer";
 import { BlobUtils } from "@/utils/BlobUtils";
@@ -216,6 +217,14 @@ export class PngExportController extends AbstractSettingController {
   }
 
   onDownloadClick_(): void {
+    if (this.exportController.getExportZoom() === 1) {
+      const piskel = this.piskelController.getPiskel();
+      FileUtils.downloadAsFile(
+        exportNativePng(piskel, this.getColumns_()),
+        piskel.getDescriptor().name + ".png"
+      );
+      return;
+    }
     // Create PNG export.
     const canvas = this.createPngSpritesheet_();
     this.downloadCanvas_(canvas);
@@ -317,6 +326,13 @@ export class PngExportController extends AbstractSettingController {
   onDownloadSelectedFrameClick_(): void {
     const frameIndex = this.piskelController.getCurrentFrameIndex();
     const name = this.piskelController.getPiskel().getDescriptor().name;
+    if (this.exportController.getExportZoom() === 1) {
+      FileUtils.downloadAsFile(
+        exportNativePng(this.piskelController.getPiskel(), 1, frameIndex),
+        name + "-" + (frameIndex + 1) + ".png"
+      );
+      return;
+    }
     let canvas = this.piskelController.renderFrameAt(frameIndex, true);
     const zoom = this.exportController.getExportZoom();
     if (zoom != 1) {

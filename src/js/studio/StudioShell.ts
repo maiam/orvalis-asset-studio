@@ -1,3 +1,4 @@
+import { PrecisionPanel } from "./precision/PrecisionPanel";
 import { LibraryPanel } from "./library/LibraryPanel";
 import { Dom } from "@/utils/Dom";
 import { app } from "@/app";
@@ -6,6 +7,7 @@ import { applyTranslations, getLocale, setLocale, type Locale } from "./I18n";
 
 export function initStudioShell(): void {
   new LibraryPanel();
+  new PrecisionPanel();
   const language = Dom.getElement<HTMLSelectElement>("#studio-language");
   language.value = getLocale();
   language.addEventListener("change", () =>

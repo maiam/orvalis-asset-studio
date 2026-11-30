@@ -1,3 +1,4 @@
+import { activateProject } from "@/studio/precision/ProjectContext";
 import { app } from "@/app";
 import { Events } from "@/Events";
 import { t, applyTranslations } from "@/studio/I18n";
@@ -320,6 +321,7 @@ export class LibraryPanel {
       this.projectId = projects[0]?.id || "";
     }
     this.projectSelect.value = this.projectId;
+    activateProject(projects.find((p) => p.id === this.projectId));
     await this.refreshAssets();
   }
   private async refreshAssets(): Promise<void> {
@@ -533,6 +535,9 @@ export class LibraryPanel {
     }
     const asset = this.selected;
     await openDocument(revision, asset.name);
+    activateProject(
+      (await this.repository.projects()).find((p) => p.id === asset.projectId)
+    );
     this.opened = asset;
     this.name.value = asset.name;
     this.category.value = asset.category;

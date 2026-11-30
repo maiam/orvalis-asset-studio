@@ -1,3 +1,4 @@
+import { parseProfile, type ProjectProfile } from "@/studio/precision/Profile";
 import {
   type Asset,
   LibraryError,
@@ -158,6 +159,40 @@ export class LibraryRepository {
     return this.transact("readwrite", (tx, out) => {
       tx.objectStore("projects").add(p);
       out(p);
+    });
+  }
+  async updateProfile(
+    projectId: string,
+    expectedVersion: number,
+    input: ProjectProfile
+  ): Promise<Project> {
+    let profile: ProjectProfile;
+    try {
+      profile = parseProfile(input);
+    } catch {
+      throw new LibraryError("invalid");
+    }
+    return this.transact("readwrite", (tx, out, fail) => {
+      const store = tx.objectStore("projects"),
+        request = store.get(projectId);
+      request.onsuccess = () => {
+        const project = request.result as Project | undefined;
+        if (!project) {
+          fail(new LibraryError("missing"));
+          return;
+        }
+        if ((project.profileVersion || 0) !== expectedVersion) {
+          fail(new LibraryError("conflict"));
+          return;
+        }
+        const updated = {
+          ...project,
+          profile,
+          profileVersion: expectedVersion + 1
+        };
+        store.put(updated);
+        out(updated);
+      };
     });
   }
   private category(value: string): string {

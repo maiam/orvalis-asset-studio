@@ -113,3 +113,13 @@ aprovação de lançamento do produto.
 Usuário autorizou branch → PR para main → mesclagem após CI. Ver DELIVERY.md e
 AGENTS.md. As fases 00–02 mantêm sua integração histórica; a alteração de fluxo é
 uma nova entrega por PR. Fase 03 continua não iniciada. Não há release publicado.
+
+## Fase 03 em implementação
+
+Usuário autorizou a Fase 03 em 2026-11-30. Branch `feat/phase-03-precision-editor`.
+03.01 inventariado em phases/03-precision-editor/INVENTORY.md. Implementados
+presets/perfis por projeto, diagnóstico somente leitura, seleção de eixos, grade
+/repetição e caminhos RGBA exatos de resize, PNG nativo e histórico em memória.
+Verificação ainda em andamento; resultados e falhas reais em VERIFICATION.md.
+Próxima ação: concluir integrações de precisão, revisar referências no container
+fixado e entregar via PR com os quatro checks obrigatórios. Fase 04 não iniciada.

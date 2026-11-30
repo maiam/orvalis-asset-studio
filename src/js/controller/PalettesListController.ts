@@ -267,6 +267,12 @@ export class PalettesListController {
       this.colorPaletteSelect_,
       "colorPaletteSelect_"
     ).value;
+    if (paletteId.startsWith("orvalis-project-")) {
+      document
+        .querySelector<HTMLButtonElement>("#studio-precision-open")
+        ?.click();
+      return;
+    }
     $.publish(Events.DIALOG_SHOW, {
       dialogId: "create-palette",
       initArgs: paletteId

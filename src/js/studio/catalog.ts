@@ -1,5 +1,55 @@
 // English source messages are stable keys; absent entries fall back to English.
 export const portuguese: Record<string, string> = {
+  "Incorrect dimensions": "Dimensões incorretas",
+  "Color outside the project palette": "Cor fora da paleta do projeto",
+  "Transparency outside the project policy":
+    "Transparência fora da regra do projeto",
+  "Layer {layer}, frame {frame}, pixel ({x}, {y})":
+    "Camada {layer}, frame {frame}, pixel ({x}, {y})",
+  "Showing the first 1,000 issues. The total includes all issues.":
+    "Exibindo os primeiros 1.000 problemas. O total inclui todos os problemas.",
+  "Resize explicitly using nearest neighbor.":
+    "Redimensione explicitamente usando vizinho mais próximo.",
+  "Edit transparency explicitly or change the project profile.":
+    "Edite a transparência ou altere o perfil do projeto.",
+  "Choose a project palette color or update the palette.":
+    "Escolha uma cor da paleta do projeto ou atualize a paleta.",
+
+  "Precision editor": "Editor de precisão",
+  "Any dimensions": "Dimensões livres",
+  "Required resolution": "Resolução exigida",
+  "Full RGBA": "RGBA completo",
+  "Transparent or opaque": "Transparente ou opaco",
+  "Opaque only": "Somente opaco",
+  "Transparency policy": "Regra de transparência",
+  "Project palette (hex RGBA, comma separated; empty allows all colors)":
+    "Paleta do projeto (hex RGBA separados por vírgula; vazio permite todas as cores)",
+  "Save project profile": "Salvar perfil do projeto",
+  "Project profile saved. Pixels were not changed.":
+    "Perfil do projeto salvo. Os pixels foram preservados.",
+  "Validate current document": "Validar documento atual",
+  "No rule violations.": "Nenhuma violação das regras.",
+  "Rule violations: {count}": "Violações das regras: {count}",
+  "Resize to profile (nearest neighbor)":
+    "Redimensionar para o perfil (vizinho mais próximo)",
+  "Resized using nearest neighbor. Undo is available.":
+    "Redimensionado sem interpolação. É possível desfazer.",
+  "Keyboard modifiers": "Modificadores do teclado",
+  "Left / right": "Esquerda / direita",
+  "Top / bottom": "Cima / baixo",
+  "Both axes": "Ambos os eixos",
+  "Mirror pen axes": "Eixos do lápis espelhado",
+  "Use mirror pen": "Usar lápis espelhado",
+  "Pixel grid": "Grade de pixels",
+  "3 × 3 repetition preview": "Prévia de repetição 3 × 3",
+  "Validation details": "Detalhes da validação",
+  "Choose a project in the library first.":
+    "Escolha primeiro um projeto na biblioteca.",
+  "This project changed in another tab. Reopen the precision editor before saving.":
+    "Este projeto mudou em outra aba. Reabra o editor de precisão antes de salvar.",
+  "Could not apply this action. Check the profile and local storage; pixels were not changed.":
+    "Não foi possível aplicar esta ação. Confira o perfil e o armazenamento local; os pixels foram preservados.",
+
   Actions: "Ações",
   Anchor: "Âncora",
   Background: "Fundo",

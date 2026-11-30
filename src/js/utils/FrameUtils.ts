@@ -148,6 +148,24 @@ export const FrameUtils = {
     targetHeight: number,
     smoothing: boolean
   ): Frame {
+    if (!smoothing) {
+      // Copy native RGBA integers: a canvas round-trip can quantize partial alpha.
+      const resized = new Frame(targetWidth, targetHeight);
+      for (let y = 0; y < targetHeight; y++) {
+        const sy = Math.min(
+          frame.height - 1,
+          Math.floor(((y + 0.5) * frame.height) / targetHeight)
+        );
+        for (let x = 0; x < targetWidth; x++) {
+          const sx = Math.min(
+            frame.width - 1,
+            Math.floor(((x + 0.5) * frame.width) / targetWidth)
+          );
+          resized.setPixel(x, y, frame.pixels[sy * frame.width + sx]);
+        }
+      }
+      return resized;
+    }
     const image = FrameUtils.toImage(frame);
     const resizedImage = ImageResizer.resize(
       image,
