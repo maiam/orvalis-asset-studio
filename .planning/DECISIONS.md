@@ -87,3 +87,16 @@
   PR e checks atualizados também para administradores. Sem force push, exclusão
   de main ou bypass; auto-merge com merge commit preserva o histórico. Não se
   presume autorização para novas fases, aprovação artística ou publicação.
+
+- ADR-032 (2026-11-30): Fase 03 reutiliza grade, tile mode e mirror pen; perfis
+  opcionais de projeto (presets, alpha e paleta RGBA) são persistidos com token
+  otimista independente. Projetos/backup v0/v1 sem perfil mantêm regras livres.
+  Editar paleta dinâmica abre o perfil, evitando uma cópia global divergente.
+- ADR-033: nearest neighbor copia inteiros RGBA por amostragem no centro; histórico
+  efêmero usa metadados e bytes nativos, sem canvas/PNG e sem alterar formatos
+  persistentes. Preserva alpha, opacity, FPS, nomes, hidden frames e savePath.
+- ADR-034: downloads PNG em escala nativa (spritesheet e frame selecionado) usam
+  PNG RGBA8 sem canvas e composição source-over com arredondamento final; zlib
+  stored evita dependência nova e gera arquivo maior. Downloads ampliados e
+  Pixi/ZIP/GIF mantêm os fluxos anteriores; a precisão nativa é verificada por
+  decoder independente. Não se promete RGBA exato em formatos/pipelines derivados.

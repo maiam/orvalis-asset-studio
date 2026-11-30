@@ -1,3 +1,4 @@
+import { parseProfile, type ProjectProfile } from "@/studio/precision/Profile";
 export type Status = "draft" | "review" | "approved";
 export type ProjectKind = "orvalis" | "mundoblocos" | "free";
 export type Project = {
@@ -5,6 +6,8 @@ export type Project = {
   name: string;
   kind: ProjectKind;
   createdAt: number;
+  profile?: ProjectProfile;
+  profileVersion?: number;
 };
 export type Asset = {
   id: string;
@@ -263,6 +266,16 @@ export async function parseBackup(input: unknown): Promise<ProjectBackup> {
   );
   requireValue(typeof p.name === "string");
   nameValue(p.name);
+  if (p.profile !== undefined) {
+    try {
+      p.profile = parseProfile(p.profile);
+    } catch {
+      throw new LibraryError("invalid");
+    }
+    requireValue(integer(p.profileVersion, Number.MAX_SAFE_INTEGER - 1));
+  } else {
+    requireValue(p.profileVersion === undefined);
+  }
   requireValue(
     Array.isArray(v.assets) &&
       v.assets.length <= 1000 &&

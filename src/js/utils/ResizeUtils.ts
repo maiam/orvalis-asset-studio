@@ -35,6 +35,7 @@ export const ResizeUtils = {
     );
     // propagate savepath to new Piskel
     resizedPiskel.savePath = piskel.savePath;
+    resizedPiskel.hiddenFrames = [...piskel.hiddenFrames];
 
     return resizedPiskel;
   },

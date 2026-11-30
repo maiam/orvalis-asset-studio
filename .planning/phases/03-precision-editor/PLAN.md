@@ -1,6 +1,6 @@
 # Fase 03 — Editor de precisão
 
-Versão alvo: 0.4.0. Planejada; implementação não iniciada e condicionada às fases anteriores.
+Versão alvo: 0.4.0. Verificada tecnicamente em 2026-11-30; sem release publicado.
 Entrada: Fase 02 tecnicamente verificada. Saída: todos os critérios abaixo com evidência real.
 
 ## Objetivo e entrega
@@ -60,3 +60,8 @@ Antes de marcar a fase concluída, criar VERIFICATION.md nesta pasta com commit,
 ambiente, critério, comando/cenário, resultado, evidência e pendências. Registrar
 falhas e correções; revisão visual e publicação não são inferidas de CI verde.
 Após cada incremento, atualizar STATE.md com a próxima ação concreta.
+
+## Andamento dos incrementos
+
+03.01 inventariado em INVENTORY.md. 03.02–03.05 implementados e verificados.
+Ver VERIFICATION.md para resultados, falhas reais e limites.

@@ -281,3 +281,38 @@ it("reads both legacy piskel file formats before normalization", async () => {
     expect(piskel.getLayerAt(0).getFrameAt(0).getPixel(0, 0)).toBe(0x800000ff);
   }
 });
+
+describe("Project precision profiles", () => {
+  it("persists independent profiles, detects stale writes and round-trips backups", async () => {
+    const { p } = await seed(),
+      other = await repo.createProject("Other", "free");
+    const profile = {
+      size: 16 as const,
+      alpha: "binary" as const,
+      palette: ["#ff000080"]
+    };
+    const updated = await repo.updateProfile(p.id, 0, profile);
+    expect(updated.profileVersion).toBe(1);
+    await expect(
+      repo.updateProfile(p.id, 0, { ...profile, size: 32 })
+    ).rejects.toMatchObject({ code: "conflict" });
+    const projects = await repo.projects();
+    expect(projects.find((v) => v.id === p.id)?.profile).toEqual(profile);
+    expect(projects.find((v) => v.id === other.id)?.profile).toBeUndefined();
+    const backup = await repo.exportProject(p.id);
+    const parsed = await parseBackup(backup);
+    expect(parsed.project.profile).toEqual(profile);
+    const restored = await repo.importProject(backup, true);
+    expect(restored.profile).toEqual(profile);
+    expect(restored.id).not.toBe(p.id);
+    await expect(
+      repo.updateProfile(p.id, 1, { ...profile, palette: ["bad"] })
+    ).rejects.toMatchObject({ code: "invalid" });
+    expect((await repo.exportProject(p.id)).project.profileVersion).toBe(1);
+    const malformed = structuredClone(backup);
+    malformed.project.profileVersion = -1;
+    await expect(repo.importProject(malformed, true)).rejects.toMatchObject({
+      code: "invalid"
+    });
+  });
+});

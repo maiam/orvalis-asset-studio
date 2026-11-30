@@ -1,3 +1,4 @@
+import { mirrorAxes } from "@/studio/precision/MirrorAxes";
 import { app } from "@/app";
 import type { Frame } from "@/model/Frame";
 import { Shortcuts } from "@/service/keyboard/Shortcuts";
@@ -39,15 +40,20 @@ export class VerticalMirrorPen extends SimplePen {
     const mirroredRow = this.getSymmetricRow_(row, frame);
 
     const hasCtrlKey = UserAgent.isMac ? event.metaKey : event.ctrlKey;
-    if (!hasCtrlKey) {
+    const explicit = mirrorAxes.mode !== "modifiers";
+    const mirrorX = explicit ? mirrorAxes.mode !== "y" : !hasCtrlKey;
+    const mirrorY = explicit
+      ? mirrorAxes.mode !== "x"
+      : event.shiftKey || hasCtrlKey;
+    if (mirrorX) {
       this.drawUsingPenSize(color, mirroredCol, row, frame, overlay);
     }
 
-    if (event.shiftKey || hasCtrlKey) {
+    if (mirrorY) {
       this.drawUsingPenSize(color, col, mirroredRow, frame, overlay);
     }
 
-    if (event.shiftKey) {
+    if (explicit ? mirrorX && mirrorY : event.shiftKey) {
       this.drawUsingPenSize(color, mirroredCol, mirroredRow, frame, overlay);
     }
 

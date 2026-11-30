@@ -1,0 +1,15 @@
+import test,{expect} from '@playwright/test';
+import {openEditor,expectVisualState,setPiskelFromGrid,gridFromColorRows,moveMouseAway} from '../testutils';
+test('precision project presets and translucent palette',async({page})=>{
+ await openEditor(page);await page.locator('#studio-library-open').click();await expect(page.locator('#studio-library')).not.toHaveAttribute('aria-busy','true');await page.locator('#library-project-name').fill('Orvalis');await page.locator('#library-create-project').click();await expect(page.locator('#library-message')).toContainText('Project created');await expect(page.locator('#studio-library')).not.toHaveAttribute('aria-busy','true');await page.locator('#library-close').click();
+ await page.locator('#studio-precision-open').click();await expect(page.locator('#studio-precision')).not.toHaveAttribute('aria-busy','true');await page.locator('#precision-size').selectOption('16');await page.locator('#precision-palette').fill('#ff000080, #00ff00ff, #0000ffff');await page.locator('#precision-save-profile').click();await expect(page.locator('#precision-message')).toContainText('Project profile saved');await expect(page.locator('#studio-precision')).not.toHaveAttribute('aria-busy','true');await moveMouseAway(page);
+ await expectVisualState(page.locator('#studio-precision'),'precision--profile');
+ await page.locator('#precision-close').click();await setPiskelFromGrid(page,gridFromColorRows(['RG','B.']));await page.locator('#studio-precision-open').click();await expect(page.locator('#studio-precision')).not.toHaveAttribute('aria-busy','true');await page.locator('#precision-validate').click();await expect(page.locator('#precision-message')).toContainText('Rule violations');await expect(page.locator('#studio-precision')).not.toHaveAttribute('aria-busy','true');await page.locator('#precision-result').scrollIntoViewIfNeeded();await moveMouseAway(page);
+ await expectVisualState(page.locator('#studio-precision'),'precision--diagnostics');
+});
+test('Portuguese precision controls fit a small viewport',async({page})=>{
+ await page.setViewportSize({width:800,height:600});await page.goto('/?lang=pt-BR');await page.locator('#studio-files-toggle').click();await page.locator('#studio-precision-open').click();await expect(page.locator('#studio-precision')).not.toHaveAttribute('aria-busy','true');await moveMouseAway(page);await expectVisualState(page.locator('#studio-precision'),'precision--portuguese-small');
+});
+test('precision grid and repetition preview',async({page})=>{
+ await openEditor(page);await setPiskelFromGrid(page,gridFromColorRows(['R...','.G..','..B.','...R']));await page.locator('#studio-precision-open').click();await expect(page.locator('#studio-precision')).not.toHaveAttribute('aria-busy','true');await page.locator('#precision-grid').check();await page.locator('#precision-tile').check();await page.locator('#precision-close').click();await moveMouseAway(page);await expectVisualState(page.locator('#drawing-canvas-container'),'precision--grid-repeat');
+});

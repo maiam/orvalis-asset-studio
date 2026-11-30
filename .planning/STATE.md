@@ -4,7 +4,7 @@ Fase 00: remediação técnica e substituição autorizada dos ícones herdados 
 geometria original v01 verificadas. CI final concluída com sucesso. Fechamento técnico em
 phases/00-foundation/CLOSURE.md.
 Plano completo das fases 01–11 detalhado a pedido do usuário.
-Fases 01 e 02 verificadas tecnicamente: interface, timeline, idiomas e biblioteca local.
+Fases 01, 02 e 03 verificadas tecnicamente: interface, biblioteca e editor de precisão.
 Nenhuma versão de lançamento aprovada ou publicada.
 Ver PLAN.md, ROADMAP.md, REQUIREMENTS.md, TRACEABILITY.md e VALIDATION.md.
 
@@ -113,3 +113,29 @@ aprovação de lançamento do produto.
 Usuário autorizou branch → PR para main → mesclagem após CI. Ver DELIVERY.md e
 AGENTS.md. As fases 00–02 mantêm sua integração histórica; a alteração de fluxo é
 uma nova entrega por PR. Fase 03 continua não iniciada. Não há release publicado.
+
+## Fase 03 em implementação
+
+Usuário autorizou a Fase 03 em 2026-11-30. Branch `feat/phase-03-precision-editor`.
+03.01 inventariado em phases/03-precision-editor/INVENTORY.md. Implementados
+presets/perfis por projeto, diagnóstico somente leitura, seleção de eixos, grade
+/repetição e caminhos RGBA exatos de resize, PNG nativo e histórico em memória.
+Verificação ainda em andamento; resultados e falhas reais em VERIFICATION.md.
+Próxima ação: concluir integrações de precisão, revisar referências no container
+fixado e entregar via PR com os quatro checks obrigatórios. Fase 04 não iniciada.
+
+## Fechamento da Fase 03
+
+- Código verificado: be98f88e422be68ba386ccf74a832667d60552ab.
+- CI completa: https://github.com/maiam/orvalis-asset-studio/actions/runs/46497605766
+- Linux/macOS: 157 unitários e 821 integrações por sistema, todos PASS.
+- Visual: 261 execuções (87 × 3), PASS; zero retries/tolerância extra e nenhum flaky.
+- Presets, perfil/paleta por projeto, validador sem mutação, mirror x/y/ambos,
+  grade/zoom/repetição, RGBA de resize/histórico/PNG nativo e undo/redo verificados.
+- Instalação limpa, lint (8 avisos herdados), TypeScript, audit (0), 324 claims,
+  132 derivados e build/gates PASS. 100 capturas revisadas e falhas registradas.
+- Ver phases/03-precision-editor/VERIFICATION.md, USAGE.md e evidence/.
+- Fechamento documental deve passar pelos quatro checks atuais da PR #2 antes
+  da mesclagem. Próxima fase planejada: 04, ainda não iniciada nem autorizada.
+- Histórico, licença, lockfile, banco legado e visibilidade pública preservados.
+  Nenhum pacote, tag ou release aprovado/publicado.
