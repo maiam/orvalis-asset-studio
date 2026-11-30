@@ -1,7 +1,7 @@
 # GSD — Estado
 
-Fase 00: remediação técnica anterior verificada; substituição autorizada dos
-ícones herdados por geometria original v01 em verificação visual e CI.
+Fase 00: remediação técnica e substituição autorizada dos ícones herdados por
+geometria original v01 verificadas. CI final concluída com sucesso.
 Fase 01 não iniciada. Release v0.1.0 não aprovado e não publicado.
 
 ## Histórico preservado
@@ -24,7 +24,7 @@ Fase 01 não iniciada. Release v0.1.0 não aprovado e não publicado.
 - Node 22 validado; verificação definitiva em checkout limpo fora de Documents,
   após bloqueios de leitura do ambiente local.
 
-## Verificações
+## Verificações anteriores (remediação)
 
 - Instalação, lint (8 avisos herdados), build e spec-check (324 claims): PASS.
 - Unitários locais: 121 PASS; cenário 16x16: 3/3; ordenação da paleta: 9/9.
@@ -36,10 +36,24 @@ Fase 01 não iniciada. Release v0.1.0 não aprovado e não publicado.
 - Referências visuais preservadas; zero retries no projeto visual.
 - Ver phases/00-foundation/REMEDIATION.md e evidence/remediation/.
 
-## Substituição original em verificação
+## Substituição original verificada
 
 O usuário autorizou criar substitutos originais após não encontrar registros da
 pasta herdada. 37 funções raster + 18 glifos criados com geometria própria;
 fontes antigas arquivadas fora do build e créditos históricos preservados.
-Ver phases/00-foundation/ORIGINAL-ICONS.md. Testes iniciais passaram; referências
-visuais e CI final da substituição ainda pendentes. Não avançar à Fase 01.
+Ver phases/00-foundation/ORIGINAL-ICONS.md e evidence/original-icons/.
+
+- 90 referências visuais revisadas: 42 alteradas nos ícones, 48 idênticas;
+  dimensões preservadas. Tolerância visual zero e nenhum retry visual.
+- CI final: https://github.com/maiam/orvalis-asset-studio/actions/runs/46328702422
+- Código verificado: `3c72438ce5918257f7386c01921724efd5972b11`.
+- Linux/macOS: 121 unitários e 790 integrações por sistema, todos PASS.
+- Visual: 237 execuções (79 testes × 3), todas PASS. Nenhum flaky reportado.
+- Instalação, lint (8 avisos herdados), spec-check (324 claims), npm audit (0),
+  reconstrução dos 132 derivados e build/gates de exclusão: PASS.
+- Falha inicial de portabilidade corrigida por normalização decimal dos SVGs;
+  PNGs e fonte permaneceram idênticos. Evidência da falha preservada.
+
+Ícones v01 disponíveis para revisão visual do usuário; nenhuma aprovação
+artística ou de release foi presumida. Não avançar à Fase 01 sem nova instrução.
+

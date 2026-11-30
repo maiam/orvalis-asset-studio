@@ -62,3 +62,11 @@ credits and license notices are preserved and do not grant a new license to
 those archived files. npm run check:original-ui rejects known retired file
 hashes and old font filenames in the product build. This replacement does not
 constitute release approval.
+
+
+The original-icon generation tools are development dependencies only:
+@resvg/resvg-js 2.6.2 declares MPL-2.0; svg2ttf 6.1.0, ttf2woff 3.0.0 and
+svgpath 2.6.0 declare MIT. Their package sources/license files remain available
+through the pinned lockfile dependencies; the tools are not copied into the
+product build. Current lockfile declarations are recorded in
+.planning/phases/00-foundation/evidence/original-icons/dependency-licenses.json.

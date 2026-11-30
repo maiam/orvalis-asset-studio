@@ -42,7 +42,7 @@ README upstream recebeu somente um aviso inicial do fork; LICENSE intacta.
   de texto, tela de desenho ou disposição dos controles. Inspeção adicional das
   imagens reais de layout, transformação e camadas; sem cortes observados.
 - Referências aceitas como mudança intencional de desenho e registradas no Git.
-  Tolerância visual continua zero, sem retries. CI completa ainda em andamento.
+  Tolerância visual continua zero, sem retries.
 - Integrações locais: 790/790 PASS, zero retries.
 - Primeira CI completa (46328520562) detectou diferença textual no SVG da
   engrenagem: últimos bits dos resultados trigonométricos variam entre CPUs.
@@ -52,3 +52,20 @@ README upstream recebeu somente um aviso inicial do fork; LICENSE intacta.
 - Evidências: evidence/original-icons/.
 
 Fase 01 não iniciada. Nenhum pacote, tag ou release publicado/aprovado.
+
+## Resultado final
+
+CI https://github.com/maiam/orvalis-asset-studio/actions/runs/46328702422,
+código 3c72438ce5918257f7386c01921724efd5972b11: instalação, lint, TypeScript,
+check:icons (132 derivados), spec-check (324 claims), npm audit (0 achados),
+build e verificações de atlas/exclusão de arquivos aposentados PASS.
+Linux e macOS: 121 unitários + 790 integrações por sistema, todos PASS.
+Visual: 237 execuções (79 × 3), todas PASS com tolerância zero, sem retries.
+Nenhum flaky reportado nos logs finais. Arquivos final-ci.json e final-ci.log
+registram os resultados e passos completos; dependency-licenses.json atualiza
+as declarações das dependências, incluindo as ferramentas apenas de geração.
+
+O produto atual usa a geometria nova. A falta de rastreabilidade dos desenhos
+históricos permanece documentada para impedir reuso inadvertido das referências
+arquivadas; não foi inventada uma concessão. Repositório público/main preservado,
+sem force push. Nenhum pacote, tag ou release publicado; Fase 01 não iniciada.
