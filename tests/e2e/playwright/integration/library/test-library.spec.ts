@@ -17,8 +17,8 @@ test('library preserves layered animation, metadata and pixels across reload, ap
  await page.locator('#library-status-approved').click();await ready(page);await expect(page.locator('#library-details')).toContainText('approved');
  await page.reload();await library(page);await select(page);await page.locator('#library-open-asset').click();await expect(page.locator('#studio-library')).not.toBeVisible();expect(await contents(page)).toEqual(before);
  // Create a real edit through the editor without replacing its asset association.
- await setPrimaryColor(page,'#0000ff');await drawAtPixel(page,1,0);await library(page);await page.locator('#library-save').click();await ready(page);await expect(page.locator('#library-history li')).toHaveCount(2);
- const data=await records(page);
+ await setPrimaryColor(page,'#0000ff');await drawAtPixel(page,1,0);await library(page);await page.locator('#library-name').fill('River');await page.locator('#library-category').fill('rivers');await page.locator('#library-save').click();await ready(page);await expect(page.locator('#library-history li')).toHaveCount(2);
+ const data=await records(page);expect(data.assets[0].name).toBe("River");expect(data.assets[0].category).toBe("rivers");
  // Order stores by UUID is unrelated to revision number.
  const sorted=data.revisions.sort((a:any,b:any)=>a.number-b.number);expect(sorted.map((r:any)=>r.status)).toEqual(['approved','draft']);expect(data.assets[0].approvedRevisionId).toBe(sorted[0].id);
  await page.locator('#library-history li').last().getByRole('button',{name:'Open revision',exact:true}).click();await expect(page.locator('#studio-library')).not.toBeVisible();expect(await contents(page)).toEqual(before);

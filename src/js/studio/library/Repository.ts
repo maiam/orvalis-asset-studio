@@ -238,8 +238,10 @@ export class LibraryRepository {
     assetId: string,
     expectedVersion: number,
     category: string,
-    snapshot: Snapshot
+    snapshot: Snapshot,
+    name?: string
   ): Promise<Asset> {
+    const updatedName = name === undefined ? undefined : nameValue(name);
     const s = await validateSnapshot(snapshot),
       cat = this.category(category);
     return this.update(assetId, expectedVersion, (a, tx) => {
@@ -257,6 +259,9 @@ export class LibraryRepository {
         };
         a.headRevisionId = r.id;
         a.category = cat;
+        if (updatedName !== undefined) {
+          a.name = updatedName;
+        }
         tx.objectStore("revisions").add(r);
         tx.objectStore("assets").put(a);
       };

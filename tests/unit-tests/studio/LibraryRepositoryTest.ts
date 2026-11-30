@@ -210,3 +210,14 @@ it("standard piskel decoding preserves partial alpha", async () => {
   );
   expect(piskel.getLayers()[0].getFrameAt(0).getPixel(0, 0)).toBe(0x800000ff);
 });
+
+it("commits edited name/category with the new document head", async () => {
+  const { a } = await seed();
+  const saved = await repo.save(a.id, 1, "forest", snapshot, "River");
+  expect(saved.id).toBe(a.id);
+  expect(saved.name).toBe("River");
+  expect(saved.category).toBe("forest");
+  const loaded = await repo.load(a.id);
+  expect(loaded.asset).toEqual(saved);
+  expect(loaded.revisions).toHaveLength(2);
+});

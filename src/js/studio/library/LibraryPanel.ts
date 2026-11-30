@@ -485,7 +485,8 @@ export class LibraryPanel {
         this.opened.id,
         this.opened.version,
         this.category.value,
-        snapshot
+        snapshot,
+        this.name.value || this.opened.name
       );
     }
     const loaded = await this.repository.load(saved.id);
