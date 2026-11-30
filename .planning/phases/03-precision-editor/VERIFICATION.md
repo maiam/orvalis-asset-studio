@@ -28,5 +28,17 @@ base `7c2c1ffa`. Ainda não concluída, nem aprovada para release.
 | F03-03 | Perfil/paleta por projeto, validação sem mutação, concorrência, backup legado | Em verificação |
 | F03-04 | Grade/zoom/repetição e atualização ao desenhar sem ampliar documento | Em verificação |
 
-Pendente: finalizar cenários locais, instalação limpa/build/audit, revisão visual
+Integração principal: 12/12 PASS sem retry (37,9 s); PNGs decodificados com png-ts.
+Cenário adicional de zoom e preview: 1/1 PASS (16,8 s incluindo build), comprovando
+mudança da imagem de preview e o pixel azul decodificado, sem alterar dimensões.
+A primeira tentativa de zoom falhou por apontar o canvas sob a camada de eventos;
+passou após usar o container que recebe os eventos, sem mudança de produto.
+
+Spec-check: 324/324 claims cobertos. Auditoria: zero vulnerabilidades.
+Revisão local das quatro capturas: controles/diagnósticos legíveis em inglês e
+pt-BR, rolagem em 800×600, repetição visível sem pixels extras no documento.
+Corrigida grade inicialmente invisível (spacing 0 → 1) durante a revisão visual.
+Capturas locais não são referências da CI.
+
+Pendente: instalação limpa/build na CI, revisão visual
 no container fixado, PR e CI completa Linux/macOS/visual. Fase 04 não iniciada.

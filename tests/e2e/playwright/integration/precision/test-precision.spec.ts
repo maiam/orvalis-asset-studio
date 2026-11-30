@@ -80,7 +80,7 @@ test('native spritesheet and selected-frame download retain frame order and laye
   const bottom=Layer.fromFrames('Bottom',[a,b]),upper=Layer.fromFrames('Top',[empty,top]);upper.setOpacity(.5);
   window.pskl.app.piskelController.setPiskel(Piskel.fromLayers([bottom,upper],7,{name:'Frames',description:''}));
  });
- await openExportSettingsPanel(page);const sheet=await downloadPngExport(page);
+ await openExportSettingsPanel(page);await page.locator("#png-export-columns").fill("2");const sheet=await downloadPngExport(page);
  expect([sheet.width,sheet.height]).toEqual([32,16]);expect(sheet.rgbaAt(0,0)).toEqual([86,52,18,51]);expect(sheet.rgbaAt(17,1)).toEqual([128,128,0,255]);
  await page.evaluate(()=>window.pskl.app.piskelController.setCurrentFrameIndex(1));
  const download=page.waitForEvent('download');await page.locator('.selected-frame-download-button').click();const file=await download;
