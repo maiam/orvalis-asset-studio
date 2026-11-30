@@ -65,6 +65,11 @@ test.describe("Frames column", () => {
     async ({ page }) => {
       await addFrames(page, FRAME_COUNT_TO_OVERFLOW);
 
+      // Keep selection within the target viewport so a late layout notification
+      // cannot auto-follow the last tile back to the far end.
+      await selectFrame(page, Math.floor(FRAME_COUNT_TO_OVERFLOW / 2));
+      await expect(getFrameTiles(page).nth(10)).toHaveClass(/selected/);
+
       // Scroll to the middle of the list.
       await page.locator("#preview-list-scroller").evaluate((scroller) => {
         scroller.scrollLeft = (scroller.scrollWidth - scroller.clientWidth) / 2;
