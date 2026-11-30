@@ -409,8 +409,7 @@ export const portuguese: Record<string, string> = {
   "Search assets": "Pesquisar assets",
   "Filter category": "Filtrar categoria",
   "Export project backup": "Exportar backup do projeto",
-  "Restore as separate project (new IDs)":
-    "Restaurar como projeto separado (novos IDs)",
+  "Restore as separate project": "Restaurar como projeto separado",
   "Restore project backup": "Restaurar backup do projeto",
   "No assets in this selection.": "Nenhum asset nesta seleção.",
   "Open asset": "Abrir asset",
@@ -430,10 +429,10 @@ export const portuguese: Record<string, string> = {
   "Project restored.": "Projeto restaurado.",
   "This asset changed in another tab. Reopen it before saving, or save as a new asset.":
     "Este asset mudou em outra aba. Reabra antes de salvar ou salve como novo asset.",
-  "These project IDs already exist. Choose restore as separate project to keep both.":
-    "Os IDs deste projeto já existem. Escolha restaurar como projeto separado para manter ambos.",
-  "This backup uses a newer schema. No data was changed.":
-    "Este backup usa um formato mais recente. Nenhum dado foi alterado.",
+  "This project already exists. Restore it as a separate project to keep both.":
+    "Este projeto já existe. Restaure como projeto separado para manter ambos.",
+  "This backup was created by a newer version. No data was changed.":
+    "Este backup foi criado por uma versão mais recente. Nenhum dado foi alterado.",
   "Project or asset not found.": "Projeto ou asset não encontrado.",
   "Invalid or damaged file. No data was changed.":
     "Arquivo inválido ou danificado. Nenhum dado foi alterado.",

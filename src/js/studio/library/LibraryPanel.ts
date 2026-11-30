@@ -126,11 +126,7 @@ export class LibraryPanel {
       "library-export"
     );
     this.asCopy.type = "checkbox";
-    this.field(
-      this.asCopy,
-      "Restore as separate project (new IDs)",
-      "library-copy"
-    );
+    this.field(this.asCopy, "Restore as separate project", "library-copy");
     this.backupFile.type = "file";
     this.backupFile.accept = ".json,.orvalis";
     this.field(this.backupFile, "Restore project backup", "library-restore");
@@ -284,8 +280,9 @@ export class LibraryPanel {
         conflict:
           "This asset changed in another tab. Reopen it before saving, or save as a new asset.",
         collision:
-          "These project IDs already exist. Choose restore as separate project to keep both.",
-        future: "This backup uses a newer schema. No data was changed.",
+          "This project already exists. Restore it as a separate project to keep both.",
+        future:
+          "This backup was created by a newer version. No data was changed.",
         missing: "Project or asset not found.",
         invalid: "Invalid or damaged file. No data was changed.",
         storage:

@@ -18,6 +18,7 @@ export class LibraryRepository {
   private open(): Promise<IDBDatabase> {
     if (!this.connection) {
       this.connection = new Promise((resolve, reject) => {
+        let cancelled = false;
         const request = indexedDB.open(this.databaseName, 1);
         request.onupgradeneeded = () => {
           for (const store of stores) {
@@ -29,11 +30,16 @@ export class LibraryRepository {
           reject(new LibraryError("storage", request.error?.name));
         };
         request.onblocked = () => {
+          cancelled = true;
           this.connection = undefined;
           reject(new LibraryError("storage", "Database upgrade blocked"));
         };
         request.onsuccess = () => {
           const db = request.result;
+          if (cancelled) {
+            db.close();
+            return;
+          }
           db.onversionchange = () => {
             db.close();
             this.connection = undefined;
