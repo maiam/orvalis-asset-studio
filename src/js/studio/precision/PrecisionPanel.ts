@@ -56,7 +56,7 @@ export class PrecisionPanel {
     }
     this.field("Transparency policy", this.alpha, "precision-alpha");
     this.palette.rows = 3;
-    this.palette.maxLength = 2800;
+    this.palette.maxLength = 4000;
     this.field(
       "Project palette (hex RGBA, comma separated; empty allows all colors)",
       this.palette,

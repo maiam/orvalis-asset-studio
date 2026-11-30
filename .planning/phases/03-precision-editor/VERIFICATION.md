@@ -54,3 +54,9 @@ no container fixado, PR e CI completa Linux/macOS/visual. Fase 04 não iniciada.
   campo de coluna antes de abrir aba PNG e importação CommonJS do decoder.
 - Proposta visual do código 022c7c01 em execução:
   https://github.com/maiam/orvalis-asset-studio/actions/runs/46496034301
+
+Proposta visual final 46496034301 concluída: 87 cenários e 261 comparações PASS;
+100 capturas revisadas (87 idênticas, 9 alteradas só no botão, 4 novas).
+Ver evidence/VISUAL-REVIEW.md e visual-comparison.json. Tolerância zero, zero retry.
+Execução manual 46496572966 cancelada antes da integração das referências: não
+conta como evidência de aprovação. CI completa da PR ainda é obrigatória.
