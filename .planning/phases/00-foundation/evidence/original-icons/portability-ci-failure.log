@@ -1,0 +1,24 @@
+lint	Run npm run check:icons	﻿2026-11-30T00:22:50.1082157Z ##[group]Run npm run check:icons
+lint	Run npm run check:icons	2026-11-30T00:22:50.1082423Z ^[[36;1mnpm run check:icons^[[0m
+lint	Run npm run check:icons	2026-11-30T00:22:50.1110478Z shell: /usr/bin/bash -e {0}
+lint	Run npm run check:icons	2026-11-30T00:22:50.1110690Z ##[endgroup]
+lint	Run npm run check:icons	2026-11-30T00:22:50.1890068Z 
+lint	Run npm run check:icons	2026-11-30T00:22:50.1890686Z > piskel@0.15.2-SNAPSHOT check:icons
+lint	Run npm run check:icons	2026-11-30T00:22:50.1891272Z > node scripts/build-original-icons.js --check
+lint	Run npm run check:icons	2026-11-30T00:22:50.1891641Z 
+lint	Run npm run check:icons	2026-11-30T00:22:50.6905312Z /home/runner/work/orvalis-asset-studio/orvalis-asset-studio/scripts/build-original-icons.js:82
+lint	Run npm run check:icons	2026-11-30T00:22:50.6906328Z       throw new Error("Generated icon differs: " + name);
+lint	Run npm run check:icons	2026-11-30T00:22:50.6906948Z       ^
+lint	Run npm run check:icons	2026-11-30T00:22:50.6907097Z 
+lint	Run npm run check:icons	2026-11-30T00:22:50.6907630Z Error: Generated icon differs: assets-src/ui-original/v01/svg/settings-gear-white.svg
+lint	Run npm run check:icons	2026-11-30T00:22:50.6908446Z     at Object.<anonymous> (/home/runner/work/orvalis-asset-studio/orvalis-asset-studio/scripts/build-original-icons.js:82:13)
+lint	Run npm run check:icons	2026-11-30T00:22:50.6909044Z     at Module._compile (node:internal/modules/cjs/loader:1781:14)
+lint	Run npm run check:icons	2026-11-30T00:22:50.6909471Z     at Object..js (node:internal/modules/cjs/loader:1913:10)
+lint	Run npm run check:icons	2026-11-30T00:22:50.6909804Z     at Module.load (node:internal/modules/cjs/loader:1505:32)
+lint	Run npm run check:icons	2026-11-30T00:22:50.6910137Z     at Function._load (node:internal/modules/cjs/loader:1309:12)
+lint	Run npm run check:icons	2026-11-30T00:22:50.6910494Z     at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+lint	Run npm run check:icons	2026-11-30T00:22:50.6910986Z     at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+lint	Run npm run check:icons	2026-11-30T00:22:50.6911387Z     at node:internal/main/run_main_module:36:49
+lint	Run npm run check:icons	2026-11-30T00:22:50.6911550Z 
+lint	Run npm run check:icons	2026-11-30T00:22:50.6911627Z Node.js v22.23.5
+lint	Run npm run check:icons	2026-11-30T00:22:50.7023155Z ##[error]Process completed with exit code 1.

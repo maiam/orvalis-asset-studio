@@ -43,6 +43,11 @@ README upstream recebeu somente um aviso inicial do fork; LICENSE intacta.
   imagens reais de layout, transformação e camadas; sem cortes observados.
 - Referências aceitas como mudança intencional de desenho e registradas no Git.
   Tolerância visual continua zero, sem retries. CI completa ainda em andamento.
+- Integrações locais: 790/790 PASS, zero retries.
+- Primeira CI completa (46328520562) detectou diferença textual no SVG da
+  engrenagem: últimos bits dos resultados trigonométricos variam entre CPUs.
+  Coordenadas normalizadas a dez casas decimais; derivados e CI repetidos.
+  A falha foi preservada como evidência, sem afrouxar a comparação.
 - Prévia v01 revisada tecnicamente; não há aprovação artística do usuário.
 - Evidências: evidence/original-icons/.
 

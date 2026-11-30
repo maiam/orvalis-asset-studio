@@ -1,0 +1,5 @@
+
+> piskel@0.15.2-SNAPSHOT build:icons
+> node scripts/build-original-icons.js
+
+PASS: 37 original raster roles (74 PNGs), 18 original glyphs; 132 generated files.

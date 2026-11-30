@@ -7,7 +7,9 @@ const poly = (points, hole = false) => {
     return s + p[0] * q[1] - q[0] * p[1];
   }, 0);
   if (area < 0 !== hole) points = [...points].reverse();
-  return "M" + points.map((p) => p.join(" ")).join("L") + "Z";
+  // Trigonometric results can differ in the last bits across CPU architectures.
+  // Fixed decimal precision keeps the editable SVG source portable.
+  return "M" + points.map((p) => p.map((n) => Number(n.toFixed(10))).join(" ")).join("L") + "Z";
 };
 const rect = (x, y, w, h, hole = false) =>
   poly(

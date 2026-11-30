@@ -1,7 +1,7 @@
 [
   {
     "path": "assets-src/ui-original/v01/svg/common-backup-white.svg",
-    "sha256": "4a7a0b9f91040940738c1bd2edfb228795619d03ffb07b94ab7a228c620d1147"
+    "sha256": "25547fb2860b419cfc46720842feb06483b7992cc92e18fb2e9323301480e297"
   },
   {
     "path": "src/img/icons/common/common-backup-white.png",
@@ -157,7 +157,7 @@
   },
   {
     "path": "assets-src/ui-original/v01/svg/settings-gear-white.svg",
-    "sha256": "5466230a486f8f9ddacf73656ef9d8a57117e94dfccafceb63c7c948a13ed7fe"
+    "sha256": "a3c682959ef5f3efa87a5a9cccd7f64890cfcc7a725e43b717a27c44ec46b421"
   },
   {
     "path": "src/img/icons/settings/settings-gear-white.png",
@@ -241,7 +241,7 @@
   },
   {
     "path": "assets-src/ui-original/v01/svg/tool-dithering.svg",
-    "sha256": "c9dc99422862c55614cbeb789899652147c7a212c90259cf8014d9b074d40603"
+    "sha256": "d014266c0aef6a9e7b6f475d67a494e5f18bb5c752ca7850f630fbf8da9eb318"
   },
   {
     "path": "src/img/icons/tools/tool-dithering.png",
@@ -361,7 +361,7 @@
   },
   {
     "path": "assets-src/ui-original/v01/svg/tool-stroke.svg",
-    "sha256": "d0ef5c50d20576e01089fb37cc30961f63e2b0c71e7abd63b30a5d6269941b25"
+    "sha256": "a65eeede90c13e3207f19f40faadb0e771c5f671d7834151c1ebeb7e46db7e28"
   },
   {
     "path": "src/img/icons/tools/tool-stroke.png",
@@ -489,7 +489,7 @@
   },
   {
     "path": "assets-src/ui-original/v01/svg/font-close.svg",
-    "sha256": "af812f118073ce095a16adb2053f7a8ad64485c7cab95ad46977306609d8b50e"
+    "sha256": "8f08f07628653cc9e8e9e41d72a4c614989969f9a36974eb0aa1175bd6a07ad1"
   },
   {
     "path": "assets-src/ui-original/v01/svg/font-minus.svg",
@@ -509,11 +509,11 @@
   },
   {
     "path": "assets-src/ui-original/v01/svg/font-arrow-up-thin.svg",
-    "sha256": "f0c7afc5d32c9ddf62b4aab4a87c07cf76ceeacd15e74676e3257fabaaed2cd1"
+    "sha256": "66fe7a4d36d76d934a849423d870fe1b7d213f230aa095d9ed0f7c4631646675"
   },
   {
     "path": "assets-src/ui-original/v01/svg/font-arrow-down-thin.svg",
-    "sha256": "2f03fcff58195f962bfc8f6902f02197f60243264d27f0c5b9c9a05afdb2b950"
+    "sha256": "be868adb0fc27f4fc86694a7b81a0366f17374e1b305184410ff660df26bf662"
   },
   {
     "path": "assets-src/ui-original/v01/orvalis-ui.svg",
