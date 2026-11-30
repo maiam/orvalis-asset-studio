@@ -1,6 +1,6 @@
 /* Pixel-rendering fixtures exclude controls overlapping the canvas.
    The complete drawer remains covered by the strict visual project. */
-#application-action-section .drawer,
-#application-action-section .drawer * {
+#application-action-section,
+#application-action-section * {
   visibility: hidden !important;
 }

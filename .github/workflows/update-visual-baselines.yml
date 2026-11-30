@@ -26,7 +26,11 @@ jobs:
       - name: Check that the new baselines are stable
         if: inputs.scope != 'canvas'
         run: npm run visual -- --repeat-each=3
-      - name: Propose clean canvas references (no overlapping drawer)
+      - name: Remove old canvas references before clean capture
+        if: inputs.scope != 'visual'
+        run: rm tests/e2e/playwright/integration/settings/test-preferences-{misc,tile}/snapshots/*.png
+        shell: bash
+      - name: Propose clean canvas references (no overlapping controls)
         if: inputs.scope != 'visual'
         run: npx playwright test --project=integration tests/e2e/playwright/integration/settings/test-preferences-misc/test-preferences-misc.spec.ts tests/e2e/playwright/integration/settings/test-preferences-tile/test-preferences-tile.spec.ts --update-snapshots --workers=2 --retries=0
       - name: Check that canvas references are stable
