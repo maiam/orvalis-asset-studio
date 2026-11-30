@@ -1,3 +1,4 @@
+import { t } from "@/studio/I18n";
 import { Events } from "@/Events";
 import { app } from "@/app";
 import { Dom } from "@/utils/Dom";
@@ -161,7 +162,9 @@ export class ImportController extends AbstractSettingController {
   }
 
   onRestorePreviousSessionClick_(): void {
-    if (window.confirm("This will erase your current workspace. Continue ?")) {
+    if (
+      window.confirm(t("This will erase your current workspace. Continue ?"))
+    ) {
       assertInitialized(app.backupService, "backupService").load();
       $.publish(Events.CLOSE_SETTINGS_DRAWER);
     }

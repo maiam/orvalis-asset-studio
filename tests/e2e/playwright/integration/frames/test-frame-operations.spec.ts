@@ -437,7 +437,7 @@ test.describe('Frame operations', () => {
 
   // ─── Overflow ─────────────────────────────────────────────────
 
-  test('a long frames list should scroll, with hints at the top and bottom', { tag: ['@frames.overflow'] }, async ({ page }) => {
+  test('a long timeline should scroll, with hints at the left and right', { tag: ['@frames.overflow'] }, async ({ page }) => {
     await openEditor(page);
     const topHint = testId(page, 'frame-list-top-hint');
     const bottomHint = testId(page, 'frame-list-bottom-hint');
@@ -451,6 +451,8 @@ test.describe('Frame operations', () => {
       await page.keyboard.press('n');
       await assertFrameCount(page, count);
     }
+    // New selection follows the last added frame. Inspect overflow from the start.
+    await page.locator('#preview-list-scroller').evaluate(el => { el.scrollLeft = 0; });
     await expect(getFrameTiles(page).first()).toBeInViewport();
     await expect(getFrameTiles(page).last()).not.toBeInViewport();
     await expect(topHint).not.toBeInViewport();

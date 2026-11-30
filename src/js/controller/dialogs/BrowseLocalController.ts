@@ -1,3 +1,4 @@
+import { t } from "@/studio/I18n";
 import { app } from "@/app";
 import type { SavedPiskelInfo } from "@/database/PiskelDatabase";
 import type { IndexedDbStorageService } from "@/service/storage/IndexedDbStorageService";
@@ -34,14 +35,18 @@ export class BrowseLocalController extends AbstractDialogController {
     const action = (evt.target as HTMLElement).getAttribute("data-action");
     const name = (evt.target as HTMLElement).getAttribute("data-name");
     if (action === "load") {
-      if (window.confirm("This will erase your current piskel. Continue ?")) {
+      if (
+        window.confirm(t("This will erase your current piskel. Continue ?"))
+      ) {
         assertInitialized(this.service_, "service_").load(String(name));
         this.closeDialog();
       }
     } else if (action === "delete") {
       if (
         window.confirm(
-          "This will permanently DELETE this piskel from your computer. Continue ?"
+          t(
+            "This will permanently DELETE this piskel from your computer. Continue ?"
+          )
         )
       ) {
         assertInitialized(this.service_, "service_").remove(String(name));

@@ -1,3 +1,4 @@
+import { t } from "@/studio/I18n";
 import { Constants } from "@/Constants";
 import { Events } from "@/Events";
 import type { PublicPiskelController } from "@/controller/piskel/PublicPiskelController";
@@ -50,7 +51,7 @@ export class ImportService {
   onPiskelFileImportFailed_(reason: string): void {
     $.publish(Events.SHOW_NOTIFICATION, [
       {
-        content: "Piskel file import failed (" + reason + ")",
+        content: t("Piskel file import failed ({reason})", { reason }),
         hideDelay: 10000
       }
     ]);

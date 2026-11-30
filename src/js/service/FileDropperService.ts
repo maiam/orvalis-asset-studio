@@ -1,3 +1,4 @@
+import { t } from "@/studio/I18n";
 import { Constants } from "@/Constants";
 import { Events } from "@/Events";
 import { app } from "@/app";
@@ -83,7 +84,7 @@ export class FileDropperService {
   }
 
   onPiskelFileLoaded_(piskel: Piskel): void {
-    if (window.confirm(Constants.CONFIRM_OVERWRITE)) {
+    if (window.confirm(t(Constants.CONFIRM_OVERWRITE))) {
       assertInitialized(app.piskelController, "piskelController").setPiskel(
         piskel
       );

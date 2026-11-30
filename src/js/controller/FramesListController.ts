@@ -30,6 +30,7 @@ export class FramesListController {
   cachedFrameProcessor: CachedFrameProcessor<HTMLCanvasElement>;
   previewListScroller: HTMLElement | undefined;
   zoom: number | undefined;
+  lastVisibleIndex = -1;
   tiles: HTMLElement[] | undefined;
   addFrameTile: HTMLDivElement | null | undefined;
   resizeTimer: number | undefined;
@@ -69,10 +70,29 @@ export class FramesListController {
       "#preview-list-scroller"
     );
     this.previewListScroller.addEventListener(
+      "wheel",
+      (event) => {
+        if (Math.abs(event.deltaY) > Math.abs(event.deltaX)) {
+          assertInitialized(
+            this.previewListScroller,
+            "previewListScroller"
+          ).scrollLeft += event.deltaY;
+          event.preventDefault();
+        }
+      },
+      { passive: false }
+    );
+    this.previewListScroller.addEventListener(
       "scroll",
       this.updateScrollerOverflows.bind(this)
     );
     this.container.addEventListener("click", this.onContainerClick_.bind(this));
+    new ResizeObserver(() => {
+      this.previewList
+        .querySelector<HTMLElement>(".selected")
+        ?.scrollIntoView({ block: "nearest", inline: "nearest" });
+      this.updateScrollerOverflows();
+    }).observe(this.previewListScroller);
     this.updateScrollerOverflows();
   }
 
@@ -108,27 +128,27 @@ export class FramesListController {
       this.previewListScroller,
       "previewListScroller"
     );
-    const scrollerHeight = scroller.offsetHeight;
-    const scrollTop = scroller.scrollTop;
-    const scrollerContentHeight = this.previewList.offsetHeight;
-    const treshold = Dom.getElement<HTMLElement>(
+    const viewportWidth = scroller.clientWidth;
+    const scrollLeft = scroller.scrollLeft;
+    const contentWidth = this.previewList.scrollWidth;
+    const threshold = Dom.getElement<HTMLElement>(
       ".top-overflow",
       this.container
-    ).offsetHeight;
-    let overflowTop = false;
-    let overflowBottom = false;
+    ).offsetWidth;
+    let overflowStart = false;
+    let overflowEnd = false;
 
-    if (scrollerHeight < scrollerContentHeight) {
-      if (scrollTop > treshold) {
-        overflowTop = true;
+    if (viewportWidth < contentWidth) {
+      if (scrollLeft > threshold) {
+        overflowStart = true;
       }
-      const scrollBottom = scrollerContentHeight - scrollTop - scrollerHeight;
-      if (scrollBottom > treshold) {
-        overflowBottom = true;
+      const scrollEnd = contentWidth - scrollLeft - viewportWidth;
+      if (scrollEnd > threshold) {
+        overflowEnd = true;
       }
     }
-    this.container.classList.toggle("top-overflow-visible", overflowTop);
-    this.container.classList.toggle("bottom-overflow-visible", overflowBottom);
+    this.container.classList.toggle("top-overflow-visible", overflowStart);
+    this.container.classList.toggle("bottom-overflow-visible", overflowEnd);
   }
 
   onContainerClick_(event: Event): void {
@@ -261,6 +281,14 @@ export class FramesListController {
     assertInitialized(this.tiles, "tiles")[
       this.piskelController.getCurrentFrameIndex()
     ].classList.add("selected");
+    const index = this.piskelController.getCurrentFrameIndex();
+    if (index !== this.lastVisibleIndex) {
+      assertInitialized(this.tiles, "tiles")[index].scrollIntoView({
+        block: "nearest",
+        inline: "nearest"
+      });
+      this.lastVisibleIndex = index;
+    }
   }
 
   createPreviews_(): void {
@@ -287,10 +315,13 @@ export class FramesListController {
     newFrameButton.setAttribute("data-test-id", "add-frame-button");
     newFrameButton.innerHTML =
       '<div class="add-frame-action-icon icon-frame-plus-white">' +
-      '</div><div class="label">Add new frame</div>';
+      '</div><div class="label" data-i18n="Add new frame">Add new frame</div>';
     this.previewList.appendChild(newFrameButton);
     this.addFrameTile = newFrameButton;
 
+    this.previewList
+      .querySelector<HTMLElement>(".selected")
+      ?.scrollIntoView({ block: "nearest", inline: "nearest" });
     this.updateScrollerOverflows();
   }
 
@@ -303,7 +334,7 @@ export class FramesListController {
       update: this.onUpdate_.bind(this),
       stop: this.onSortableStop_.bind(this),
       items: ".preview-tile",
-      axis: "y",
+      axis: "x",
       tolerance: "pointer"
     });
     $(this.previewList).disableSelection();
@@ -390,7 +421,7 @@ export class FramesListController {
     cloneFrameButton.setAttribute("data-placement", "right");
     cloneFrameButton.setAttribute("data-tile-number", String(tileNumber));
     cloneFrameButton.setAttribute("data-tile-action", ACTION.CLONE);
-    cloneFrameButton.setAttribute("title", "Duplicate this frame");
+    cloneFrameButton.setAttribute("data-i18n-title", "Duplicate this frame");
     cloneFrameButton.className =
       "tile-overlay duplicate-frame-action icon-frame-duplicate-white";
     cloneFrameButton.setAttribute("data-test-id", "duplicate-frame-button");
@@ -400,7 +431,7 @@ export class FramesListController {
     const deleteButton = document.createElement("button");
     deleteButton.setAttribute("rel", "tooltip");
     deleteButton.setAttribute("data-placement", "right");
-    deleteButton.setAttribute("title", "Delete this frame");
+    deleteButton.setAttribute("data-i18n-title", "Delete this frame");
     deleteButton.setAttribute("data-tile-number", String(tileNumber));
     deleteButton.setAttribute("data-tile-action", ACTION.DELETE);
     deleteButton.className =
@@ -416,7 +447,7 @@ export class FramesListController {
     // Add tile count
     const tileCount = document.createElement("button");
     tileCount.setAttribute("rel", "tooltip");
-    tileCount.setAttribute("title", "Toggle for preview");
+    tileCount.setAttribute("data-i18n-title", "Toggle for preview");
     tileCount.setAttribute("data-tile-number", String(tileNumber));
     tileCount.setAttribute("data-tile-action", ACTION.TOGGLE);
     tileCount.className = "tile-overlay tile-count toggle-frame-action";

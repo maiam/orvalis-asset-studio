@@ -1,3 +1,4 @@
+import { localizeText } from "@/studio/I18n";
 import { Events } from "@/Events";
 import { Dom } from "@/utils/Dom";
 import { EventUtils, type ListenerCallback } from "@/utils/Event";
@@ -27,7 +28,7 @@ export class AbstractDialogController {
   setTitle(title: string): void {
     const dialogTitle = document.querySelector<HTMLElement>(".dialog-title");
     if (dialogTitle) {
-      dialogTitle.innerText = title;
+      localizeText(dialogTitle, title);
     }
   }
 }

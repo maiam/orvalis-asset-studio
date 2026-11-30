@@ -1,3 +1,4 @@
+import { annotate } from "@/studio/I18n";
 import type { Shortcut } from "@/service/keyboard/Shortcut";
 import { Template } from "./Template";
 import { UserAgent } from "./UserAgent";
@@ -16,12 +17,14 @@ export const TooltipFormatter = {
   ): string {
     const tpl = Template.get("tooltip-container-template");
     const shortcutText = shortcut ? "(" + shortcut.getDisplayKey() + ")" : "";
-    return Template.replace(tpl, {
-      helptext: helpText,
-      shortcut: shortcutText,
-      // Avoid sanitization for descriptors (markup)
-      "!descriptors!": this.formatDescriptors_(descriptors)
-    });
+    return annotate(
+      Template.replace(tpl, {
+        helptext: helpText,
+        shortcut: shortcutText,
+        // Avoid sanitization for descriptors (markup)
+        "!descriptors!": this.formatDescriptors_(descriptors)
+      })
+    );
   },
 
   formatDescriptors_(descriptors: TooltipDescriptor[] | undefined): string {

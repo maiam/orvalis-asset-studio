@@ -1,3 +1,4 @@
+import { t } from "@/studio/I18n";
 import { Events } from "@/Events";
 import { ArrayUtils } from "@/utils/Array";
 import { KeyUtils } from "./KeyUtils";
@@ -109,7 +110,7 @@ export class ShortcutService {
     if (isForbiddenKey) {
       $.publish(Events.SHOW_NOTIFICATION, [
         {
-          content: "Key cannot be remapped (" + keyAsString + ")",
+          content: t("Key cannot be remapped ({key})", { key: keyAsString }),
           hideDelay: 5000
         }
       ]);
@@ -125,7 +126,7 @@ export class ShortcutService {
       if (s.removeKeys([key])) {
         $.publish(Events.SHOW_NOTIFICATION, [
           {
-            content: "Shortcut key removed for " + s.getId(),
+            content: t("Shortcut key removed for {id}", { id: s.getId() }),
             hideDelay: 5000
           }
         ]);

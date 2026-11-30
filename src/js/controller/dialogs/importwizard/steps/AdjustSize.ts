@@ -1,3 +1,4 @@
+import { annotate, localizeText } from "@/studio/I18n";
 import type { Piskel } from "@/model/Piskel";
 import { Dom } from "@/utils/Dom";
 import { StringUtils } from "@/utils/StringUtils";
@@ -93,17 +94,20 @@ export class AdjustSize extends AbstractImportStep {
       ".import-resize-anchor-info",
       this.container
     );
+    delete anchorInfo.dataset.i18n;
     if (isBigger && keep) {
-      anchorInfo.innerHTML = [
-        '<div class="import-resize-warning">',
-        "  Imported content will be cropped!",
-        "</div>",
-        "Select crop anchor:"
-      ].join("");
+      anchorInfo.innerHTML = annotate(
+        [
+          '<div class="import-resize-warning">',
+          "  Imported content will be cropped!",
+          "</div>",
+          "Select crop anchor:"
+        ].join("")
+      );
     } else if (isBigger) {
-      anchorInfo.innerHTML = "Select resize anchor:";
+      localizeText(anchorInfo, "Select resize anchor:");
     } else {
-      anchorInfo.innerHTML = "Select position anchor:";
+      localizeText(anchorInfo, "Select position anchor:");
     }
   }
 

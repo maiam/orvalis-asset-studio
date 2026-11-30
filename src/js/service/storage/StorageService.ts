@@ -1,3 +1,4 @@
+import { t } from "@/studio/I18n";
 import { Events } from "@/Events";
 import { app } from "@/app";
 import type { PublicPiskelController } from "@/controller/piskel/PublicPiskelController";
@@ -122,7 +123,7 @@ export class StorageService {
   onSaveSuccess_(): void {
     $.publish(Events.SHOW_NOTIFICATION, [
       {
-        content: "Successfully saved !",
+        content: t("Successfully saved !"),
         hideDelay: 3000
       }
     ]);
@@ -131,7 +132,7 @@ export class StorageService {
   }
 
   onSaveError_(errorMessage: string): Promise<never> {
-    let errorText = "Saving failed";
+    let errorText = t("Saving failed");
     if (errorMessage) {
       errorText += " : " + errorMessage;
     }

@@ -1,3 +1,4 @@
+import { annotate, t } from "@/studio/I18n";
 import { Events } from "@/Events";
 import { app } from "@/app";
 import { KeyUtils } from "@/service/keyboard/KeyUtils";
@@ -59,7 +60,7 @@ export class CheatsheetController extends AbstractDialogController {
   onRestoreDefaultsClick_(): void {
     if (
       window.confirm(
-        "Replace all custom shortcuts by the default Piskel shortcuts ?"
+        t("Replace all custom shortcuts by the default Piskel shortcuts ?")
       )
     ) {
       assertInitialized(
@@ -210,15 +211,17 @@ export class CheatsheetController extends AbstractDialogController {
       ? "Click to edit the key"
       : "Shortcut cannot be remapped";
 
-    const markup = Template.replace(shortcutTemplate, {
-      id: shortcut.getId(),
-      title: title,
-      icon: descriptor.iconClass,
-      description: description,
-      // Avoid sanitization
-      "!key!": this.formatKey_(shortcut.getDisplayKey()),
-      className: shortcutClasses.join(" ")
-    });
+    const markup = annotate(
+      Template.replace(shortcutTemplate, {
+        id: shortcut.getId(),
+        title: title,
+        icon: descriptor.iconClass,
+        description: description,
+        // Avoid sanitization
+        "!key!": this.formatKey_(shortcut.getDisplayKey()),
+        className: shortcutClasses.join(" ")
+      })
+    );
 
     return markup;
   }

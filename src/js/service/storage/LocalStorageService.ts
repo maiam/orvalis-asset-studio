@@ -1,3 +1,4 @@
+import { t } from "@/studio/I18n";
 import { app } from "@/app";
 import type { PublicPiskelController } from "@/controller/piskel/PublicPiskelController";
 import type { Piskel } from "@/model/Piskel";
@@ -37,7 +38,7 @@ export class LocalStorageService {
       ).getPiskel(name)
     ) {
       const confirmOverwrite = window.confirm(
-        "There is already a piskel saved as " + name + ". Overwrite ?"
+        t("There is already a piskel saved as {name}. Overwrite ?", { name })
       );
       if (!confirmOverwrite) {
         return Promise.reject(

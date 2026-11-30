@@ -1,3 +1,4 @@
+import { t } from "@/studio/I18n";
 import { Constants } from "@/Constants";
 import { Events } from "@/Events";
 import { app } from "@/app";
@@ -138,7 +139,7 @@ export class SessionDetails {
 
   onContainerClick_(evt: Event): void {
     const action = (evt.target as HTMLElement).dataset.action;
-    if (action == "load" && window.confirm(Constants.CONFIRM_OVERWRITE)) {
+    if (action == "load" && window.confirm(t(Constants.CONFIRM_OVERWRITE))) {
       const snapshotId = Number((evt.target as HTMLElement).dataset.snapshotId);
       assertInitialized(app.backupService, "backupService")
         .loadSnapshotById(snapshotId)

@@ -1,3 +1,4 @@
+import { localizeText } from "@/studio/I18n";
 import { app } from "@/app";
 import type { Piskel } from "@/model/Piskel";
 import { CanvasUtils } from "@/utils/CanvasUtils";
@@ -90,7 +91,7 @@ export class ImageImport extends AbstractImportStep {
     );
 
     if (this.piskelController.isEmpty()) {
-      assertInitialized(this.nextButton, "nextButton").textContent = "import";
+      localizeText(assertInitialized(this.nextButton, "nextButton"), "import");
     }
   }
 

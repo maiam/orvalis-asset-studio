@@ -1,3 +1,4 @@
+import { t } from "@/studio/I18n";
 import { Constants } from "@/Constants";
 import { Events } from "@/Events";
 import type { Piskel } from "@/model/Piskel";
@@ -203,7 +204,7 @@ export class ImportWizard extends AbstractDialogController {
 
     if (mode === SelectMode.MODES.REPLACE) {
       // Replace the current piskel and close the dialog.
-      if (window.confirm(Constants.CONFIRM_OVERWRITE)) {
+      if (window.confirm(t(Constants.CONFIRM_OVERWRITE))) {
         this.piskelController.setPiskel(piskel);
         this.closeDialog();
       }

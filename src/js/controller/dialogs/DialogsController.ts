@@ -67,6 +67,7 @@ export class DialogsController {
   dialogContainer_: HTMLElement | undefined;
   dialogWrapper_: HTMLElement | undefined;
   isHiding_: boolean | undefined;
+  returnFocus_: HTMLElement | null = null;
 
   constructor(piskelController: PublicPiskelController) {
     this.piskelController = piskelController;
@@ -103,6 +104,7 @@ export class DialogsController {
 
     // adding the .animated class here instead of in the markup to avoid an animation during app startup
     this.dialogWrapper_.classList.add("animated");
+    this.dialogWrapper_.setAttribute("inert", "");
     EventUtils.addEventListener(
       this.dialogWrapper_,
       "click",
@@ -147,6 +149,10 @@ export class DialogsController {
       return;
     }
 
+    this.returnFocus_ =
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null;
     const config = dialogs[dialogId];
     if (!config) {
       console.error(
@@ -176,6 +182,64 @@ export class DialogsController {
     assertInitialized(this.dialogWrapper_, "dialogWrapper_").classList.add(
       "show"
     );
+    const container = assertInitialized(
+      this.dialogContainer_,
+      "dialogContainer_"
+    );
+    assertInitialized(this.dialogWrapper_, "dialogWrapper_").removeAttribute(
+      "inert"
+    );
+    container.setAttribute("role", "dialog");
+    container.setAttribute("aria-modal", "true");
+    container.tabIndex = -1;
+    const close = container.querySelector<HTMLElement>(".dialog-close");
+    if (close) {
+      close.tabIndex = 0;
+      close.setAttribute("role", "button");
+      close.dataset.i18nAriaLabel = "Close";
+      close.onkeydown = (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          this.hideDialog();
+        }
+      };
+    }
+    container.onkeydown = (event) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        event.stopPropagation();
+        this.hideDialog();
+      }
+      if (event.key !== "Tab") {
+        return;
+      }
+      const items = Array.from(
+        container.querySelectorAll<HTMLElement>(
+          'button, input, select, textarea, a[href], [tabindex="0"]'
+        )
+      ).filter(
+        (el) => !el.hasAttribute("disabled") && el.getClientRects().length > 0
+      );
+      const first = items[0],
+        last = items[items.length - 1];
+      if (!first) {
+        event.preventDefault();
+        container.focus();
+      } else if (
+        event.shiftKey &&
+        (document.activeElement === first ||
+          document.activeElement === container)
+      ) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+    if (!container.contains(document.activeElement)) {
+      (close || container).focus();
+    }
   }
 
   hideDialog(): void {
@@ -190,8 +254,12 @@ export class DialogsController {
     assertInitialized(this.dialogWrapper_, "dialogWrapper_").classList.remove(
       "show"
     );
-    window.setTimeout(this.cleanupDialogContainer_.bind(this), 500);
     this.isHiding_ = true;
+    assertInitialized(this.dialogWrapper_, "dialogWrapper_").setAttribute(
+      "inert",
+      ""
+    );
+    this.cleanupDialogContainer_();
   }
 
   cleanupDialogContainer_(): void {
@@ -209,6 +277,9 @@ export class DialogsController {
 
     assertInitialized(this.dialogContainer_, "dialogContainer_").innerHTML = "";
     this.isHiding_ = false;
+    if (this.returnFocus_?.isConnected) {
+      this.returnFocus_.focus();
+    }
   }
 
   isDisplayingDialog_(): boolean {

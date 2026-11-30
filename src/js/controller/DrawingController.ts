@@ -617,31 +617,19 @@ export class DrawingController {
   }
 
   getAvailableHeight_(): number {
-    return Dom.getElement<HTMLElement>("#main-wrapper").getBoundingClientRect()
-      .height;
-  }
-
-  getSelectorWidth_(selector: string): number {
-    return Dom.getElement<HTMLElement>(selector).getBoundingClientRect().width;
+    return Math.max(
+      1,
+      assertInitialized(this.container.parentElement, "canvas parent")
+        .clientHeight
+    );
   }
 
   getAvailableWidth_(): number {
-    const leftSectionWidth = this.getSelectorWidth_(".left-column");
-    const rightSectionWidth = this.getSelectorWidth_(".right-column");
-    const toolsContainerWidth = this.getSelectorWidth_("#tool-section");
-    const settingsContainerWidth = this.getSelectorWidth_(
-      "#application-action-section"
+    return Math.max(
+      1,
+      assertInitialized(this.container.parentElement, "canvas parent")
+        .clientWidth
     );
-
-    const usedWidth =
-      leftSectionWidth +
-      rightSectionWidth +
-      toolsContainerWidth +
-      settingsContainerWidth;
-    const availableWidth = this.getSelectorWidth_("#main-wrapper") - usedWidth;
-
-    const comfortMargin = 10;
-    return availableWidth - comfortMargin;
   }
 
   getContainerHeight_(): number {

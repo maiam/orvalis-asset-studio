@@ -116,7 +116,11 @@ export class PalettesListController {
 
     const html = palettes
       .map(function (palette: PaletteLike) {
-        return Template.replace('<option value="{{id}}">{{name}}</option>', {
+        const template =
+          palette.id === Constants.CURRENT_COLORS_PALETTE_ID
+            ? '<option value="{{id}}" data-i18n="Current colors">{{name}}</option>'
+            : '<option value="{{id}}">{{name}}</option>';
+        return Template.replace(template, {
           id: palette.id,
           name: palette.name
         });

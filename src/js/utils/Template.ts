@@ -1,3 +1,4 @@
+import { annotate } from "@/studio/I18n";
 export type TemplateValue = string | number | boolean | null | undefined;
 export type TemplateDict = Record<string, TemplateValue>;
 
@@ -9,7 +10,7 @@ export const Template = {
     if (!templates[templateId]) {
       const template = document.getElementById(templateId);
       if (template) {
-        templates[templateId] = template.innerHTML;
+        templates[templateId] = annotate(template.innerHTML);
       } else {
         console.error("Could not find template for id :", templateId);
       }
@@ -83,7 +84,9 @@ export const Template = {
     // Apply the unsafe string as text content and
     dummyEl.textContent =
       string === null || string === undefined ? null : String(string);
-    const sanitizedString = dummyEl.innerHTML;
+    const sanitizedString = dummyEl.innerHTML
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
 
     dummyEl.innerHTML = "";
 

@@ -1,3 +1,4 @@
+import { t } from "@/studio/I18n";
 import { app } from "@/app";
 import type { Session } from "@/database/BackupDatabase";
 import { DateUtils } from "@/utils/DateUtils";
@@ -111,7 +112,7 @@ export class SelectSession {
       this.backupsController.backupsData.selectedSession = sessionId;
       this.backupsController.next();
     } else if (action == "delete") {
-      if (window.confirm("Are you sure you want to delete this session?")) {
+      if (window.confirm(t("Are you sure you want to delete this session?"))) {
         const sessionItem = (evt.target as HTMLElement).closest(
           ".session-item"
         );

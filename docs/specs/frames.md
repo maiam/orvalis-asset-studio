@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Manage the frames of the animation: the timeline in the left column.
+Manage the frames of the animation: the horizontal timeline below the canvas.
 
 ## Behavior
 
@@ -15,7 +15,7 @@ Manage the frames of the animation: the timeline in the left column.
 - `frames.select` Clicking a tile makes it the current frame.
 - `frames.navigate` `up` / `down` select the previous / next frame.
   Nothing happens on the first / last frame (no wrap).
-- `frames.add` The "add new frame" tile at the bottom appends an empty
+- `frames.add` The "add new frame" tile at the end of the timeline appends an empty
   frame at the end of the animation and selects it.
 - `frames.add-shortcut` `N` inserts an empty frame after the current one
   and selects it.
@@ -35,10 +35,10 @@ Manage the frames of the animation: the timeline in the left column.
   frames are added.
 - `frames.visibility-saved` Hidden frames are saved in `.piskel` files.
 - `frames.overflow` With many frames, the list scrolls, with visual hints
-  at the top and bottom when content overflows.
+  at the left and right when content overflows. Selection follows the current frame.
 - `frames.undo` Every operation above, except selection, is one undo step.
 
 ## UI and shortcuts
 
-Frames list in the left column.
+Horizontal frames list below the canvas. Up/down shortcuts remain supported.
 Shortcuts: `up`, `down`, `N`, `shift+N`.

@@ -1,3 +1,4 @@
+import { t } from "@/studio/I18n";
 import { Constants } from "@/Constants";
 import { Events } from "@/Events";
 import { app } from "@/app";
@@ -159,8 +160,9 @@ export class CreatePaletteController extends AbstractDialogController {
   deletePalette_(): void {
     if (
       window.confirm(
-        "Are you sure you want to delete palette " +
-          assertInitialized(this.palette, "palette").name
+        t("Are you sure you want to delete palette {name}", {
+          name: assertInitialized(this.palette, "palette").name
+        })
       )
     ) {
       assertInitialized(

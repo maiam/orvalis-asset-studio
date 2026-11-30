@@ -1,3 +1,4 @@
+import { t } from "@/studio/I18n";
 import { Constants } from "@/Constants";
 import { Events } from "@/Events";
 import { app } from "@/app";
@@ -279,7 +280,7 @@ export class LayersListController {
       const layerIndex = parseInt(String(index), 10);
       const layer = this.piskelController.getLayerAt(layerIndex);
       const opacity = window.prompt(
-        "Set layer opacity (value between 0 and 1)",
+        t("Set layer opacity (value between 0 and 1)"),
         String(layer.getOpacity())
       );
       this.piskelController.setLayerOpacityAt(layerIndex, opacity);

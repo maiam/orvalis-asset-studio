@@ -1,3 +1,4 @@
+import { annotate } from "@/studio/I18n";
 import { Events, type ProgressInfo, type ProgressUpdate } from "@/Events";
 import type { JQueryEvent } from "@/lib/jquery-3.7.1";
 import { Dom } from "@/utils/Dom";
@@ -33,10 +34,12 @@ export class ProgressBarController {
   }
 
   onTimerExpired_(progressInfo: ProgressInfo): void {
-    const progressBarHtml = Template.replace(this.template, {
-      name: progressInfo.name,
-      status: 0
-    });
+    const progressBarHtml = annotate(
+      Template.replace(this.template, {
+        name: progressInfo.name,
+        status: 0
+      })
+    );
 
     const progressBarEl = Template.createFromHTML(progressBarHtml);
     document.body.appendChild(progressBarEl);

@@ -1,3 +1,5 @@
+import { initTranslations } from "./studio/I18n";
+import { initStudioShell } from "./studio/StudioShell";
 import "../css/main.css";
 import "./bridge";
 import { Constants } from "./Constants";
@@ -69,6 +71,7 @@ function initTooltips_(): void {
 }
 
 function init(): void {
+  initTranslations();
   // This id is used to keep track of sessions in the BackupService.
   app.sessionId = Uuid.generate();
 
@@ -280,6 +283,7 @@ function init(): void {
   drawingLoop.start();
 
   initTooltips_();
+  initStudioShell();
 
   $.subscribe(Events.EXTERNAL_PISKEL_READY, function () {
     const externalPiskel = window._externalPiskel;

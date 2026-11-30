@@ -13,7 +13,7 @@ import {
   toggleFrameVisibility,
 } from "../testutils";
 
-const FRAME_COUNT_TO_OVERFLOW = 12;
+const FRAME_COUNT_TO_OVERFLOW = 20;
 
 const addFrames = async (page: Page, frameCount: number) => {
   for (let existing = 1; existing < frameCount; existing++) {
@@ -63,7 +63,7 @@ test.describe("Frames column", () => {
 
       // Scroll to the middle of the list.
       await page.locator("#preview-list-scroller").evaluate((scroller) => {
-        scroller.scrollTop = (scroller.scrollHeight - scroller.clientHeight) / 2;
+        scroller.scrollLeft = (scroller.scrollWidth - scroller.clientWidth) / 2;
       });
       await expect(page.locator(".top-overflow-visible.bottom-overflow-visible")).toBeAttached();
       await moveMouseAway(page);
@@ -84,7 +84,7 @@ test.describe("Frames column", () => {
       const handleBox = (await handle.boundingBox())!;
       const targetBox = (await getFrameTiles(page).nth(1).boundingBox())!;
       await page.mouse.down();
-      await page.mouse.move(handleBox.x, targetBox.y + targetBox.height / 2, { steps: 10 });
+      await page.mouse.move(targetBox.x + targetBox.width / 2, handleBox.y + handleBox.height / 2, { steps: 10 });
       await expect(page.locator(".preview-tile-drop-proxy")).toBeAttached();
 
       await expectVisualState(testId(page, "frame-list"), "frames--drag-placeholder");
