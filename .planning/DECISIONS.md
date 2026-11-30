@@ -70,3 +70,14 @@
   continua verificando a interface completa. A geração manual limpa as nove
   referências antigas antes da captura para evitar conservar uma imagem antiga
   aceita pela tolerância da integração. Artefatos nunca fazem commits ou push.
+
+- ADR-028 (2026-11-30): biblioteca usa IndexedDB próprio orvalis.asset-library,
+  UUIDs e revisões recuperáveis, sem migrar/alterar o banco legado Piskel.
+  Head, categoria e documento/revisão mudam na mesma transação com token otimista;
+  conflitos entre abas são erros explícitos. Aprovação pertence à revisão salva.
+- ADR-029: projeto portátil JSON autocontido, schema v1 validado antes da escrita,
+  colisão recusada por padrão e cópia explícita com remapeamento de todos os IDs.
+  Migração v0 de fixture ocorre por cópia; schema futuro recusado sem mutação.
+- ADR-030: PNG/canvas pode arredondar RGB de alpha baixo. Revisões guardam .piskel
+  compatível, PNG derivado e complemento de bytes RGBA exatos, com hash SHA-256.
+  Reabrir restaura bytes no modelo existente; não substituir Piskel/Layer/Frame.

@@ -1,0 +1,39 @@
+{
+  "format": "orvalis-project",
+  "schemaVersion": 0,
+  "project": {
+    "id": "project-original",
+    "name": "Orvalis antigo",
+    "kind": "orvalis",
+    "createdAt": 1
+  },
+  "assets": [
+    {
+      "id": "asset-original",
+      "projectId": "project-original",
+      "name": "Água",
+      "category": "água",
+      "headRevisionId": "revision-original",
+      "approvedRevisionId": null,
+      "version": 1
+    }
+  ],
+  "revisions": [
+    {
+      "id": "revision-original",
+      "assetId": "asset-original",
+      "parentId": null,
+      "number": 1,
+      "status": "draft",
+      "createdAt": 1,
+      "document": "{\"modelVersion\":2,\"piskel\":{\"name\":\"Água\",\"description\":\"fixture\",\"fps\":12,\"width\":1,\"height\":1,\"layers\":[\"{\\\"name\\\":\\\"Camada\\\",\\\"opacity\\\":1,\\\"frameCount\\\":1,\\\"chunks\\\":[{\\\"layout\\\":[[0]],\\\"base64PNG\\\":\\\"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4AWP4z8DQAAAEgQGA3iVNQgAAAABJRU5ErkJggg==\\\"}]}\"],\"hiddenFrames\":[]}}",
+      "png": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4AWP4z8DQAAAEgQGA3iVNQgAAAABJRU5ErkJggg==",
+      "width": 1,
+      "height": 1,
+      "frames": 1,
+      "layers": 1,
+      "palette": ["#ff000080"],
+      "digest": "46101083e08eac55ab430a06e0fc51cfa09904c72262cfa1bbf92dbddec04cbe"
+    }
+  ]
+}

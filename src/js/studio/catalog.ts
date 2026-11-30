@@ -392,5 +392,59 @@ export const portuguese: Record<string, string> = {
   saved: "salvos",
   ", size": ", tamanho",
   frame: "quadro",
-  frames: "quadros"
+  frames: "quadros",
+  "Asset library": "Biblioteca de assets",
+  "Stored only in this browser. Export a project backup to keep a portable copy.":
+    "Armazenado apenas neste navegador. Exporte um backup do projeto para manter uma cópia portátil.",
+  "Project name": "Nome do projeto",
+  "Project type": "Tipo de projeto",
+  "Free project": "Projeto livre",
+  Project: "Projeto",
+  "Create project": "Criar projeto",
+  "Asset name": "Nome do asset",
+  Category: "Categoria",
+  "Save current as new asset": "Salvar desenho como novo asset",
+  "Save opened asset revision": "Salvar revisão do asset aberto",
+  "Import PNG or .piskel": "Importar PNG ou .piskel",
+  "Search assets": "Pesquisar assets",
+  "Filter category": "Filtrar categoria",
+  "Export project backup": "Exportar backup do projeto",
+  "Restore as separate project (new IDs)":
+    "Restaurar como projeto separado (novos IDs)",
+  "Restore project backup": "Restaurar backup do projeto",
+  "No assets in this selection.": "Nenhum asset nesta seleção.",
+  "Open asset": "Abrir asset",
+  "Rename asset": "Renomear asset",
+  "Duplicate asset": "Duplicar asset",
+  Copy: "Cópia",
+  "Open revision": "Abrir revisão",
+  draft: "Rascunho",
+  review: "Em revisão",
+  approved: "Aprovado",
+  "Project created.": "Projeto criado.",
+  "Revision saved.": "Revisão salva.",
+  "Asset imported.": "Asset importado.",
+  "Discard unsaved changes and open this asset?":
+    "Descartar alterações não salvas e abrir este asset?",
+  "Project backup exported.": "Backup do projeto exportado.",
+  "Project restored.": "Projeto restaurado.",
+  "This asset changed in another tab. Reopen it before saving, or save as a new asset.":
+    "Este asset mudou em outra aba. Reabra antes de salvar ou salve como novo asset.",
+  "These project IDs already exist. Choose restore as separate project to keep both.":
+    "Os IDs deste projeto já existem. Escolha restaurar como projeto separado para manter ambos.",
+  "This backup uses a newer schema. No data was changed.":
+    "Este backup usa um formato mais recente. Nenhum dado foi alterado.",
+  "Project or asset not found.": "Projeto ou asset não encontrado.",
+  "Invalid or damaged file. No data was changed.":
+    "Arquivo inválido ou danificado. Nenhum dado foi alterado.",
+  "Local storage failed or is blocked. The last saved revision is preserved. Export a backup when storage is available.":
+    "O armazenamento local falhou ou está bloqueado. A última revisão salva foi preservada. Exporte um backup quando o armazenamento estiver disponível.",
+  "Mark as draft": "Marcar como rascunho",
+  "Request review": "Solicitar revisão",
+  "Approve saved revision": "Aprovar revisão salva",
+  Projects: "Projetos",
+  "Add or save assets": "Adicionar ou salvar assets",
+  "Find assets": "Localizar assets",
+  "Saved revisions": "Revisões salvas",
+  "Portable project backup": "Backup portátil do projeto"
 };

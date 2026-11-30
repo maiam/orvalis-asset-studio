@@ -1,9 +1,11 @@
+import { LibraryPanel } from "./library/LibraryPanel";
 import { Dom } from "@/utils/Dom";
 import { app } from "@/app";
 import { Events } from "@/Events";
 import { applyTranslations, getLocale, setLocale, type Locale } from "./I18n";
 
 export function initStudioShell(): void {
+  new LibraryPanel();
   const language = Dom.getElement<HTMLSelectElement>("#studio-language");
   language.value = getLocale();
   language.addEventListener("change", () =>

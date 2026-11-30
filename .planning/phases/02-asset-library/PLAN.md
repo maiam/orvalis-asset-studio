@@ -1,6 +1,6 @@
 # Fase 02 — Biblioteca local de assets
 
-Versão alvo: 0.3.0. Planejada; implementação não iniciada e condicionada às fases anteriores.
+Versão alvo: 0.3.0. Implementação autorizada e em verificação; ver SCHEMA.md e VERIFICATION.md.
 Entrada: Fase 01 tecnicamente verificada. Saída: todos os critérios abaixo com evidência real.
 
 ## Objetivo e entrega

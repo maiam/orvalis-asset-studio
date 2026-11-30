@@ -267,7 +267,8 @@ export const FrameUtils = {
    */
   createFramesFromChunk(
     image: HTMLImageElement | HTMLCanvasElement,
-    layout: number[][]
+    layout: number[][],
+    preserveOpacity: boolean = false
   ): ChunkFrame[] {
     const width = image.width;
     const height = image.height;
@@ -302,7 +303,8 @@ export const FrameUtils = {
           0,
           0,
           frameWidth,
-          frameHeight
+          frameHeight,
+          preserveOpacity
         );
         chunkFrames.push({
           index: layout[i][j],

@@ -138,7 +138,8 @@ export class Deserializer {
             // extract the chunkFrames from the chunk image
             const chunkFrames = FrameUtils.createFramesFromChunk(
               image,
-              chunk.layout
+              chunk.layout,
+              true
             );
             // add each image to the frames array, at the extracted index
             chunkFrames.forEach(function (chunkFrame: ChunkFrame) {

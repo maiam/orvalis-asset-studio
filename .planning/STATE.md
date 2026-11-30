@@ -85,3 +85,9 @@ Próxima ação do roteiro: incremento 02.01 de phases/02-asset-library/PLAN.md.
 A Fase 02 e posteriores continuam planejadas, sem implementação. Não há arte,
 tag, pacote ou release aprovado/publicado. O fechamento técnico não presume
 aprovação artística do usuário.
+
+## Fase 02 iniciada
+
+Autorizada pelo usuário em 2026-11-30. Branch gsd/02-asset-library.
+Contrato em phases/02-asset-library/SCHEMA.md; início de 02.01, armazenamento
+isolado e fixtures antes da interface e dos dados reais. Não iniciada a Fase 03.
