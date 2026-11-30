@@ -10,9 +10,9 @@ anteriores permanecem preservados como histórico. Não é aprovação de releas
 | F00-01 — histórico completo e baseline fixado | PASS | VERIFICATION.md; merge bd191f42, 2.090 commits upstream e oito commits GSD preservados |
 | F00-02 — licença e atribuições | PASS para o produto atual; referências antigas têm lacunas documentadas e não são usadas no build | THIRD_PARTY_NOTICES.md; REMEDIATION.md; ORIGINAL-ICONS.md |
 | F00-03 — instalação pelo lock e dependências | PASS; npm audit sem achados reportados | evidence/original-icons/final-ci.log e dependency-licenses.json |
-| F00-04 — lint, build, testes e propagação de falhas | PASS; 8 avisos herdados no lint | final-ci.log; evidence/test-failure-propagation.log; run-test-ci.sh |
+| F00-04 — lint, build, testes e propagação de falhas | PASS; 8 avisos herdados no lint | evidence/original-icons/final-ci.log; evidence/test-failure-propagation.log; run-test-ci.sh |
 | F00-05 — fluxos essenciais | PASS em navegador automatizado; não representa aprovação manual do usuário | integration/foundation/test-baseline-16.spec.ts e suítes de integração; 790 PASS por sistema |
-| F00-06 — CI sem publicação e evidências | PASS; conteúdos somente leitura e private=true | .github/workflows/ci.yml; package.json; final-ci.json |
+| F00-06 — CI sem publicação e evidências | PASS; conteúdos somente leitura e private=true | .github/workflows/ci.yml; package.json; evidence/original-icons/final-ci.json |
 
 Caminhos de evidências sem prefixo são relativos a esta pasta. O cenário 16x16
 verifica criação, desenho, undo/redo, camadas, frames, spritesheet PNG e reabertura.
@@ -39,5 +39,15 @@ LICENSE permanece intacta; README tem aviso adicional do fork e mantém o conte�
 upstream. Repositório público, main e ancestralidade foram reconferidos no fechamento.
 Não houve force push, publicação de pacote, criação de tag ou release.
 
-Fase 01 permanece não iniciada. Seu roadmap registra apenas “Interface”; os
-critérios e o escopo concreto precisam ser definidos antes da implementação.
+Fase 01 permanece não iniciada. A conversa original “Análise do Piskel”
+(6b0ca3fa-f94c-83e9-a81f-6a991ea7d429, mensagem de planejamento
+298f8cf4-4197-47ff-82c3-4570de2851e6) foi recuperada no fechamento. Ela propõe
+identidade e interface com biblioteca lateral, ferramentas, canvas central,
+propriedades e linha do tempo. Critério original: preservar o acesso a todas
+as funções essenciais. A biblioteca funcional pertence à Fase 02; sua presença
+visual não deve antecipar funcionalidades sem critérios definidos.
+
+O roadmap resumido do repo registra apenas “Interface”. A próxima ação, após
+confirmar a mudança de escopo solicitada nesta conversa, é desdobrar o conceito
+original em requisitos observáveis e um plano executável, antes da implementação.
+Não houve criação de tag ou aprovação de release para encerrar este registro.
