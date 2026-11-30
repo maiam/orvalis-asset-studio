@@ -192,9 +192,13 @@ export async function validateSnapshot(
           chunk.layout.length > 0
       );
       const size = await validateImage(chunk.base64PNG);
+      const layoutRows = Array.isArray(chunk.layout[0])
+        ? chunk.layout[0].length
+        : 0;
+      requireValue(layoutRows > 0);
       let rows = 0;
       for (const column of chunk.layout) {
-        requireValue(Array.isArray(column) && column.length > 0);
+        requireValue(Array.isArray(column) && column.length === layoutRows);
         rows = Math.max(rows, column.length);
         for (const index of column) {
           requireValue(

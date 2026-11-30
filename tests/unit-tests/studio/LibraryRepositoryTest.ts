@@ -1,3 +1,4 @@
+import { snapshotDigest } from "@/studio/library/Schema";
 import { Deserializer } from "@/utils/serialization/Deserializer";
 import type { Piskel } from "@/model/Piskel";
 import currentFixture from "./fixtures/project-v1.json";
@@ -220,4 +221,36 @@ it("commits edited name/category with the new document head", async () => {
   const loaded = await repo.load(a.id);
   expect(loaded.asset).toEqual(saved);
   expect(loaded.revisions).toHaveLength(2);
+});
+
+it("refuses ragged chunk layouts before storing an unreadable document", async () => {
+  const backup = structuredClone(currentFixture),
+    revision = backup.revisions[0];
+  const canvas = document.createElement("canvas");
+  canvas.width = 2;
+  canvas.height = 2;
+  const context = canvas.getContext("2d");
+  if (!context) {
+    throw new Error("Canvas unavailable");
+  }
+  context.fillRect(0, 0, 2, 2);
+  const doc = JSON.parse(revision.document),
+    layer = JSON.parse(doc.piskel.layers[0]);
+  layer.frameCount = 3;
+  layer.chunks = [{ layout: [[0], [1, 2]], base64PNG: canvas.toDataURL() }];
+  doc.piskel.layers = [JSON.stringify(layer)];
+  revision.document = JSON.stringify(doc);
+  revision.frames = 3;
+  revision.pixels = [
+    [revision.pixels[0][0], revision.pixels[0][0], revision.pixels[0][0]]
+  ];
+  revision.digest = await snapshotDigest(
+    revision.document,
+    revision.png,
+    revision.pixels
+  );
+  await expect(repo.importProject(backup)).rejects.toMatchObject({
+    code: "invalid"
+  });
+  expect(await repo.projects()).toEqual([]);
 });
