@@ -1,0 +1,17 @@
+
+Running 10 tests using 1 worker
+
+(node:35431) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [integration] › tests/e2e/playwright/integration/studio/test-studio-shell.spec.ts:7:5 › Portuguese default, persistent English preference and credits (1.5s)
+  ✓   2 [integration] › tests/e2e/playwright/integration/studio/test-studio-shell.spec.ts:24:5 › language, panel collapse and window resize preserve pixels and document state (1.1s)
+  ✓   3 [integration] › tests/e2e/playwright/integration/studio/test-studio-shell.spec.ts:48:5 › twenty-frame timeline scrolls horizontally and follows keyboard selection (1.5s)
+  ✓   4 [integration] › tests/e2e/playwright/integration/studio/test-studio-shell.spec.ts:68:7 › essential controls remain reachable at 1280x720 (1.4s)
+  ✓   5 [integration] › tests/e2e/playwright/integration/studio/test-studio-shell.spec.ts:68:7 › essential controls remain reachable at 1920x1080 (1.4s)
+  ✓   6 [integration] › tests/e2e/playwright/integration/studio/test-studio-shell.spec.ts:68:7 › essential controls remain reachable at 800x600 (1.4s)
+  ✓   7 [integration] › tests/e2e/playwright/integration/studio/test-studio-shell.spec.ts:68:7 › essential controls remain reachable at 1280x450 (1.4s)
+  ✓   8 [integration] › tests/e2e/playwright/integration/studio/test-studio-shell.spec.ts:84:5 › local file dialog traps focus and restores it on Escape (1.1s)
+  ✓   9 [integration] › tests/e2e/playwright/integration/studio/test-studio-shell.spec.ts:97:5 › closing and immediately reopening a dialog cannot reuse stale content (1.2s)
+  ✓  10 [integration] › tests/e2e/playwright/integration/studio/test-studio-shell.spec.ts:110:5 › file shelf imports a PNG through the existing controller in Portuguese (1.2s)
+
+  10 passed (13.8s)

@@ -1,0 +1,369 @@
+update	Set up job	﻿2026-11-30T15:53:40.5711779Z Current runner version: '2.338.2'
+update	Set up job	2026-11-30T15:53:40.5736585Z ##[group]Runner Image Provisioner
+update	Set up job	2026-11-30T15:53:40.5737452Z Hosted Compute Agent
+update	Set up job	2026-11-30T15:53:40.5738112Z Version: 20261111.635
+update	Set up job	2026-11-30T15:53:40.5738758Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+update	Set up job	2026-11-30T15:53:40.5739481Z Build Date: 2026-11-11T01:49:01Z
+update	Set up job	2026-11-30T15:53:40.5740145Z Worker ID: {5e39a4a4-b050-463e-a3fa-381b3a5d6d2f}
+update	Set up job	2026-11-30T15:53:40.5740831Z Region: westus3
+update	Set up job	2026-11-30T15:53:40.5741374Z Cloud: Azure
+update	Set up job	2026-11-30T15:53:40.5741949Z ##[endgroup]
+update	Set up job	2026-11-30T15:53:40.5743196Z ##[group]Operating System
+update	Set up job	2026-11-30T15:53:40.5743789Z Ubuntu
+update	Set up job	2026-11-30T15:53:40.5744466Z 26.04.1
+update	Set up job	2026-11-30T15:53:40.5745001Z LTS
+update	Set up job	2026-11-30T15:53:40.5745526Z ##[endgroup]
+update	Set up job	2026-11-30T15:53:40.5746035Z ##[group]Runner Image
+update	Set up job	2026-11-30T15:53:40.5746649Z Image: ubuntu-26.04
+update	Set up job	2026-11-30T15:53:40.5747192Z Version: 20261122.9.1
+update	Set up job	2026-11-30T15:53:40.5748183Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+update	Set up job	2026-11-30T15:53:40.5749889Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+update	Set up job	2026-11-30T15:53:40.5750848Z ##[endgroup]
+update	Set up job	2026-11-30T15:53:40.5751888Z ##[group]GITHUB_TOKEN Permissions
+update	Set up job	2026-11-30T15:53:40.5753792Z Contents: read
+update	Set up job	2026-11-30T15:53:40.5754858Z Metadata: read
+update	Set up job	2026-11-30T15:53:40.5755454Z ##[endgroup]
+update	Set up job	2026-11-30T15:53:40.5757494Z Secret source: Actions
+update	Set up job	2026-11-30T15:53:40.5758764Z Cache mode: write
+update	Set up job	2026-11-30T15:53:40.5759503Z Prepare workflow directory
+update	Set up job	2026-11-30T15:53:40.6138878Z Prepare all required actions
+update	Set up job	2026-11-30T15:53:40.6207016Z Getting action download info
+update	Set up job	2026-11-30T15:53:40.9729249Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+update	Set up job	2026-11-30T15:53:41.0554542Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+update	Set up job	2026-11-30T15:53:41.2837866Z Complete job name: update
+update	Initialize containers	﻿2026-11-30T15:53:41.3397025Z ##[group]Checking docker version
+update	Initialize containers	2026-11-30T15:53:41.3409876Z ##[command]/usr/bin/docker version --format '{{.Server.APIVersion}}'
+update	Initialize containers	2026-11-30T15:53:41.4509314Z '1.54'
+update	Initialize containers	2026-11-30T15:53:41.4526474Z Docker daemon API version: '1.54'
+update	Initialize containers	2026-11-30T15:53:41.4527495Z ##[command]/usr/bin/docker version --format '{{.Client.APIVersion}}'
+update	Initialize containers	2026-11-30T15:53:41.4705946Z '1.54'
+update	Initialize containers	2026-11-30T15:53:41.4718295Z Docker client API version: '1.54'
+update	Initialize containers	2026-11-30T15:53:41.4722966Z ##[endgroup]
+update	Initialize containers	2026-11-30T15:53:41.4726068Z ##[group]Clean up resources from previous jobs
+update	Initialize containers	2026-11-30T15:53:41.4730822Z ##[command]/usr/bin/docker ps --all --quiet --no-trunc --filter "label=c6a812"
+update	Initialize containers	2026-11-30T15:53:41.4880259Z ##[command]/usr/bin/docker network prune --force --filter "label=c6a812"
+update	Initialize containers	2026-11-30T15:53:41.5037537Z ##[endgroup]
+update	Initialize containers	2026-11-30T15:53:41.5038235Z ##[group]Create local container network
+update	Initialize containers	2026-11-30T15:53:41.5047666Z ##[command]/usr/bin/docker network create --label c6a812 github_network_9bb6bf47cd0b40ba8d3caa4d5db8c64e
+update	Initialize containers	2026-11-30T15:53:41.5444960Z 8cf9d9f5ebc7e64851eee2dcf3f99ae2071e115f16a12ce00c16c9b3875d8b99
+update	Initialize containers	2026-11-30T15:53:41.5470020Z ##[endgroup]
+update	Initialize containers	2026-11-30T15:53:41.5505043Z ##[group]Starting job container
+update	Initialize containers	2026-11-30T15:53:41.5535326Z ##[command]/usr/bin/docker pull mcr.microsoft.com/playwright:v1.61.1-noble
+update	Initialize containers	2026-11-30T15:53:41.7717438Z v1.61.1-noble: Pulling from playwright
+update	Initialize containers	2026-11-30T15:53:41.9127352Z 0b569fd65eaf: Pulling fs layer
+update	Initialize containers	2026-11-30T15:53:41.9128744Z 0e5f8475f38b: Pulling fs layer
+update	Initialize containers	2026-11-30T15:53:41.9129384Z 11a52a28a3f8: Pulling fs layer
+update	Initialize containers	2026-11-30T15:53:41.9130018Z dfbf326447c4: Pulling fs layer
+update	Initialize containers	2026-11-30T15:53:42.1719016Z 11a52a28a3f8: Download complete
+update	Initialize containers	2026-11-30T15:53:42.4721609Z 0e5f8475f38b: Download complete
+update	Initialize containers	2026-11-30T15:53:43.0701517Z dfbf326447c4: Download complete
+update	Initialize containers	2026-11-30T15:53:43.1734694Z 0e5f8475f38b: Pull complete
+update	Initialize containers	2026-11-30T15:53:46.1722167Z dfbf326447c4: Pull complete
+update	Initialize containers	2026-11-30T15:53:47.0707486Z 11a52a28a3f8: Pull complete
+update	Initialize containers	2026-11-30T15:53:49.1705413Z 0b569fd65eaf: Download complete
+update	Initialize containers	2026-11-30T15:54:00.5535568Z 0b569fd65eaf: Pull complete
+update	Initialize containers	2026-11-30T15:54:00.5538668Z Digest: sha256:5b8f294aff9041b7191c34a4bab3ac270157a28774d4b0660e9743297b697e48
+update	Initialize containers	2026-11-30T15:54:00.5539914Z Status: Downloaded newer image for mcr.microsoft.com/playwright:v1.61.1-noble
+update	Initialize containers	2026-11-30T15:54:00.5545600Z mcr.microsoft.com/playwright:v1.61.1-noble
+update	Initialize containers	2026-11-30T15:54:00.5668591Z ##[command]/usr/bin/docker create --name 1447479088e84cdc966934a509232e8c_mcrmicrosoftcomplaywrightv1611noble_0798f5 --label c6a812 --workdir /__w/orvalis-asset-studio/orvalis-asset-studio --network github_network_9bb6bf47cd0b40ba8d3caa4d5db8c64e  -e "HOME=/github/home" -e GITHUB_ACTIONS=true -e CI=true -v "/var/run/docker.sock":"/var/run/docker.sock" -v "/home/runner/work":"/__w" -v "/home/runner/actions-runner/cached/2.338.2/externals":"/__e":ro -v "/home/runner/work/_temp":"/__w/_temp" -v "/home/runner/work/_actions":"/__w/_actions" -v "/opt/hostedtoolcache":"/__t" -v "/home/runner/work/_temp/_github_home":"/github/home" -v "/home/runner/work/_temp/_github_workflow":"/github/workflow" --entrypoint "tail" mcr.microsoft.com/playwright:v1.61.1-noble "-f" "/dev/null"
+update	Initialize containers	2026-11-30T15:54:07.9482463Z 87602525e8b0b0c1dc34352e529f43f8a80d22b5d7a76772e1b34d585fbac718
+update	Initialize containers	2026-11-30T15:54:07.9511451Z ##[command]/usr/bin/docker start 87602525e8b0b0c1dc34352e529f43f8a80d22b5d7a76772e1b34d585fbac718
+update	Initialize containers	2026-11-30T15:54:08.1339478Z 87602525e8b0b0c1dc34352e529f43f8a80d22b5d7a76772e1b34d585fbac718
+update	Initialize containers	2026-11-30T15:54:08.1358814Z ##[command]/usr/bin/docker ps --all --filter id=87602525e8b0b0c1dc34352e529f43f8a80d22b5d7a76772e1b34d585fbac718 --filter status=running --no-trunc --format "{{.ID}} {{.Status}}"
+update	Initialize containers	2026-11-30T15:54:08.1535666Z 87602525e8b0b0c1dc34352e529f43f8a80d22b5d7a76772e1b34d585fbac718 Up Less than a second
+update	Initialize containers	2026-11-30T15:54:08.1552259Z ##[command]/usr/bin/docker inspect --format "{{range .Config.Env}}{{println .}}{{end}}" 87602525e8b0b0c1dc34352e529f43f8a80d22b5d7a76772e1b34d585fbac718
+update	Initialize containers	2026-11-30T15:54:08.1682856Z HOME=/github/home
+update	Initialize containers	2026-11-30T15:54:08.1683495Z GITHUB_ACTIONS=true
+update	Initialize containers	2026-11-30T15:54:08.1684512Z CI=true
+update	Initialize containers	2026-11-30T15:54:08.1685271Z PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+update	Initialize containers	2026-11-30T15:54:08.1685868Z LANG=C.UTF-8
+update	Initialize containers	2026-11-30T15:54:08.1686257Z LC_ALL=C.UTF-8
+update	Initialize containers	2026-11-30T15:54:08.1686629Z PLAYWRIGHT_BROWSERS_PATH=/ms-playwright
+update	Initialize containers	2026-11-30T15:54:08.1702910Z ##[endgroup]
+update	Initialize containers	2026-11-30T15:54:08.1712540Z ##[group]Waiting for all services to be ready
+update	Initialize containers	2026-11-30T15:54:08.1714762Z ##[endgroup]
+update	Run actions/checkout@v4	﻿2026-11-30T15:54:08.2003493Z ##[group]Run actions/checkout@v4
+update	Run actions/checkout@v4	2026-11-30T15:54:08.2004444Z with:
+update	Run actions/checkout@v4	2026-11-30T15:54:08.2004867Z   repository: maiam/orvalis-asset-studio
+update	Run actions/checkout@v4	2026-11-30T15:54:08.2007491Z   token: ***
+update	Run actions/checkout@v4	2026-11-30T15:54:08.2007860Z   ssh-strict: true
+update	Run actions/checkout@v4	2026-11-30T15:54:08.2008217Z   ssh-user: git
+update	Run actions/checkout@v4	2026-11-30T15:54:08.2008598Z   persist-credentials: true
+update	Run actions/checkout@v4	2026-11-30T15:54:08.2009006Z   clean: true
+update	Run actions/checkout@v4	2026-11-30T15:54:08.2009349Z   sparse-checkout-cone-mode: true
+update	Run actions/checkout@v4	2026-11-30T15:54:08.2009775Z   fetch-depth: 1
+update	Run actions/checkout@v4	2026-11-30T15:54:08.2010153Z   fetch-tags: false
+update	Run actions/checkout@v4	2026-11-30T15:54:08.2010524Z   show-progress: true
+update	Run actions/checkout@v4	2026-11-30T15:54:08.2010926Z   lfs: false
+update	Run actions/checkout@v4	2026-11-30T15:54:08.2011254Z   submodules: false
+update	Run actions/checkout@v4	2026-11-30T15:54:08.2011636Z   set-safe-directory: true
+update	Run actions/checkout@v4	2026-11-30T15:54:08.2012024Z   allow-unsafe-pr-checkout: false
+update	Run actions/checkout@v4	2026-11-30T15:54:08.2012587Z ##[endgroup]
+update	Run actions/checkout@v4	2026-11-30T15:54:08.2077079Z ##[command]/usr/bin/docker exec  87602525e8b0b0c1dc34352e529f43f8a80d22b5d7a76772e1b34d585fbac718 sh -c "cat /etc/*release | grep ^ID"
+update	Run actions/checkout@v4	2026-11-30T15:54:08.5814326Z Syncing repository: maiam/orvalis-asset-studio
+update	Run actions/checkout@v4	2026-11-30T15:54:08.5816921Z ##[group]Getting Git version info
+update	Run actions/checkout@v4	2026-11-30T15:54:08.5817745Z Working directory is '/__w/orvalis-asset-studio/orvalis-asset-studio'
+update	Run actions/checkout@v4	2026-11-30T15:54:08.5819046Z [command]/usr/bin/git version
+update	Run actions/checkout@v4	2026-11-30T15:54:08.5819562Z git version 2.43.0
+update	Run actions/checkout@v4	2026-11-30T15:54:08.5821733Z ##[endgroup]
+update	Run actions/checkout@v4	2026-11-30T15:54:08.5827495Z Temporarily overriding HOME='/__w/_temp/72827354-ac4b-4eea-827d-09b33a927dd5' before making global git config changes
+update	Run actions/checkout@v4	2026-11-30T15:54:08.5828930Z Adding repository directory to the temporary git global config as a safe directory
+update	Run actions/checkout@v4	2026-11-30T15:54:08.5830331Z [command]/usr/bin/git config --global --add safe.directory /__w/orvalis-asset-studio/orvalis-asset-studio
+update	Run actions/checkout@v4	2026-11-30T15:54:08.5866362Z Deleting the contents of '/__w/orvalis-asset-studio/orvalis-asset-studio'
+update	Run actions/checkout@v4	2026-11-30T15:54:08.5877261Z ##[group]Initializing the repository
+update	Run actions/checkout@v4	2026-11-30T15:54:08.5879639Z [command]/usr/bin/git init /__w/orvalis-asset-studio/orvalis-asset-studio
+update	Run actions/checkout@v4	2026-11-30T15:54:08.5903793Z hint: Using 'master' as the name for the initial branch. This default branch name
+update	Run actions/checkout@v4	2026-11-30T15:54:08.5905386Z hint: is subject to change. To configure the initial branch name to use in all
+update	Run actions/checkout@v4	2026-11-30T15:54:08.5906645Z hint: of your new repositories, which will suppress this warning, call:
+update	Run actions/checkout@v4	2026-11-30T15:54:08.5907292Z hint: 
+update	Run actions/checkout@v4	2026-11-30T15:54:08.5907753Z hint: 	git config --global init.defaultBranch <name>
+update	Run actions/checkout@v4	2026-11-30T15:54:08.5908314Z hint: 
+update	Run actions/checkout@v4	2026-11-30T15:54:08.5909000Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+update	Run actions/checkout@v4	2026-11-30T15:54:08.5909974Z hint: 'development'. The just-created branch can be renamed via this command:
+update	Run actions/checkout@v4	2026-11-30T15:54:08.5911233Z hint: 
+update	Run actions/checkout@v4	2026-11-30T15:54:08.5911828Z hint: 	git branch -m <name>
+update	Run actions/checkout@v4	2026-11-30T15:54:08.5923941Z Initialized empty Git repository in /__w/orvalis-asset-studio/orvalis-asset-studio/.git/
+update	Run actions/checkout@v4	2026-11-30T15:54:08.5926467Z [command]/usr/bin/git remote add origin https://github.com/maiam/orvalis-asset-studio
+update	Run actions/checkout@v4	2026-11-30T15:54:08.5961542Z ##[endgroup]
+update	Run actions/checkout@v4	2026-11-30T15:54:08.5962482Z ##[group]Disabling automatic garbage collection
+update	Run actions/checkout@v4	2026-11-30T15:54:08.5963206Z [command]/usr/bin/git config --local gc.auto 0
+update	Run actions/checkout@v4	2026-11-30T15:54:08.5996464Z ##[endgroup]
+update	Run actions/checkout@v4	2026-11-30T15:54:08.5997443Z ##[group]Setting up auth
+update	Run actions/checkout@v4	2026-11-30T15:54:08.6002462Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+update	Run actions/checkout@v4	2026-11-30T15:54:08.6029879Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+update	Run actions/checkout@v4	2026-11-30T15:54:08.6309632Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+update	Run actions/checkout@v4	2026-11-30T15:54:08.6342693Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+update	Run actions/checkout@v4	2026-11-30T15:54:08.6595304Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+update	Run actions/checkout@v4	2026-11-30T15:54:08.6631476Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+update	Run actions/checkout@v4	2026-11-30T15:54:08.6856917Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+update	Run actions/checkout@v4	2026-11-30T15:54:08.6896657Z ##[endgroup]
+update	Run actions/checkout@v4	2026-11-30T15:54:08.6897786Z ##[group]Fetching the repository
+update	Run actions/checkout@v4	2026-11-30T15:54:08.6911306Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +c62c955614f534924d93910b7a727d52a3304dd5:refs/remotes/origin/gsd/01-identity-interface
+update	Run actions/checkout@v4	2026-11-30T15:54:09.8000153Z From https://github.com/maiam/orvalis-asset-studio
+update	Run actions/checkout@v4	2026-11-30T15:54:09.8001172Z  * [new ref]         c62c955614f534924d93910b7a727d52a3304dd5 -> origin/gsd/01-identity-interface
+update	Run actions/checkout@v4	2026-11-30T15:54:09.8022295Z ##[endgroup]
+update	Run actions/checkout@v4	2026-11-30T15:54:09.8023265Z ##[group]Determining the checkout info
+update	Run actions/checkout@v4	2026-11-30T15:54:09.8026741Z ##[endgroup]
+update	Run actions/checkout@v4	2026-11-30T15:54:09.8029163Z [command]/usr/bin/git sparse-checkout disable
+update	Run actions/checkout@v4	2026-11-30T15:54:09.8075717Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+update	Run actions/checkout@v4	2026-11-30T15:54:09.8104865Z ##[group]Checking out the ref
+update	Run actions/checkout@v4	2026-11-30T15:54:09.8116218Z [command]/usr/bin/git checkout --progress --force -B gsd/01-identity-interface refs/remotes/origin/gsd/01-identity-interface
+update	Run actions/checkout@v4	2026-11-30T15:54:09.8900538Z Switched to a new branch 'gsd/01-identity-interface'
+update	Run actions/checkout@v4	2026-11-30T15:54:09.8901328Z branch 'gsd/01-identity-interface' set up to track 'origin/gsd/01-identity-interface'.
+update	Run actions/checkout@v4	2026-11-30T15:54:09.8907776Z ##[endgroup]
+update	Run actions/checkout@v4	2026-11-30T15:54:09.8945210Z [command]/usr/bin/git log -1 --format=%H
+update	Run actions/checkout@v4	2026-11-30T15:54:09.8968269Z c62c955614f534924d93910b7a727d52a3304dd5
+update	Run npm ci	﻿2026-11-30T15:54:09.9200842Z ##[group]Run npm ci
+update	Run npm ci	2026-11-30T15:54:09.9201295Z ^[[36;1mnpm ci^[[0m
+update	Run npm ci	2026-11-30T15:54:09.9204993Z shell: sh -e {0}
+update	Run npm ci	2026-11-30T15:54:09.9205337Z ##[endgroup]
+update	Run npm ci	2026-11-30T15:54:14.0193064Z 
+update	Run npm ci	2026-11-30T15:54:14.0215918Z > piskel@0.15.2-SNAPSHOT prepare
+update	Run npm ci	2026-11-30T15:54:14.0225280Z > husky
+update	Run npm ci	2026-11-30T15:54:14.0225985Z 
+update	Run npm ci	2026-11-30T15:54:14.0578736Z fatal: not in a git directory
+update	Run npm ci	2026-11-30T15:54:14.0663196Z 
+update	Run npm ci	2026-11-30T15:54:14.0664291Z added 166 packages, and audited 167 packages in 4s
+update	Run npm ci	2026-11-30T15:54:14.0665029Z 
+update	Run npm ci	2026-11-30T15:54:14.0669437Z 38 packages are looking for funding
+update	Run npm ci	2026-11-30T15:54:14.0670190Z   run `npm fund` for details
+update	Run npm ci	2026-11-30T15:54:14.0670480Z 
+update	Run npm ci	2026-11-30T15:54:14.0671880Z found 0 vulnerabilities
+update	Run npm run visual -- --update-snapshots	﻿2026-11-30T15:54:14.0939461Z ##[group]Run npm run visual -- --update-snapshots
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:54:14.0940035Z ^[[36;1mnpm run visual -- --update-snapshots^[[0m
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:54:14.0940558Z shell: sh -e {0}
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:54:14.0940882Z ##[endgroup]
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:54:14.2417300Z 
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:54:14.2418072Z > piskel@0.15.2-SNAPSHOT visual
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:54:14.2419105Z > npx playwright test --project=visual --workers=2 --update-snapshots
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:54:14.2419641Z 
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:54:22.1373432Z 
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:54:22.1374407Z Running 81 tests using 2 workers
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:54:23.8595508Z /__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/chrome--loading.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:54:24.1869589Z ·/__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/color-picker--primary-hex.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:54:24.7188211Z ·/__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/chrome--header-new.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:54:25.7258937Z ·/__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/color-picker--secondary-transparent.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:54:26.6589274Z ·/__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/chrome--header-long-title-dirty.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:54:27.3404923Z ·/__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/color-picker--primary-rgb.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:54:28.1625914Z ·/__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/chrome--header-saving.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:54:28.8332710Z ·/__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/color-picker--short-window.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:54:30.7266997Z ·/__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/wizard--image-empty-sprite-long-name.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:54:31.5886581Z ·/__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/chrome--cursor-coordinates.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:54:33.0177798Z ·/__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/chrome--cheatsheet-link-hover.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:54:33.7292297Z ·/__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/wizard--image-spritesheet.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:54:34.3324481Z /__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/wizard--select-mode-from-image.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:54:34.6908968Z ·/__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/dialogs--palette-create.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:54:36.6389298Z ·/__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/dialogs--palette-edit.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:54:37.1296686Z ·/__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/wizard--select-mode-from-piskel.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:54:38.4480257Z ·/__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/dialogs--palette-scrolling.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:54:40.0717615Z ·/__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/dialogs--local-saves-empty.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:54:40.2249294Z ·/__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/wizard--adjust-bigger-expand.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:54:40.6416667Z /__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/wizard--adjust-bigger-keep-warning.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:54:42.3036908Z ·/__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/dialogs--local-saves-list.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:54:43.7409615Z ·/__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/wizard--adjust-smaller.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:54:44.1568005Z ·/__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/dialogs--backups-empty.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:54:46.9353388Z ·/__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/wizard--insert-location.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:54:47.8146871Z ·/__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/dialogs--backups-sessions.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:54:48.5361352Z /__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/feedback--notification-success.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:54:48.6354204Z ·/__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/dialogs--backups-snapshots.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:54:49.6481947Z ·/__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/dialogs--cheatsheet-narrow.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:54:50.1367933Z ·/__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/feedback--notification-error.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:54:50.8024688Z ·/__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/dialogs--cheatsheet-remapped.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:54:51.8156912Z ·/__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/feedback--notification-link.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:54:52.4046352Z ·/__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/dialogs--cheatsheet-wide.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:54:54.1808772Z ·/__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/dialogs--performance.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:54:54.5223632Z ·/__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/feedback--progress-bar.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:54:54.8695030Z ·/__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/dialogs--unsupported-browser.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:54:55.9843913Z ·/__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/feedback--tooltip-tool-right.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:54:56.5298659Z ·/__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/frames--single-hover.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:54:57.4250820Z ·/__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/feedback--tooltip-html-left.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:54:58.4282997Z ·/__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/frames--tiles-packed.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:54:58.8516762Z ·/__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/feedback--tooltip-top.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:55:01.4922905Z ··/__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/layers--single-layer.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:55:01.7694309Z ·/__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/frames--overflow-both.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:55:03.3211023Z ·/__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/layers--items-packed.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:55:03.7233996Z ·/__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/frames--drag-placeholder.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:55:04.7561124Z ·/__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/layers--renaming.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:55:05.4967906Z ·/__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/frames--sprite-wide.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:55:06.5890393Z ·/__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/layers--scrolling.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:55:07.2564378Z ·/__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/frames--sprite-tall.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:55:07.7902639Z ·/__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/palettes--empty.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:55:08.7826728Z ·/__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/layout--window-1920x1080.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:55:09.4893317Z ·/__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/palettes--large-swatches.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:55:10.2770964Z ·/__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/layout--window-1280x720.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:55:11.2496992Z ·/__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/palettes--tiny-scrolling.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:55:11.4747837Z ·/__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/layout--window-800x600.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:55:11.8387977Z ·/__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/transformations--collapsed.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:55:12.3452800Z /__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/transformations--expanded.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:55:12.8089568Z ·/__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/layout--window-1280x450.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:55:13.2267772Z ·/__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/preview--default.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:55:14.2413098Z ·/__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/layout--high-density.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:55:14.8432965Z ·/__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/preview--actions-toggled.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:55:16.2948449Z ·/__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/preview--size-menu-open.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:55:16.8206859Z ·/__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/layout--sprite-wide.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:55:17.8593503Z ·/__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/preview--tile-mode.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:55:19.3460667Z ·/__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/layout--sprite-tall.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:55:19.4839783Z ·/__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/preview--size-menu-disabled.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:55:21.0923199Z ·/__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/preview--minimap.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:55:21.9844749Z ·/__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/layout--performance-warning.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:55:22.5897933Z ·/__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/settings--preferences-misc.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:55:23.3487609Z /__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/settings--drawer-open-page.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:55:23.7909033Z /__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/settings--preferences-grid.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:55:24.1901401Z /__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/layout--canvas-grid-selection.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:55:24.2166716Z ·/__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/settings--preferences-tile.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:55:25.8817445Z ·/__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/drawers--save-default.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:55:25.9057747Z /__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/settings--resize-default.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:55:26.3528371Z ·/__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/settings--resize-content.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:55:26.6761725Z /__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/settings--resize-invalid.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:55:27.4906666Z ·/__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/drawers--save-in-progress.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:55:27.6668615Z ·A snapshot doesn't exist at /__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/studio--portuguese.png, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:55:29.1128187Z ·/__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/drawers--import.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:55:29.6817219Z ·A snapshot doesn't exist at /__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/studio--panels-collapsed.png, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:55:30.2323387Z ·/__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/tools--default.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:55:30.7284428Z ·/__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/drawers--export-gif.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:55:31.1607808Z /__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/drawers--export-zip-split.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:55:31.5311819Z /__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/drawers--export-others.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:55:31.7720880Z ·/__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/tools--selected-and-hover.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:55:33.2155637Z ·/__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/tools--pen-size-labeled.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:55:33.3840945Z ·/__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/drawers--export-gif-warning.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:55:34.2661792Z ·/__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/tools--colors-swapped.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:55:35.0337244Z ·/__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/drawers--export-png-single-frame.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:55:37.4997312Z ·/__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/snapshots/drawers--export-png-several-frames.png is re-generated, writing actual.
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:55:39.7558637Z ·
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:55:39.8149046Z ·
+update	Run npm run visual -- --update-snapshots	2026-11-30T15:55:39.8156889Z   81 passed (1.4m)
+update	Check that the new baselines are stable	﻿2026-11-30T15:55:39.8528609Z ##[group]Run npm run visual -- --repeat-each=3
+update	Check that the new baselines are stable	2026-11-30T15:55:39.8529054Z ^[[36;1mnpm run visual -- --repeat-each=3^[[0m
+update	Check that the new baselines are stable	2026-11-30T15:55:39.8529505Z shell: sh -e {0}
+update	Check that the new baselines are stable	2026-11-30T15:55:39.8529803Z ##[endgroup]
+update	Check that the new baselines are stable	2026-11-30T15:55:39.9886468Z 
+update	Check that the new baselines are stable	2026-11-30T15:55:39.9887484Z > piskel@0.15.2-SNAPSHOT visual
+update	Check that the new baselines are stable	2026-11-30T15:55:39.9888184Z > npx playwright test --project=visual --workers=2 --repeat-each=3
+update	Check that the new baselines are stable	2026-11-30T15:55:39.9888507Z 
+update	Check that the new baselines are stable	2026-11-30T15:55:47.2654399Z 
+update	Check that the new baselines are stable	2026-11-30T15:55:47.2655062Z Running 243 tests using 2 workers
+update	Check that the new baselines are stable	2026-11-30T15:56:48.9559473Z ················································································
+update	Check that the new baselines are stable	2026-11-30T15:57:51.1754709Z ················································································
+update	Check that the new baselines are stable	2026-11-30T15:58:53.0303411Z ················································································
+update	Check that the new baselines are stable	2026-11-30T15:58:57.5164919Z ···
+update	Check that the new baselines are stable	2026-11-30T15:58:57.5175063Z   243 passed (3.3m)
+update	Run npm run visual:storyboard	﻿2026-11-30T15:58:57.5505835Z ##[group]Run npm run visual:storyboard
+update	Run npm run visual:storyboard	2026-11-30T15:58:57.5506272Z ^[[36;1mnpm run visual:storyboard^[[0m
+update	Run npm run visual:storyboard	2026-11-30T15:58:57.5506741Z shell: sh -e {0}
+update	Run npm run visual:storyboard	2026-11-30T15:58:57.5507069Z ##[endgroup]
+update	Run npm run visual:storyboard	2026-11-30T15:58:57.6915553Z 
+update	Run npm run visual:storyboard	2026-11-30T15:58:57.6916563Z > piskel@0.15.2-SNAPSHOT visual:storyboard
+update	Run npm run visual:storyboard	2026-11-30T15:58:57.6917481Z > node scripts/visual-storyboard.js
+update	Run npm run visual:storyboard	2026-11-30T15:58:57.6917759Z 
+update	Run npm run visual:storyboard	2026-11-30T15:58:57.7374395Z 92 screenshots in 15 areas: tests/e2e/playwright/tmp-visual-storyboard/index.html
+update	Run actions/upload-artifact@v4	﻿2026-11-30T15:58:57.7599476Z ##[group]Run actions/upload-artifact@v4
+update	Run actions/upload-artifact@v4	2026-11-30T15:58:57.7600150Z with:
+update	Run actions/upload-artifact@v4	2026-11-30T15:58:57.7600582Z   name: visual-storyboard
+update	Run actions/upload-artifact@v4	2026-11-30T15:58:57.7601159Z   path: tests/e2e/playwright/tmp-visual-storyboard
+update	Run actions/upload-artifact@v4	2026-11-30T15:58:57.7601724Z   if-no-files-found: warn
+update	Run actions/upload-artifact@v4	2026-11-30T15:58:57.7602163Z   compression-level: 6
+update	Run actions/upload-artifact@v4	2026-11-30T15:58:57.7602647Z   overwrite: false
+update	Run actions/upload-artifact@v4	2026-11-30T15:58:57.7603107Z   include-hidden-files: false
+update	Run actions/upload-artifact@v4	2026-11-30T15:58:57.7603590Z ##[endgroup]
+update	Run actions/upload-artifact@v4	2026-11-30T15:58:57.7611024Z ##[command]/usr/bin/docker exec  87602525e8b0b0c1dc34352e529f43f8a80d22b5d7a76772e1b34d585fbac718 sh -c "cat /etc/*release | grep ^ID"
+update	Run actions/upload-artifact@v4	2026-11-30T15:58:58.0352133Z (node:4943) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+update	Run actions/upload-artifact@v4	2026-11-30T15:58:58.0352993Z (Use `node --trace-deprecation ...` to show where the warning was created)
+update	Run actions/upload-artifact@v4	2026-11-30T15:58:58.0463327Z With the provided path, there will be 1 file uploaded
+update	Run actions/upload-artifact@v4	2026-11-30T15:58:58.0465214Z Artifact name is valid!
+update	Run actions/upload-artifact@v4	2026-11-30T15:58:58.0466068Z Root directory input is valid!
+update	Run actions/upload-artifact@v4	2026-11-30T15:58:58.4355827Z Beginning upload of artifact content to blob storage
+update	Run actions/upload-artifact@v4	2026-11-30T15:58:58.5325843Z (node:4943) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+update	Run actions/upload-artifact@v4	2026-11-30T15:58:59.1432230Z Uploaded bytes 1603711
+update	Run actions/upload-artifact@v4	2026-11-30T15:58:59.2093800Z Finished uploading artifact content to blob storage!
+update	Run actions/upload-artifact@v4	2026-11-30T15:58:59.2094948Z SHA256 digest of uploaded artifact zip is 42efbe5d8193b7c9ed116bf083ac7cdd718dc6e4bde86dddf99496689aba97ab
+update	Run actions/upload-artifact@v4	2026-11-30T15:58:59.2095988Z Finalizing artifact upload
+update	Run actions/upload-artifact@v4	2026-11-30T15:58:59.5931849Z Artifact visual-storyboard.zip successfully finalized. Artifact ID 15397535493
+update	Run actions/upload-artifact@v4	2026-11-30T15:58:59.5933011Z Artifact visual-storyboard has been successfully uploaded! Final size is 1603711 bytes. Artifact ID is 15397535493
+update	Run actions/upload-artifact@v4	2026-11-30T15:58:59.5940175Z Artifact download URL: https://github.com/maiam/orvalis-asset-studio/actions/runs/46455527986/artifacts/15397535493
+update	Run actions/upload-artifact@v4	﻿2026-11-30T15:58:59.6134813Z ##[group]Run actions/upload-artifact@v4
+update	Run actions/upload-artifact@v4	2026-11-30T15:58:59.6135228Z with:
+update	Run actions/upload-artifact@v4	2026-11-30T15:58:59.6135551Z   name: proposed-visual-baselines
+update	Run actions/upload-artifact@v4	2026-11-30T15:58:59.6136061Z   path: tests/e2e/playwright/visual/**/snapshots
+update	Run actions/upload-artifact@v4	2026-11-30T15:58:59.6136461Z   if-no-files-found: warn
+update	Run actions/upload-artifact@v4	2026-11-30T15:58:59.6136836Z   compression-level: 6
+update	Run actions/upload-artifact@v4	2026-11-30T15:58:59.6137153Z   overwrite: false
+update	Run actions/upload-artifact@v4	2026-11-30T15:58:59.6137530Z   include-hidden-files: false
+update	Run actions/upload-artifact@v4	2026-11-30T15:58:59.6137883Z ##[endgroup]
+update	Run actions/upload-artifact@v4	2026-11-30T15:58:59.6142736Z ##[command]/usr/bin/docker exec  87602525e8b0b0c1dc34352e529f43f8a80d22b5d7a76772e1b34d585fbac718 sh -c "cat /etc/*release | grep ^ID"
+update	Run actions/upload-artifact@v4	2026-11-30T15:58:59.8854131Z (node:4969) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+update	Run actions/upload-artifact@v4	2026-11-30T15:58:59.8855424Z (Use `node --trace-deprecation ...` to show where the warning was created)
+update	Run actions/upload-artifact@v4	2026-11-30T15:58:59.9130148Z With the provided path, there will be 92 files uploaded
+update	Run actions/upload-artifact@v4	2026-11-30T15:58:59.9131419Z Artifact name is valid!
+update	Run actions/upload-artifact@v4	2026-11-30T15:58:59.9132259Z Root directory input is valid!
+update	Run actions/upload-artifact@v4	2026-11-30T15:59:00.2745433Z Beginning upload of artifact content to blob storage
+update	Run actions/upload-artifact@v4	2026-11-30T15:59:00.4048791Z (node:4969) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+update	Run actions/upload-artifact@v4	2026-11-30T15:59:01.0451292Z Uploaded bytes 1584279
+update	Run actions/upload-artifact@v4	2026-11-30T15:59:01.1116368Z Finished uploading artifact content to blob storage!
+update	Run actions/upload-artifact@v4	2026-11-30T15:59:01.1117485Z SHA256 digest of uploaded artifact zip is 34bd4592ed246636ea7c3ea547c4b76ac9dff9ad8bdb7c961e3066f4f5207a8e
+update	Run actions/upload-artifact@v4	2026-11-30T15:59:01.1118653Z Finalizing artifact upload
+update	Run actions/upload-artifact@v4	2026-11-30T15:59:01.4891754Z Artifact proposed-visual-baselines.zip successfully finalized. Artifact ID 15395407690
+update	Run actions/upload-artifact@v4	2026-11-30T15:59:01.4892926Z Artifact proposed-visual-baselines has been successfully uploaded! Final size is 1584279 bytes. Artifact ID is 15395407690
+update	Run actions/upload-artifact@v4	2026-11-30T15:59:01.4899304Z Artifact download URL: https://github.com/maiam/orvalis-asset-studio/actions/runs/46455527986/artifacts/15395407690
+update	Post Run actions/checkout@v4	﻿2026-11-30T15:59:01.5143583Z Post job cleanup.
+update	Post Run actions/checkout@v4	2026-11-30T15:59:01.5153502Z ##[command]/usr/bin/docker exec  87602525e8b0b0c1dc34352e529f43f8a80d22b5d7a76772e1b34d585fbac718 sh -c "cat /etc/*release | grep ^ID"
+update	Post Run actions/checkout@v4	2026-11-30T15:59:01.6937738Z [command]/usr/bin/git version
+update	Post Run actions/checkout@v4	2026-11-30T15:59:01.6982235Z git version 2.43.0
+update	Post Run actions/checkout@v4	2026-11-30T15:59:01.7027221Z Temporarily overriding HOME='/__w/_temp/8faca793-8da8-4560-adb0-5df8dffe788c' before making global git config changes
+update	Post Run actions/checkout@v4	2026-11-30T15:59:01.7028162Z Adding repository directory to the temporary git global config as a safe directory
+update	Post Run actions/checkout@v4	2026-11-30T15:59:01.7035223Z [command]/usr/bin/git config --global --add safe.directory /__w/orvalis-asset-studio/orvalis-asset-studio
+update	Post Run actions/checkout@v4	2026-11-30T15:59:01.7080893Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+update	Post Run actions/checkout@v4	2026-11-30T15:59:01.7135741Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+update	Post Run actions/checkout@v4	2026-11-30T15:59:01.7461404Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+update	Post Run actions/checkout@v4	2026-11-30T15:59:01.7494923Z http.https://github.com/.extraheader
+update	Post Run actions/checkout@v4	2026-11-30T15:59:01.7520897Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+update	Post Run actions/checkout@v4	2026-11-30T15:59:01.7568084Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+update	Post Run actions/checkout@v4	2026-11-30T15:59:01.7792181Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+update	Post Run actions/checkout@v4	2026-11-30T15:59:01.7820871Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+update	Stop containers	﻿2026-11-30T15:59:01.8189244Z Stop and remove container: 1447479088e84cdc966934a509232e8c_mcrmicrosoftcomplaywrightv1611noble_0798f5
+update	Stop containers	2026-11-30T15:59:01.8193906Z ##[command]/usr/bin/docker rm --force 87602525e8b0b0c1dc34352e529f43f8a80d22b5d7a76772e1b34d585fbac718
+update	Stop containers	2026-11-30T15:59:01.9446693Z 87602525e8b0b0c1dc34352e529f43f8a80d22b5d7a76772e1b34d585fbac718
+update	Stop containers	2026-11-30T15:59:01.9472541Z Remove container network: github_network_9bb6bf47cd0b40ba8d3caa4d5db8c64e
+update	Stop containers	2026-11-30T15:59:01.9478151Z ##[command]/usr/bin/docker network rm github_network_9bb6bf47cd0b40ba8d3caa4d5db8c64e
+update	Stop containers	2026-11-30T15:59:01.9959159Z github_network_9bb6bf47cd0b40ba8d3caa4d5db8c64e
+update	Complete job	﻿2026-11-30T15:59:02.0043310Z Cleaning up orphan processes
+update	Complete job	2026-11-30T15:59:02.0380607Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

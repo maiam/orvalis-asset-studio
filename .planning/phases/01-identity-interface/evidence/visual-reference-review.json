@@ -1,0 +1,824 @@
+[
+  {
+    "name": "chrome--cheatsheet-link-hover.png",
+    "width": 36,
+    "height": 21,
+    "new": false,
+    "oldWidth": 36,
+    "oldHeight": 21,
+    "identical": false
+  },
+  {
+    "name": "chrome--cursor-coordinates.png",
+    "width": 219,
+    "height": 65,
+    "new": false,
+    "oldWidth": 144,
+    "oldHeight": 32,
+    "identical": false
+  },
+  {
+    "name": "chrome--header-long-title-dirty.png",
+    "width": 1280,
+    "height": 62,
+    "new": false,
+    "oldWidth": 1280,
+    "oldHeight": 40,
+    "identical": false
+  },
+  {
+    "name": "chrome--header-new.png",
+    "width": 1280,
+    "height": 62,
+    "new": false,
+    "oldWidth": 1280,
+    "oldHeight": 40,
+    "identical": false
+  },
+  {
+    "name": "chrome--header-saving.png",
+    "width": 1280,
+    "height": 62,
+    "new": false,
+    "oldWidth": 1280,
+    "oldHeight": 40,
+    "identical": false
+  },
+  {
+    "name": "chrome--loading.png",
+    "width": 1280,
+    "height": 720,
+    "new": false,
+    "oldWidth": 1280,
+    "oldHeight": 720,
+    "identical": false
+  },
+  {
+    "name": "color-picker--primary-hex.png",
+    "width": 272,
+    "height": 198,
+    "new": false,
+    "oldWidth": 272,
+    "oldHeight": 198,
+    "identical": false
+  },
+  {
+    "name": "color-picker--primary-rgb.png",
+    "width": 272,
+    "height": 198,
+    "new": false,
+    "oldWidth": 272,
+    "oldHeight": 198,
+    "identical": false
+  },
+  {
+    "name": "color-picker--secondary-transparent.png",
+    "width": 241,
+    "height": 198,
+    "new": false,
+    "oldWidth": 241,
+    "oldHeight": 198,
+    "identical": false
+  },
+  {
+    "name": "color-picker--short-window.png",
+    "width": 1280,
+    "height": 580,
+    "new": false,
+    "oldWidth": 1280,
+    "oldHeight": 580,
+    "identical": false
+  },
+  {
+    "name": "dialogs--backups-empty.png",
+    "width": 700,
+    "height": 500,
+    "new": false,
+    "oldWidth": 700,
+    "oldHeight": 500,
+    "identical": false
+  },
+  {
+    "name": "dialogs--backups-sessions.png",
+    "width": 700,
+    "height": 500,
+    "new": false,
+    "oldWidth": 700,
+    "oldHeight": 500,
+    "identical": false
+  },
+  {
+    "name": "dialogs--backups-snapshots.png",
+    "width": 700,
+    "height": 500,
+    "new": false,
+    "oldWidth": 700,
+    "oldHeight": 500,
+    "identical": false
+  },
+  {
+    "name": "dialogs--cheatsheet-narrow.png",
+    "width": 1024,
+    "height": 616,
+    "new": false,
+    "oldWidth": 980,
+    "oldHeight": 620,
+    "identical": false
+  },
+  {
+    "name": "dialogs--cheatsheet-remapped.png",
+    "width": 1024,
+    "height": 616,
+    "new": false,
+    "oldWidth": 980,
+    "oldHeight": 620,
+    "identical": false
+  },
+  {
+    "name": "dialogs--cheatsheet-wide.png",
+    "width": 1120,
+    "height": 696,
+    "new": false,
+    "oldWidth": 1100,
+    "oldHeight": 700,
+    "identical": false
+  },
+  {
+    "name": "dialogs--local-saves-empty.png",
+    "width": 700,
+    "height": 500,
+    "new": false,
+    "oldWidth": 700,
+    "oldHeight": 500,
+    "identical": false
+  },
+  {
+    "name": "dialogs--local-saves-list.png",
+    "width": 700,
+    "height": 500,
+    "new": false,
+    "oldWidth": 700,
+    "oldHeight": 500,
+    "identical": false
+  },
+  {
+    "name": "dialogs--palette-create.png",
+    "width": 500,
+    "height": 600,
+    "new": false,
+    "oldWidth": 500,
+    "oldHeight": 600,
+    "identical": false
+  },
+  {
+    "name": "dialogs--palette-edit.png",
+    "width": 500,
+    "height": 600,
+    "new": false,
+    "oldWidth": 500,
+    "oldHeight": 600,
+    "identical": false
+  },
+  {
+    "name": "dialogs--palette-scrolling.png",
+    "width": 500,
+    "height": 600,
+    "new": false,
+    "oldWidth": 500,
+    "oldHeight": 600,
+    "identical": false
+  },
+  {
+    "name": "dialogs--performance.png",
+    "width": 500,
+    "height": 525,
+    "new": false,
+    "oldWidth": 500,
+    "oldHeight": 525,
+    "identical": false
+  },
+  {
+    "name": "dialogs--unsupported-browser.png",
+    "width": 600,
+    "height": 260,
+    "new": false,
+    "oldWidth": 600,
+    "oldHeight": 260,
+    "identical": false
+  },
+  {
+    "name": "drawers--export-data-uri-popup.png",
+    "width": 1280,
+    "height": 720,
+    "new": false,
+    "oldWidth": 1280,
+    "oldHeight": 720,
+    "identical": true
+  },
+  {
+    "name": "drawers--export-gif-warning.png",
+    "width": 280,
+    "height": 484,
+    "new": false,
+    "oldWidth": 280,
+    "oldHeight": 550,
+    "identical": false
+  },
+  {
+    "name": "drawers--export-gif.png",
+    "width": 280,
+    "height": 484,
+    "new": false,
+    "oldWidth": 280,
+    "oldHeight": 550,
+    "identical": false
+  },
+  {
+    "name": "drawers--export-others.png",
+    "width": 280,
+    "height": 484,
+    "new": false,
+    "oldWidth": 280,
+    "oldHeight": 550,
+    "identical": false
+  },
+  {
+    "name": "drawers--export-png-several-frames.png",
+    "width": 280,
+    "height": 484,
+    "new": false,
+    "oldWidth": 280,
+    "oldHeight": 550,
+    "identical": false
+  },
+  {
+    "name": "drawers--export-png-single-frame.png",
+    "width": 280,
+    "height": 484,
+    "new": false,
+    "oldWidth": 280,
+    "oldHeight": 550,
+    "identical": false
+  },
+  {
+    "name": "drawers--export-zip-split.png",
+    "width": 280,
+    "height": 484,
+    "new": false,
+    "oldWidth": 280,
+    "oldHeight": 550,
+    "identical": false
+  },
+  {
+    "name": "drawers--import.png",
+    "width": 280,
+    "height": 484,
+    "new": false,
+    "oldWidth": 280,
+    "oldHeight": 550,
+    "identical": false
+  },
+  {
+    "name": "drawers--save-default.png",
+    "width": 280,
+    "height": 484,
+    "new": false,
+    "oldWidth": 280,
+    "oldHeight": 550,
+    "identical": false
+  },
+  {
+    "name": "drawers--save-in-progress.png",
+    "width": 280,
+    "height": 484,
+    "new": false,
+    "oldWidth": 280,
+    "oldHeight": 550,
+    "identical": false
+  },
+  {
+    "name": "feedback--notification-error.png",
+    "width": 326,
+    "height": 37,
+    "new": false,
+    "oldWidth": 326,
+    "oldHeight": 37,
+    "identical": false
+  },
+  {
+    "name": "feedback--notification-link.png",
+    "width": 370,
+    "height": 37,
+    "new": false,
+    "oldWidth": 370,
+    "oldHeight": 37,
+    "identical": false
+  },
+  {
+    "name": "feedback--notification-success.png",
+    "width": 224,
+    "height": 37,
+    "new": false,
+    "oldWidth": 224,
+    "oldHeight": 37,
+    "identical": false
+  },
+  {
+    "name": "feedback--popup-preview.png",
+    "width": 320,
+    "height": 320,
+    "new": false,
+    "oldWidth": 320,
+    "oldHeight": 320,
+    "identical": true
+  },
+  {
+    "name": "feedback--progress-bar.png",
+    "width": 382,
+    "height": 58,
+    "new": false,
+    "oldWidth": 382,
+    "oldHeight": 58,
+    "identical": false
+  },
+  {
+    "name": "feedback--tooltip-html-left.png",
+    "width": 183,
+    "height": 76,
+    "new": false,
+    "oldWidth": 183,
+    "oldHeight": 76,
+    "identical": false
+  },
+  {
+    "name": "feedback--tooltip-tool-right.png",
+    "width": 85,
+    "height": 36,
+    "new": false,
+    "oldWidth": 85,
+    "oldHeight": 36,
+    "identical": false
+  },
+  {
+    "name": "feedback--tooltip-top.png",
+    "width": 130,
+    "height": 36,
+    "new": false,
+    "oldWidth": 130,
+    "oldHeight": 36,
+    "identical": false
+  },
+  {
+    "name": "frames--drag-placeholder.png",
+    "width": 1144,
+    "height": 121,
+    "new": false,
+    "oldWidth": 111,
+    "oldHeight": 670,
+    "identical": false
+  },
+  {
+    "name": "frames--overflow-both.png",
+    "width": 1144,
+    "height": 121,
+    "new": false,
+    "oldWidth": 111,
+    "oldHeight": 670,
+    "identical": false
+  },
+  {
+    "name": "frames--single-hover.png",
+    "width": 1144,
+    "height": 121,
+    "new": false,
+    "oldWidth": 111,
+    "oldHeight": 670,
+    "identical": false
+  },
+  {
+    "name": "frames--sprite-tall.png",
+    "width": 1144,
+    "height": 121,
+    "new": false,
+    "oldWidth": 111,
+    "oldHeight": 670,
+    "identical": false
+  },
+  {
+    "name": "frames--sprite-wide.png",
+    "width": 1144,
+    "height": 121,
+    "new": false,
+    "oldWidth": 111,
+    "oldHeight": 670,
+    "identical": false
+  },
+  {
+    "name": "frames--tiles-packed.png",
+    "width": 1144,
+    "height": 121,
+    "new": false,
+    "oldWidth": 111,
+    "oldHeight": 670,
+    "identical": false
+  },
+  {
+    "name": "layers--items-packed.png",
+    "width": 219,
+    "height": 185,
+    "new": false,
+    "oldWidth": 200,
+    "oldHeight": 187,
+    "identical": false
+  },
+  {
+    "name": "layers--renaming.png",
+    "width": 219,
+    "height": 87,
+    "new": false,
+    "oldWidth": 200,
+    "oldHeight": 89,
+    "identical": false
+  },
+  {
+    "name": "layers--scrolling.png",
+    "width": 219,
+    "height": 360,
+    "new": false,
+    "oldWidth": 200,
+    "oldHeight": 223,
+    "identical": false
+  },
+  {
+    "name": "layers--single-layer.png",
+    "width": 219,
+    "height": 87,
+    "new": false,
+    "oldWidth": 200,
+    "oldHeight": 89,
+    "identical": false
+  },
+  {
+    "name": "layout--canvas-grid-selection.png",
+    "width": 702,
+    "height": 504,
+    "new": false,
+    "oldWidth": 795,
+    "oldHeight": 670,
+    "identical": false
+  },
+  {
+    "name": "layout--high-density.png",
+    "width": 1280,
+    "height": 720,
+    "new": false,
+    "oldWidth": 1280,
+    "oldHeight": 720,
+    "identical": false
+  },
+  {
+    "name": "layout--performance-warning.png",
+    "width": 1280,
+    "height": 720,
+    "new": false,
+    "oldWidth": 1280,
+    "oldHeight": 720,
+    "identical": false
+  },
+  {
+    "name": "layout--sprite-tall.png",
+    "width": 1280,
+    "height": 720,
+    "new": false,
+    "oldWidth": 1280,
+    "oldHeight": 720,
+    "identical": false
+  },
+  {
+    "name": "layout--sprite-wide.png",
+    "width": 1280,
+    "height": 720,
+    "new": false,
+    "oldWidth": 1280,
+    "oldHeight": 720,
+    "identical": false
+  },
+  {
+    "name": "layout--window-1280x450.png",
+    "width": 1280,
+    "height": 450,
+    "new": false,
+    "oldWidth": 1280,
+    "oldHeight": 450,
+    "identical": false
+  },
+  {
+    "name": "layout--window-1280x720.png",
+    "width": 1280,
+    "height": 720,
+    "new": false,
+    "oldWidth": 1280,
+    "oldHeight": 720,
+    "identical": false
+  },
+  {
+    "name": "layout--window-1920x1080.png",
+    "width": 1920,
+    "height": 1080,
+    "new": false,
+    "oldWidth": 1920,
+    "oldHeight": 1080,
+    "identical": false
+  },
+  {
+    "name": "layout--window-800x600.png",
+    "width": 800,
+    "height": 600,
+    "new": false,
+    "oldWidth": 800,
+    "oldHeight": 600,
+    "identical": false
+  },
+  {
+    "name": "palettes--empty.png",
+    "width": 219,
+    "height": 102,
+    "new": false,
+    "oldWidth": 200,
+    "oldHeight": 104,
+    "identical": false
+  },
+  {
+    "name": "palettes--large-swatches.png",
+    "width": 219,
+    "height": 102,
+    "new": false,
+    "oldWidth": 200,
+    "oldHeight": 104,
+    "identical": false
+  },
+  {
+    "name": "palettes--tiny-scrolling.png",
+    "width": 219,
+    "height": 225,
+    "new": false,
+    "oldWidth": 200,
+    "oldHeight": 227,
+    "identical": false
+  },
+  {
+    "name": "preview--actions-toggled.png",
+    "width": 219,
+    "height": 226,
+    "new": false,
+    "oldWidth": 200,
+    "oldHeight": 226,
+    "identical": false
+  },
+  {
+    "name": "preview--default.png",
+    "width": 219,
+    "height": 226,
+    "new": false,
+    "oldWidth": 200,
+    "oldHeight": 226,
+    "identical": false
+  },
+  {
+    "name": "preview--minimap.png",
+    "width": 219,
+    "height": 226,
+    "new": false,
+    "oldWidth": 200,
+    "oldHeight": 226,
+    "identical": false
+  },
+  {
+    "name": "preview--size-menu-disabled.png",
+    "width": 219,
+    "height": 226,
+    "new": false,
+    "oldWidth": 200,
+    "oldHeight": 226,
+    "identical": false
+  },
+  {
+    "name": "preview--size-menu-open.png",
+    "width": 219,
+    "height": 226,
+    "new": false,
+    "oldWidth": 200,
+    "oldHeight": 226,
+    "identical": false
+  },
+  {
+    "name": "preview--tile-mode.png",
+    "width": 219,
+    "height": 226,
+    "new": false,
+    "oldWidth": 200,
+    "oldHeight": 226,
+    "identical": false
+  },
+  {
+    "name": "settings--drawer-open-page.png",
+    "width": 1280,
+    "height": 720,
+    "new": false,
+    "oldWidth": 1280,
+    "oldHeight": 720,
+    "identical": false
+  },
+  {
+    "name": "settings--preferences-grid.png",
+    "width": 280,
+    "height": 484,
+    "new": false,
+    "oldWidth": 280,
+    "oldHeight": 550,
+    "identical": false
+  },
+  {
+    "name": "settings--preferences-misc.png",
+    "width": 280,
+    "height": 484,
+    "new": false,
+    "oldWidth": 280,
+    "oldHeight": 550,
+    "identical": false
+  },
+  {
+    "name": "settings--preferences-tile.png",
+    "width": 280,
+    "height": 484,
+    "new": false,
+    "oldWidth": 280,
+    "oldHeight": 550,
+    "identical": false
+  },
+  {
+    "name": "settings--resize-content.png",
+    "width": 280,
+    "height": 484,
+    "new": false,
+    "oldWidth": 280,
+    "oldHeight": 550,
+    "identical": false
+  },
+  {
+    "name": "settings--resize-default.png",
+    "width": 280,
+    "height": 484,
+    "new": false,
+    "oldWidth": 280,
+    "oldHeight": 550,
+    "identical": false
+  },
+  {
+    "name": "settings--resize-invalid.png",
+    "width": 280,
+    "height": 484,
+    "new": false,
+    "oldWidth": 280,
+    "oldHeight": 550,
+    "identical": false
+  },
+  {
+    "name": "studio--panels-collapsed.png",
+    "width": 1280,
+    "height": 720,
+    "new": true
+  },
+  {
+    "name": "studio--portuguese.png",
+    "width": 1280,
+    "height": 720,
+    "new": true
+  },
+  {
+    "name": "tools--colors-swapped.png",
+    "width": 75,
+    "height": 72,
+    "new": false,
+    "oldWidth": 75,
+    "oldHeight": 72,
+    "identical": false
+  },
+  {
+    "name": "tools--default.png",
+    "width": 111,
+    "height": 384,
+    "new": false,
+    "oldWidth": 100,
+    "oldHeight": 384,
+    "identical": false
+  },
+  {
+    "name": "tools--pen-size-labeled.png",
+    "width": 111,
+    "height": 30,
+    "new": false,
+    "oldWidth": 100,
+    "oldHeight": 30,
+    "identical": false
+  },
+  {
+    "name": "tools--selected-and-hover.png",
+    "width": 111,
+    "height": 384,
+    "new": false,
+    "oldWidth": 100,
+    "oldHeight": 384,
+    "identical": false
+  },
+  {
+    "name": "transformations--collapsed.png",
+    "width": 219,
+    "height": 80,
+    "new": false,
+    "oldWidth": 200,
+    "oldHeight": 82,
+    "identical": false
+  },
+  {
+    "name": "transformations--expanded.png",
+    "width": 219,
+    "height": 131,
+    "new": false,
+    "oldWidth": 200,
+    "oldHeight": 133,
+    "identical": false
+  },
+  {
+    "name": "wizard--adjust-bigger-expand.png",
+    "width": 500,
+    "height": 350,
+    "new": false,
+    "oldWidth": 500,
+    "oldHeight": 350,
+    "identical": false
+  },
+  {
+    "name": "wizard--adjust-bigger-keep-warning.png",
+    "width": 500,
+    "height": 350,
+    "new": false,
+    "oldWidth": 500,
+    "oldHeight": 350,
+    "identical": false
+  },
+  {
+    "name": "wizard--adjust-smaller.png",
+    "width": 500,
+    "height": 350,
+    "new": false,
+    "oldWidth": 500,
+    "oldHeight": 350,
+    "identical": false
+  },
+  {
+    "name": "wizard--image-empty-sprite-long-name.png",
+    "width": 500,
+    "height": 350,
+    "new": false,
+    "oldWidth": 500,
+    "oldHeight": 350,
+    "identical": false
+  },
+  {
+    "name": "wizard--image-spritesheet.png",
+    "width": 500,
+    "height": 350,
+    "new": false,
+    "oldWidth": 500,
+    "oldHeight": 350,
+    "identical": false
+  },
+  {
+    "name": "wizard--insert-location.png",
+    "width": 500,
+    "height": 350,
+    "new": false,
+    "oldWidth": 500,
+    "oldHeight": 350,
+    "identical": false
+  },
+  {
+    "name": "wizard--select-mode-from-image.png",
+    "width": 500,
+    "height": 350,
+    "new": false,
+    "oldWidth": 500,
+    "oldHeight": 350,
+    "identical": false
+  },
+  {
+    "name": "wizard--select-mode-from-piskel.png",
+    "width": 500,
+    "height": 350,
+    "new": false,
+    "oldWidth": 500,
+    "oldHeight": 350,
+    "identical": false
+  }
+]

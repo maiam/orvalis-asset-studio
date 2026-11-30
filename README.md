@@ -1,3 +1,28 @@
+# Orvalis Asset Studio
+
+Editor de pixel art e animação baseado no Piskel, com interface Orvalis, português
+brasileiro e inglês, painéis recolhíveis e linha do tempo horizontal. Mantém edição,
+camadas, importação/exportação e compatibilidade com arquivos `.piskel`.
+
+[![Verificações](https://github.com/maiam/orvalis-asset-studio/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/maiam/orvalis-asset-studio/actions/workflows/ci.yml)
+
+Para executar localmente, use Node 22, instale com `npm ci` e execute `npm start`.
+O editor abre em `http://localhost:9001`. O idioma inicial é pt-BR; o seletor do
+cabeçalho guarda a preferência. Ferramentas ficam à esquerda, propriedades à
+direita e quadros na parte inferior. “Arquivos locais” usa os salvamentos do
+navegador; “Abrir .piskel” e “Importar imagem” usam os importadores existentes.
+Salvar como `.piskel` gera um arquivo portátil do desenho.
+
+O [estado GSD](.planning/STATE.md) registra o que foi verificado e os próximos
+passos. Biblioteca de projetos e demais entregas futuras estão nos planos das
+fases seguintes. Nenhuma versão de lançamento foi aprovada ou publicada.
+A licença e os créditos originais são preservados; ícones e rampas da interface
+Orvalis têm fontes reproduzíveis no repositório.
+
+---
+
+## Documentação histórica do upstream
+
 > Orvalis Asset Studio: the current UI uses original geometric icons from
 > `assets-src/ui-original/v01/`, under Apache-2.0. Legacy icon credits below
 > remain historical; retired artwork/font references are excluded from the build.

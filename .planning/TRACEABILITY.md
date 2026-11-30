@@ -6,7 +6,7 @@ responsável, um critério observável no plano e uma evidência exigida no fech
 | Requisitos | Fase e plano | Estado | Evidência de saída |
 |---|---|---|---|
 | F00-01 a F00-06 | [00 — Fundação](phases/00-foundation/CLOSURE.md) | Verificados tecnicamente | CI 46328702422 e evidências de preservação/fluxos |
-| F01-01 a F01-05 | [01 — Identidade e interface](phases/01-identity-interface/PLAN.md) | Planejados | VERIFICATION.md da fase, ainda não produzido |
+| F01-01 a F01-05 | [01 — Identidade e interface](phases/01-identity-interface/PLAN.md) | Verificados tecnicamente | [Verificação F01](phases/01-identity-interface/VERIFICATION.md), CI 46456845541 |
 | F02-01 a F02-05 | [02 — Biblioteca local de assets](phases/02-asset-library/PLAN.md) | Planejados | VERIFICATION.md da fase, ainda não produzido |
 | F03-01 a F03-04 | [03 — Editor de precisão](phases/03-precision-editor/PLAN.md) | Planejados | VERIFICATION.md da fase, ainda não produzido |
 | F04-01 a F04-05 | [04 — Motor procedural e MVP](phases/04-procedural-engine/PLAN.md) | Planejados | VERIFICATION.md da fase, ainda não produzido |

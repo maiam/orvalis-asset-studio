@@ -1,0 +1,247 @@
+update	Set up job	﻿2026-11-30T15:38:34.7576386Z Current runner version: '2.338.2'
+update	Set up job	2026-11-30T15:38:34.7593452Z ##[group]Runner Image Provisioner
+update	Set up job	2026-11-30T15:38:34.7594070Z Hosted Compute Agent
+update	Set up job	2026-11-30T15:38:34.7594403Z Version: 20261111.635
+update	Set up job	2026-11-30T15:38:34.7594794Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+update	Set up job	2026-11-30T15:38:34.7595225Z Build Date: 2026-11-11T01:49:01Z
+update	Set up job	2026-11-30T15:38:34.7595607Z Worker ID: {46b5349d-b0cd-4086-a209-4768eefe7b45}
+update	Set up job	2026-11-30T15:38:34.7596083Z Region: eastus2
+update	Set up job	2026-11-30T15:38:34.7596397Z Cloud: Azure
+update	Set up job	2026-11-30T15:38:34.7596746Z ##[endgroup]
+update	Set up job	2026-11-30T15:38:34.7597497Z ##[group]Operating System
+update	Set up job	2026-11-30T15:38:34.7597844Z Ubuntu
+update	Set up job	2026-11-30T15:38:34.7598441Z 26.04.1
+update	Set up job	2026-11-30T15:38:34.7598749Z LTS
+update	Set up job	2026-11-30T15:38:34.7599038Z ##[endgroup]
+update	Set up job	2026-11-30T15:38:34.7599394Z ##[group]Runner Image
+update	Set up job	2026-11-30T15:38:34.7599763Z Image: ubuntu-26.04
+update	Set up job	2026-11-30T15:38:34.7600144Z Version: 20261122.9.1
+update	Set up job	2026-11-30T15:38:34.7600711Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+update	Set up job	2026-11-30T15:38:34.7601660Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+update	Set up job	2026-11-30T15:38:34.7602237Z ##[endgroup]
+update	Set up job	2026-11-30T15:38:34.7602903Z ##[group]GITHUB_TOKEN Permissions
+update	Set up job	2026-11-30T15:38:34.7604209Z Contents: read
+update	Set up job	2026-11-30T15:38:34.7604603Z Metadata: read
+update	Set up job	2026-11-30T15:38:34.7604921Z ##[endgroup]
+update	Set up job	2026-11-30T15:38:34.7606150Z Secret source: Actions
+update	Set up job	2026-11-30T15:38:34.7607025Z Cache mode: write
+update	Set up job	2026-11-30T15:38:34.7607501Z Prepare workflow directory
+update	Set up job	2026-11-30T15:38:34.7848704Z Prepare all required actions
+update	Set up job	2026-11-30T15:38:34.7879033Z Getting action download info
+update	Set up job	2026-11-30T15:38:34.9633189Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+update	Set up job	2026-11-30T15:38:35.0472412Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+update	Set up job	2026-11-30T15:38:35.2161673Z Complete job name: update
+update	Initialize containers	﻿2026-11-30T15:38:35.2591709Z ##[group]Checking docker version
+update	Initialize containers	2026-11-30T15:38:35.2599337Z ##[command]/usr/bin/docker version --format '{{.Server.APIVersion}}'
+update	Initialize containers	2026-11-30T15:38:35.3275926Z '1.54'
+update	Initialize containers	2026-11-30T15:38:35.3291465Z Docker daemon API version: '1.54'
+update	Initialize containers	2026-11-30T15:38:35.3291876Z ##[command]/usr/bin/docker version --format '{{.Client.APIVersion}}'
+update	Initialize containers	2026-11-30T15:38:35.3419912Z '1.54'
+update	Initialize containers	2026-11-30T15:38:35.3432860Z Docker client API version: '1.54'
+update	Initialize containers	2026-11-30T15:38:35.3436142Z ##[endgroup]
+update	Initialize containers	2026-11-30T15:38:35.3437335Z ##[group]Clean up resources from previous jobs
+update	Initialize containers	2026-11-30T15:38:35.3440822Z ##[command]/usr/bin/docker ps --all --quiet --no-trunc --filter "label=0f7f54"
+update	Initialize containers	2026-11-30T15:38:35.3551996Z ##[command]/usr/bin/docker network prune --force --filter "label=0f7f54"
+update	Initialize containers	2026-11-30T15:38:35.3655521Z ##[endgroup]
+update	Initialize containers	2026-11-30T15:38:35.3655794Z ##[group]Create local container network
+update	Initialize containers	2026-11-30T15:38:35.3662071Z ##[command]/usr/bin/docker network create --label 0f7f54 github_network_d292e0c579de46f08b0136f3705edb52
+update	Initialize containers	2026-11-30T15:38:35.4167265Z f7a4d10aca32bbc56665ab5baf976ed9ca3bb5d87d3e2bd331725ed4344d3998
+update	Initialize containers	2026-11-30T15:38:35.4186765Z ##[endgroup]
+update	Initialize containers	2026-11-30T15:38:35.4202633Z ##[group]Starting job container
+update	Initialize containers	2026-11-30T15:38:35.4216043Z ##[command]/usr/bin/docker pull mcr.microsoft.com/playwright:v1.61.1-noble
+update	Initialize containers	2026-11-30T15:38:35.5466121Z v1.61.1-noble: Pulling from playwright
+update	Initialize containers	2026-11-30T15:38:35.6253671Z 0b569fd65eaf: Pulling fs layer
+update	Initialize containers	2026-11-30T15:38:35.6254277Z 0e5f8475f38b: Pulling fs layer
+update	Initialize containers	2026-11-30T15:38:35.6254589Z 11a52a28a3f8: Pulling fs layer
+update	Initialize containers	2026-11-30T15:38:35.6254893Z dfbf326447c4: Pulling fs layer
+update	Initialize containers	2026-11-30T15:38:35.7376258Z 11a52a28a3f8: Download complete
+update	Initialize containers	2026-11-30T15:38:36.0348243Z 0e5f8475f38b: Download complete
+update	Initialize containers	2026-11-30T15:38:36.7343543Z dfbf326447c4: Download complete
+update	Initialize containers	2026-11-30T15:38:36.7363841Z 0e5f8475f38b: Pull complete
+update	Initialize containers	2026-11-30T15:38:38.6347762Z 11a52a28a3f8: Pull complete
+update	Initialize containers	2026-11-30T15:38:38.6351556Z dfbf326447c4: Pull complete
+update	Initialize containers	2026-11-30T15:38:43.6351294Z 0b569fd65eaf: Download complete
+update	Initialize containers	2026-11-30T15:38:51.1347472Z 0b569fd65eaf: Pull complete
+update	Initialize containers	2026-11-30T15:38:51.2606368Z Digest: sha256:5b8f294aff9041b7191c34a4bab3ac270157a28774d4b0660e9743297b697e48
+update	Initialize containers	2026-11-30T15:38:51.2606990Z Status: Downloaded newer image for mcr.microsoft.com/playwright:v1.61.1-noble
+update	Initialize containers	2026-11-30T15:38:51.3051095Z mcr.microsoft.com/playwright:v1.61.1-noble
+update	Initialize containers	2026-11-30T15:38:51.3111702Z ##[command]/usr/bin/docker create --name 1284abca40fc4ce7a15f63c902f469e8_mcrmicrosoftcomplaywrightv1611noble_1eef1b --label 0f7f54 --workdir /__w/orvalis-asset-studio/orvalis-asset-studio --network github_network_d292e0c579de46f08b0136f3705edb52  -e "HOME=/github/home" -e GITHUB_ACTIONS=true -e CI=true -v "/var/run/docker.sock":"/var/run/docker.sock" -v "/home/runner/work":"/__w" -v "/home/runner/actions-runner/cached/2.338.2/externals":"/__e":ro -v "/home/runner/work/_temp":"/__w/_temp" -v "/home/runner/work/_actions":"/__w/_actions" -v "/opt/hostedtoolcache":"/__t" -v "/home/runner/work/_temp/_github_home":"/github/home" -v "/home/runner/work/_temp/_github_workflow":"/github/workflow" --entrypoint "tail" mcr.microsoft.com/playwright:v1.61.1-noble "-f" "/dev/null"
+update	Initialize containers	2026-11-30T15:39:01.3681735Z a42f8457d6e19337865dba131e0cf2fd55b9adbcf5c9e23002b651c16c9ad29d
+update	Initialize containers	2026-11-30T15:39:01.3706787Z ##[command]/usr/bin/docker start a42f8457d6e19337865dba131e0cf2fd55b9adbcf5c9e23002b651c16c9ad29d
+update	Initialize containers	2026-11-30T15:39:01.5160589Z a42f8457d6e19337865dba131e0cf2fd55b9adbcf5c9e23002b651c16c9ad29d
+update	Initialize containers	2026-11-30T15:39:01.5181650Z ##[command]/usr/bin/docker ps --all --filter id=a42f8457d6e19337865dba131e0cf2fd55b9adbcf5c9e23002b651c16c9ad29d --filter status=running --no-trunc --format "{{.ID}} {{.Status}}"
+update	Initialize containers	2026-11-30T15:39:01.5300772Z a42f8457d6e19337865dba131e0cf2fd55b9adbcf5c9e23002b651c16c9ad29d Up Less than a second
+update	Initialize containers	2026-11-30T15:39:01.5320649Z ##[command]/usr/bin/docker inspect --format "{{range .Config.Env}}{{println .}}{{end}}" a42f8457d6e19337865dba131e0cf2fd55b9adbcf5c9e23002b651c16c9ad29d
+update	Initialize containers	2026-11-30T15:39:01.5478518Z HOME=/github/home
+update	Initialize containers	2026-11-30T15:39:01.5478959Z GITHUB_ACTIONS=true
+update	Initialize containers	2026-11-30T15:39:01.5479500Z CI=true
+update	Initialize containers	2026-11-30T15:39:01.5479732Z PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+update	Initialize containers	2026-11-30T15:39:01.5479964Z LANG=C.UTF-8
+update	Initialize containers	2026-11-30T15:39:01.5480090Z LC_ALL=C.UTF-8
+update	Initialize containers	2026-11-30T15:39:01.5480223Z PLAYWRIGHT_BROWSERS_PATH=/ms-playwright
+update	Initialize containers	2026-11-30T15:39:01.5496666Z ##[endgroup]
+update	Initialize containers	2026-11-30T15:39:01.5503645Z ##[group]Waiting for all services to be ready
+update	Initialize containers	2026-11-30T15:39:01.5504940Z ##[endgroup]
+update	Run actions/checkout@v4	﻿2026-11-30T15:39:01.5742021Z ##[group]Run actions/checkout@v4
+update	Run actions/checkout@v4	2026-11-30T15:39:01.5742306Z with:
+update	Run actions/checkout@v4	2026-11-30T15:39:01.5742441Z   repository: maiam/orvalis-asset-studio
+update	Run actions/checkout@v4	2026-11-30T15:39:01.5743961Z   token: ***
+update	Run actions/checkout@v4	2026-11-30T15:39:01.5744079Z   ssh-strict: true
+update	Run actions/checkout@v4	2026-11-30T15:39:01.5744202Z   ssh-user: git
+update	Run actions/checkout@v4	2026-11-30T15:39:01.5744333Z   persist-credentials: true
+update	Run actions/checkout@v4	2026-11-30T15:39:01.5744471Z   clean: true
+update	Run actions/checkout@v4	2026-11-30T15:39:01.5744597Z   sparse-checkout-cone-mode: true
+update	Run actions/checkout@v4	2026-11-30T15:39:01.5744743Z   fetch-depth: 1
+update	Run actions/checkout@v4	2026-11-30T15:39:01.5744864Z   fetch-tags: false
+update	Run actions/checkout@v4	2026-11-30T15:39:01.5744981Z   show-progress: true
+update	Run actions/checkout@v4	2026-11-30T15:39:01.5745117Z   lfs: false
+update	Run actions/checkout@v4	2026-11-30T15:39:01.5745229Z   submodules: false
+update	Run actions/checkout@v4	2026-11-30T15:39:01.5745357Z   set-safe-directory: true
+update	Run actions/checkout@v4	2026-11-30T15:39:01.5745503Z   allow-unsafe-pr-checkout: false
+update	Run actions/checkout@v4	2026-11-30T15:39:01.5745718Z ##[endgroup]
+update	Run actions/checkout@v4	2026-11-30T15:39:01.5783170Z ##[command]/usr/bin/docker exec  a42f8457d6e19337865dba131e0cf2fd55b9adbcf5c9e23002b651c16c9ad29d sh -c "cat /etc/*release | grep ^ID"
+update	Run actions/checkout@v4	2026-11-30T15:39:01.8319013Z Syncing repository: maiam/orvalis-asset-studio
+update	Run actions/checkout@v4	2026-11-30T15:39:01.8319858Z ##[group]Getting Git version info
+update	Run actions/checkout@v4	2026-11-30T15:39:01.8320090Z Working directory is '/__w/orvalis-asset-studio/orvalis-asset-studio'
+update	Run actions/checkout@v4	2026-11-30T15:39:01.8320508Z [command]/usr/bin/git version
+update	Run actions/checkout@v4	2026-11-30T15:39:01.8322056Z git version 2.43.0
+update	Run actions/checkout@v4	2026-11-30T15:39:01.8335388Z ##[endgroup]
+update	Run actions/checkout@v4	2026-11-30T15:39:01.8348449Z Temporarily overriding HOME='/__w/_temp/401614d8-31a8-43b9-bb05-726ac698dc79' before making global git config changes
+update	Run actions/checkout@v4	2026-11-30T15:39:01.8349090Z Adding repository directory to the temporary git global config as a safe directory
+update	Run actions/checkout@v4	2026-11-30T15:39:01.8353783Z [command]/usr/bin/git config --global --add safe.directory /__w/orvalis-asset-studio/orvalis-asset-studio
+update	Run actions/checkout@v4	2026-11-30T15:39:01.8383988Z Deleting the contents of '/__w/orvalis-asset-studio/orvalis-asset-studio'
+update	Run actions/checkout@v4	2026-11-30T15:39:01.8385665Z ##[group]Initializing the repository
+update	Run actions/checkout@v4	2026-11-30T15:39:01.8389118Z [command]/usr/bin/git init /__w/orvalis-asset-studio/orvalis-asset-studio
+update	Run actions/checkout@v4	2026-11-30T15:39:01.8418371Z hint: Using 'master' as the name for the initial branch. This default branch name
+update	Run actions/checkout@v4	2026-11-30T15:39:01.8418852Z hint: is subject to change. To configure the initial branch name to use in all
+update	Run actions/checkout@v4	2026-11-30T15:39:01.8419272Z hint: of your new repositories, which will suppress this warning, call:
+update	Run actions/checkout@v4	2026-11-30T15:39:01.8419569Z hint: 
+update	Run actions/checkout@v4	2026-11-30T15:39:01.8419878Z hint: 	git config --global init.defaultBranch <name>
+update	Run actions/checkout@v4	2026-11-30T15:39:01.8420145Z hint: 
+update	Run actions/checkout@v4	2026-11-30T15:39:01.8420419Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+update	Run actions/checkout@v4	2026-11-30T15:39:01.8420834Z hint: 'development'. The just-created branch can be renamed via this command:
+update	Run actions/checkout@v4	2026-11-30T15:39:01.8421135Z hint: 
+update	Run actions/checkout@v4	2026-11-30T15:39:01.8421255Z hint: 	git branch -m <name>
+update	Run actions/checkout@v4	2026-11-30T15:39:01.8566500Z Initialized empty Git repository in /__w/orvalis-asset-studio/orvalis-asset-studio/.git/
+update	Run actions/checkout@v4	2026-11-30T15:39:01.8580708Z [command]/usr/bin/git remote add origin https://github.com/maiam/orvalis-asset-studio
+update	Run actions/checkout@v4	2026-11-30T15:39:01.8613241Z ##[endgroup]
+update	Run actions/checkout@v4	2026-11-30T15:39:01.8613611Z ##[group]Disabling automatic garbage collection
+update	Run actions/checkout@v4	2026-11-30T15:39:01.8615127Z [command]/usr/bin/git config --local gc.auto 0
+update	Run actions/checkout@v4	2026-11-30T15:39:01.8644051Z ##[endgroup]
+update	Run actions/checkout@v4	2026-11-30T15:39:01.8644474Z ##[group]Setting up auth
+update	Run actions/checkout@v4	2026-11-30T15:39:01.8650397Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+update	Run actions/checkout@v4	2026-11-30T15:39:01.8674626Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+update	Run actions/checkout@v4	2026-11-30T15:39:01.8882970Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+update	Run actions/checkout@v4	2026-11-30T15:39:01.8918917Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+update	Run actions/checkout@v4	2026-11-30T15:39:01.9120334Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+update	Run actions/checkout@v4	2026-11-30T15:39:01.9154403Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+update	Run actions/checkout@v4	2026-11-30T15:39:01.9348823Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+update	Run actions/checkout@v4	2026-11-30T15:39:01.9459269Z ##[endgroup]
+update	Run actions/checkout@v4	2026-11-30T15:39:01.9459651Z ##[group]Fetching the repository
+update	Run actions/checkout@v4	2026-11-30T15:39:01.9467300Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +89dcfee88660924692f34cd5df9ed85f78e971cb:refs/remotes/origin/gsd/01-identity-interface
+update	Run actions/checkout@v4	2026-11-30T15:39:02.5180431Z From https://github.com/maiam/orvalis-asset-studio
+update	Run actions/checkout@v4	2026-11-30T15:39:02.5180833Z  * [new ref]         89dcfee88660924692f34cd5df9ed85f78e971cb -> origin/gsd/01-identity-interface
+update	Run actions/checkout@v4	2026-11-30T15:39:02.5201366Z ##[endgroup]
+update	Run actions/checkout@v4	2026-11-30T15:39:02.5201727Z ##[group]Determining the checkout info
+update	Run actions/checkout@v4	2026-11-30T15:39:02.5202104Z ##[endgroup]
+update	Run actions/checkout@v4	2026-11-30T15:39:02.5202900Z [command]/usr/bin/git sparse-checkout disable
+update	Run actions/checkout@v4	2026-11-30T15:39:02.5242240Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+update	Run actions/checkout@v4	2026-11-30T15:39:02.5273156Z ##[group]Checking out the ref
+update	Run actions/checkout@v4	2026-11-30T15:39:02.5275743Z [command]/usr/bin/git checkout --progress --force -B gsd/01-identity-interface refs/remotes/origin/gsd/01-identity-interface
+update	Run actions/checkout@v4	2026-11-30T15:39:02.5910628Z Switched to a new branch 'gsd/01-identity-interface'
+update	Run actions/checkout@v4	2026-11-30T15:39:02.5910932Z branch 'gsd/01-identity-interface' set up to track 'origin/gsd/01-identity-interface'.
+update	Run actions/checkout@v4	2026-11-30T15:39:02.5918893Z ##[endgroup]
+update	Run actions/checkout@v4	2026-11-30T15:39:02.5956109Z [command]/usr/bin/git log -1 --format=%H
+update	Run actions/checkout@v4	2026-11-30T15:39:02.5985036Z 89dcfee88660924692f34cd5df9ed85f78e971cb
+update	Run npm ci	﻿2026-11-30T15:39:02.6199065Z ##[group]Run npm ci
+update	Run npm ci	2026-11-30T15:39:02.6199228Z ^[[36;1mnpm ci^[[0m
+update	Run npm ci	2026-11-30T15:39:02.6201320Z shell: sh -e {0}
+update	Run npm ci	2026-11-30T15:39:02.6201452Z ##[endgroup]
+update	Run npm ci	2026-11-30T15:39:04.8995769Z 
+update	Run npm ci	2026-11-30T15:39:04.8996377Z > piskel@0.15.2-SNAPSHOT prepare
+update	Run npm ci	2026-11-30T15:39:04.8996626Z > husky
+update	Run npm ci	2026-11-30T15:39:04.8996691Z 
+update	Run npm ci	2026-11-30T15:39:04.9305054Z fatal: not in a git directory
+update	Run npm ci	2026-11-30T15:39:04.9362188Z 
+update	Run npm ci	2026-11-30T15:39:04.9362815Z added 166 packages, and audited 167 packages in 2s
+update	Run npm ci	2026-11-30T15:39:04.9363324Z 
+update	Run npm ci	2026-11-30T15:39:04.9363610Z 38 packages are looking for funding
+update	Run npm ci	2026-11-30T15:39:04.9364085Z   run `npm fund` for details
+update	Run npm ci	2026-11-30T15:39:04.9370090Z 
+update	Run npm ci	2026-11-30T15:39:04.9370328Z found 0 vulnerabilities
+update	Remove old canvas references before clean capture	﻿2026-11-30T15:39:04.9656954Z ##[group]Run rm tests/e2e/playwright/integration/settings/test-preferences-{misc,tile}/snapshots/*.png
+update	Remove old canvas references before clean capture	2026-11-30T15:39:04.9657394Z ^[[36;1mrm tests/e2e/playwright/integration/settings/test-preferences-{misc,tile}/snapshots/*.png^[[0m
+update	Remove old canvas references before clean capture	2026-11-30T15:39:04.9658926Z shell: bash --noprofile --norc -e -o pipefail {0}
+update	Remove old canvas references before clean capture	2026-11-30T15:39:04.9659098Z ##[endgroup]
+update	Propose clean canvas references (no overlapping controls)	﻿2026-11-30T15:39:05.0071903Z ##[group]Run npx playwright test --project=integration tests/e2e/playwright/integration/settings/test-preferences-misc/test-preferences-misc.spec.ts tests/e2e/playwright/integration/settings/test-preferences-tile/test-preferences-tile.spec.ts --update-snapshots --workers=2 --retries=0
+update	Propose clean canvas references (no overlapping controls)	2026-11-30T15:39:05.0072971Z ^[[36;1mnpx playwright test --project=integration tests/e2e/playwright/integration/settings/test-preferences-misc/test-preferences-misc.spec.ts tests/e2e/playwright/integration/settings/test-preferences-tile/test-preferences-tile.spec.ts --update-snapshots --workers=2 --retries=0^[[0m
+update	Propose clean canvas references (no overlapping controls)	2026-11-30T15:39:05.0073593Z shell: sh -e {0}
+update	Propose clean canvas references (no overlapping controls)	2026-11-30T15:39:05.0073712Z ##[endgroup]
+update	Propose clean canvas references (no overlapping controls)	2026-11-30T15:39:10.6857689Z 
+update	Propose clean canvas references (no overlapping controls)	2026-11-30T15:39:10.6858266Z Running 19 tests using 2 workers
+update	Propose clean canvas references (no overlapping controls)	2026-11-30T15:39:14.1271818Z ···A snapshot doesn't exist at /__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/integration/settings/test-preferences-tile/snapshots/tile-mode-off.png, writing actual.
+update	Propose clean canvas references (no overlapping controls)	2026-11-30T15:39:15.5942877Z ··A snapshot doesn't exist at /__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/integration/settings/test-preferences-tile/snapshots/tile-mode-on.png, writing actual.
+update	Propose clean canvas references (no overlapping controls)	2026-11-30T15:39:19.9731445Z ·······A snapshot doesn't exist at /__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/integration/settings/test-preferences-misc/snapshots/bg-lowcont-dark.png, writing actual.
+update	Propose clean canvas references (no overlapping controls)	2026-11-30T15:39:20.6563181Z ·A snapshot doesn't exist at /__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/integration/settings/test-preferences-tile/snapshots/tile-opacity-030.png, writing actual.
+update	Propose clean canvas references (no overlapping controls)	2026-11-30T15:39:21.3949568Z ·A snapshot doesn't exist at /__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/integration/settings/test-preferences-misc/snapshots/bg-light.png, writing actual.
+update	Propose clean canvas references (no overlapping controls)	2026-11-30T15:39:22.1071526Z ·A snapshot doesn't exist at /__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/integration/settings/test-preferences-tile/snapshots/tile-opacity-005.png, writing actual.
+update	Propose clean canvas references (no overlapping controls)	2026-11-30T15:39:22.7611507Z ·A snapshot doesn't exist at /__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/integration/settings/test-preferences-misc/snapshots/bg-medium.png, writing actual.
+update	Propose clean canvas references (no overlapping controls)	2026-11-30T15:39:24.1397498Z ·A snapshot doesn't exist at /__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/integration/settings/test-preferences-misc/snapshots/layer-opacity-020.png, writing actual.
+update	Propose clean canvas references (no overlapping controls)	2026-11-30T15:39:24.4249833Z A snapshot doesn't exist at /__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/integration/settings/test-preferences-misc/snapshots/layer-opacity-000.png, writing actual.
+update	Propose clean canvas references (no overlapping controls)	2026-11-30T15:39:25.6910774Z ··
+update	Propose clean canvas references (no overlapping controls)	2026-11-30T15:39:25.6913276Z   19 passed (20.2s)
+update	Check that canvas references are stable	﻿2026-11-30T15:39:25.7248570Z ##[group]Run npx playwright test --project=integration tests/e2e/playwright/integration/settings/test-preferences-misc/test-preferences-misc.spec.ts tests/e2e/playwright/integration/settings/test-preferences-tile/test-preferences-tile.spec.ts --repeat-each=3 --workers=2 --retries=0
+update	Check that canvas references are stable	2026-11-30T15:39:25.7249609Z ^[[36;1mnpx playwright test --project=integration tests/e2e/playwright/integration/settings/test-preferences-misc/test-preferences-misc.spec.ts tests/e2e/playwright/integration/settings/test-preferences-tile/test-preferences-tile.spec.ts --repeat-each=3 --workers=2 --retries=0^[[0m
+update	Check that canvas references are stable	2026-11-30T15:39:25.7250230Z shell: sh -e {0}
+update	Check that canvas references are stable	2026-11-30T15:39:25.7250347Z ##[endgroup]
+update	Check that canvas references are stable	2026-11-30T15:39:31.1262649Z 
+update	Check that canvas references are stable	2026-11-30T15:39:31.1263195Z Running 57 tests using 2 workers
+update	Check that canvas references are stable	2026-11-30T15:40:10.3228240Z ·························································
+update	Check that canvas references are stable	2026-11-30T15:40:10.3231477Z   57 passed (44.1s)
+update	Run actions/upload-artifact@v4	﻿2026-11-30T15:40:10.3528933Z ##[group]Run actions/upload-artifact@v4
+update	Run actions/upload-artifact@v4	2026-11-30T15:40:10.3529105Z with:
+update	Run actions/upload-artifact@v4	2026-11-30T15:40:10.3529238Z   name: proposed-canvas-baselines
+update	Run actions/upload-artifact@v4	2026-11-30T15:40:10.3529427Z   path: tests/e2e/playwright/integration/settings/**/snapshots
+update	Run actions/upload-artifact@v4	2026-11-30T15:40:10.3529616Z   if-no-files-found: warn
+update	Run actions/upload-artifact@v4	2026-11-30T15:40:10.3529759Z   compression-level: 6
+update	Run actions/upload-artifact@v4	2026-11-30T15:40:10.3529886Z   overwrite: false
+update	Run actions/upload-artifact@v4	2026-11-30T15:40:10.3530011Z   include-hidden-files: false
+update	Run actions/upload-artifact@v4	2026-11-30T15:40:10.3530144Z ##[endgroup]
+update	Run actions/upload-artifact@v4	2026-11-30T15:40:10.3532435Z ##[command]/usr/bin/docker exec  a42f8457d6e19337865dba131e0cf2fd55b9adbcf5c9e23002b651c16c9ad29d sh -c "cat /etc/*release | grep ^ID"
+update	Run actions/upload-artifact@v4	2026-11-30T15:40:10.5279537Z (node:1924) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+update	Run actions/upload-artifact@v4	2026-11-30T15:40:10.5280213Z (Use `node --trace-deprecation ...` to show where the warning was created)
+update	Run actions/upload-artifact@v4	2026-11-30T15:40:10.5360029Z With the provided path, there will be 9 files uploaded
+update	Run actions/upload-artifact@v4	2026-11-30T15:40:10.5364994Z Artifact name is valid!
+update	Run actions/upload-artifact@v4	2026-11-30T15:40:10.5365397Z Root directory input is valid!
+update	Run actions/upload-artifact@v4	2026-11-30T15:40:10.7462176Z Beginning upload of artifact content to blob storage
+update	Run actions/upload-artifact@v4	2026-11-30T15:40:10.7659847Z (node:1924) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+update	Run actions/upload-artifact@v4	2026-11-30T15:40:10.8105252Z Uploaded bytes 9617
+update	Run actions/upload-artifact@v4	2026-11-30T15:40:10.8294328Z Finished uploading artifact content to blob storage!
+update	Run actions/upload-artifact@v4	2026-11-30T15:40:10.8294693Z SHA256 digest of uploaded artifact zip is b0cc2861550b36083247d36f3a5706e7e81ab14c4d0a75912d83caa40a99c10b
+update	Run actions/upload-artifact@v4	2026-11-30T15:40:10.8296435Z Finalizing artifact upload
+update	Run actions/upload-artifact@v4	2026-11-30T15:40:11.2084605Z Artifact proposed-canvas-baselines.zip successfully finalized. Artifact ID 15393569714
+update	Run actions/upload-artifact@v4	2026-11-30T15:40:11.2086059Z Artifact proposed-canvas-baselines has been successfully uploaded! Final size is 9617 bytes. Artifact ID is 15393569714
+update	Run actions/upload-artifact@v4	2026-11-30T15:40:11.2089945Z Artifact download URL: https://github.com/maiam/orvalis-asset-studio/actions/runs/46452655602/artifacts/15393569714
+update	Post Run actions/checkout@v4	﻿2026-11-30T15:40:11.2286300Z Post job cleanup.
+update	Post Run actions/checkout@v4	2026-11-30T15:40:11.2290647Z ##[command]/usr/bin/docker exec  a42f8457d6e19337865dba131e0cf2fd55b9adbcf5c9e23002b651c16c9ad29d sh -c "cat /etc/*release | grep ^ID"
+update	Post Run actions/checkout@v4	2026-11-30T15:40:11.3479788Z [command]/usr/bin/git version
+update	Post Run actions/checkout@v4	2026-11-30T15:40:11.3514213Z git version 2.43.0
+update	Post Run actions/checkout@v4	2026-11-30T15:40:11.3542020Z Temporarily overriding HOME='/__w/_temp/2aa75af6-708a-4582-b553-2110b92d2f1f' before making global git config changes
+update	Post Run actions/checkout@v4	2026-11-30T15:40:11.3542519Z Adding repository directory to the temporary git global config as a safe directory
+update	Post Run actions/checkout@v4	2026-11-30T15:40:11.3544489Z [command]/usr/bin/git config --global --add safe.directory /__w/orvalis-asset-studio/orvalis-asset-studio
+update	Post Run actions/checkout@v4	2026-11-30T15:40:11.3572709Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+update	Post Run actions/checkout@v4	2026-11-30T15:40:11.3606694Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+update	Post Run actions/checkout@v4	2026-11-30T15:40:11.3821289Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+update	Post Run actions/checkout@v4	2026-11-30T15:40:11.3848783Z http.https://github.com/.extraheader
+update	Post Run actions/checkout@v4	2026-11-30T15:40:11.3868235Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+update	Post Run actions/checkout@v4	2026-11-30T15:40:11.3900145Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+update	Post Run actions/checkout@v4	2026-11-30T15:40:11.4143503Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+update	Post Run actions/checkout@v4	2026-11-30T15:40:11.4179109Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+update	Stop containers	﻿2026-11-30T15:40:11.4546086Z Stop and remove container: 1284abca40fc4ce7a15f63c902f469e8_mcrmicrosoftcomplaywrightv1611noble_1eef1b
+update	Stop containers	2026-11-30T15:40:11.4550544Z ##[command]/usr/bin/docker rm --force a42f8457d6e19337865dba131e0cf2fd55b9adbcf5c9e23002b651c16c9ad29d
+update	Stop containers	2026-11-30T15:40:11.5503452Z a42f8457d6e19337865dba131e0cf2fd55b9adbcf5c9e23002b651c16c9ad29d
+update	Stop containers	2026-11-30T15:40:11.5530722Z Remove container network: github_network_d292e0c579de46f08b0136f3705edb52
+update	Stop containers	2026-11-30T15:40:11.5533281Z ##[command]/usr/bin/docker network rm github_network_d292e0c579de46f08b0136f3705edb52
+update	Stop containers	2026-11-30T15:40:11.6078582Z github_network_d292e0c579de46f08b0136f3705edb52
+update	Complete job	﻿2026-11-30T15:40:11.6131543Z Cleaning up orphan processes
+update	Complete job	2026-11-30T15:40:11.6395076Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

@@ -1,6 +1,7 @@
 # Fase 01 — Identidade e interface
 
-Versão alvo: 0.2.0. Planejamento detalhado; implementação não iniciada.
+Versão alvo: 0.2.0 (não publicada). Incrementos 01.01–01.07 implementados e
+verificados tecnicamente em 2026-11-30; ver VERIFICATION.md.
 Entrada: Fase 00 tecnicamente verificada. Saída: todos os critérios abaixo com evidência real.
 
 ## Objetivo e entrega
@@ -57,7 +58,7 @@ foco e timeline horizontal. Comparar pixels exportados, não apenas texto da UI.
 Rodar a matriz completa antes do fechamento. Atualizar somente referências de
 mudanças intencionais revisadas, mantendo tolerância zero e três repetições.
 
-O controlador de frames usa axis="y", scrollTop e offsetHeight; o canvas
+Na entrada da fase, o controlador usava axis="y", scrollTop e offsetHeight; o canvas
 calcula zoom a partir da área disponível. Tratar essas dependências no mesmo
 incremento do layout, sem reescrever o modelo de pixels. A tradução também pode
 aumentar larguras; testar português com textos completos.

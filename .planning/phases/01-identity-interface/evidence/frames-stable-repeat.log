@@ -1,0 +1,661 @@
+
+> piskel@0.15.2-SNAPSHOT visual
+> npx playwright test --project=visual --workers=2 tests/e2e/playwright/visual/frames.spec.ts --repeat-each=10
+
+
+Running 60 tests using 2 workers
+
+(node:61155) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:61154) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [visual] › tests/e2e/playwright/visual/frames.spec.ts:34:7 › Frames column › offers fewer actions on the only frame @frames.at-least-one @frames.tiles (1.3s)
+  ✓   2 [visual] › tests/e2e/playwright/visual/frames.spec.ts:34:7 › Frames column › offers fewer actions on the only frame @frames.at-least-one @frames.tiles (1.3s)
+  ✓   4 [visual] › tests/e2e/playwright/visual/frames.spec.ts:44:7 › Frames column › shows all the looks of a tile at once @frames.select @frames.tiles @frames.visibility (1.6s)
+  ✓   3 [visual] › tests/e2e/playwright/visual/frames.spec.ts:44:7 › Frames column › shows all the looks of a tile at once @frames.select @frames.tiles @frames.visibility (1.6s)
+  ✘   6 [visual] › tests/e2e/playwright/visual/frames.spec.ts:62:7 › Frames column › shows both overflow hints in the middle of a long list @frames.overflow (2.9s)
+  ✘   5 [visual] › tests/e2e/playwright/visual/frames.spec.ts:62:7 › Frames column › shows both overflow hints in the middle of a long list @frames.overflow (2.9s)
+(node:61188) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:61187) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   8 [visual] › tests/e2e/playwright/visual/frames.spec.ts:79:7 › Frames column › shows the placeholder while dragging a tile @frames.reorder (1.6s)
+  ✓   7 [visual] › tests/e2e/playwright/visual/frames.spec.ts:79:7 › Frames column › shows the placeholder while dragging a tile @frames.reorder (1.6s)
+  ✓  10 [visual] › tests/e2e/playwright/visual/frames.spec.ts:103:9 › Frames column › centers the thumbnail of a wide sprite @frames.tiles (1.3s)
+  ✓   9 [visual] › tests/e2e/playwright/visual/frames.spec.ts:103:9 › Frames column › centers the thumbnail of a wide sprite @frames.tiles (1.3s)
+  ✓  12 [visual] › tests/e2e/playwright/visual/frames.spec.ts:103:9 › Frames column › centers the thumbnail of a tall sprite @frames.tiles (1.3s)
+  ✓  11 [visual] › tests/e2e/playwright/visual/frames.spec.ts:103:9 › Frames column › centers the thumbnail of a tall sprite @frames.tiles (1.3s)
+(node:61281) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:61280) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  13 [visual] › tests/e2e/playwright/visual/frames.spec.ts:34:7 › Frames column › offers fewer actions on the only frame @frames.at-least-one @frames.tiles (1.3s)
+  ✓  14 [visual] › tests/e2e/playwright/visual/frames.spec.ts:34:7 › Frames column › offers fewer actions on the only frame @frames.at-least-one @frames.tiles (1.3s)
+  ✓  16 [visual] › tests/e2e/playwright/visual/frames.spec.ts:44:7 › Frames column › shows all the looks of a tile at once @frames.select @frames.tiles @frames.visibility (1.5s)
+  ✓  15 [visual] › tests/e2e/playwright/visual/frames.spec.ts:44:7 › Frames column › shows all the looks of a tile at once @frames.select @frames.tiles @frames.visibility (1.5s)
+  ✘  18 [visual] › tests/e2e/playwright/visual/frames.spec.ts:62:7 › Frames column › shows both overflow hints in the middle of a long list @frames.overflow (2.9s)
+  ✘  17 [visual] › tests/e2e/playwright/visual/frames.spec.ts:62:7 › Frames column › shows both overflow hints in the middle of a long list @frames.overflow (2.9s)
+(node:61297) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:61298) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  20 [visual] › tests/e2e/playwright/visual/frames.spec.ts:79:7 › Frames column › shows the placeholder while dragging a tile @frames.reorder (1.5s)
+  ✓  19 [visual] › tests/e2e/playwright/visual/frames.spec.ts:79:7 › Frames column › shows the placeholder while dragging a tile @frames.reorder (1.5s)
+  ✓  22 [visual] › tests/e2e/playwright/visual/frames.spec.ts:103:9 › Frames column › centers the thumbnail of a wide sprite @frames.tiles (1.2s)
+  ✓  21 [visual] › tests/e2e/playwright/visual/frames.spec.ts:103:9 › Frames column › centers the thumbnail of a wide sprite @frames.tiles (1.2s)
+  ✓  23 [visual] › tests/e2e/playwright/visual/frames.spec.ts:103:9 › Frames column › centers the thumbnail of a tall sprite @frames.tiles (1.3s)
+  ✓  24 [visual] › tests/e2e/playwright/visual/frames.spec.ts:103:9 › Frames column › centers the thumbnail of a tall sprite @frames.tiles (1.3s)
+(node:61321) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:61322) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  25 [visual] › tests/e2e/playwright/visual/frames.spec.ts:34:7 › Frames column › offers fewer actions on the only frame @frames.at-least-one @frames.tiles (1.3s)
+  ✓  26 [visual] › tests/e2e/playwright/visual/frames.spec.ts:34:7 › Frames column › offers fewer actions on the only frame @frames.at-least-one @frames.tiles (1.3s)
+  ✓  27 [visual] › tests/e2e/playwright/visual/frames.spec.ts:44:7 › Frames column › shows all the looks of a tile at once @frames.select @frames.tiles @frames.visibility (1.5s)
+  ✓  28 [visual] › tests/e2e/playwright/visual/frames.spec.ts:44:7 › Frames column › shows all the looks of a tile at once @frames.select @frames.tiles @frames.visibility (1.5s)
+  ✘  30 [visual] › tests/e2e/playwright/visual/frames.spec.ts:62:7 › Frames column › shows both overflow hints in the middle of a long list @frames.overflow (2.9s)
+  ✘  29 [visual] › tests/e2e/playwright/visual/frames.spec.ts:62:7 › Frames column › shows both overflow hints in the middle of a long list @frames.overflow (2.9s)
+(node:61336) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:61335) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  32 [visual] › tests/e2e/playwright/visual/frames.spec.ts:79:7 › Frames column › shows the placeholder while dragging a tile @frames.reorder (1.5s)
+  ✓  31 [visual] › tests/e2e/playwright/visual/frames.spec.ts:79:7 › Frames column › shows the placeholder while dragging a tile @frames.reorder (1.5s)
+  ✓  34 [visual] › tests/e2e/playwright/visual/frames.spec.ts:103:9 › Frames column › centers the thumbnail of a wide sprite @frames.tiles (1.3s)
+  ✓  33 [visual] › tests/e2e/playwright/visual/frames.spec.ts:103:9 › Frames column › centers the thumbnail of a wide sprite @frames.tiles (1.3s)
+  ✓  35 [visual] › tests/e2e/playwright/visual/frames.spec.ts:103:9 › Frames column › centers the thumbnail of a tall sprite @frames.tiles (1.3s)
+  ✓  36 [visual] › tests/e2e/playwright/visual/frames.spec.ts:103:9 › Frames column › centers the thumbnail of a tall sprite @frames.tiles (1.3s)
+(node:61352) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:61351) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  38 [visual] › tests/e2e/playwright/visual/frames.spec.ts:34:7 › Frames column › offers fewer actions on the only frame @frames.at-least-one @frames.tiles (1.3s)
+  ✓  37 [visual] › tests/e2e/playwright/visual/frames.spec.ts:34:7 › Frames column › offers fewer actions on the only frame @frames.at-least-one @frames.tiles (1.3s)
+  ✓  40 [visual] › tests/e2e/playwright/visual/frames.spec.ts:44:7 › Frames column › shows all the looks of a tile at once @frames.select @frames.tiles @frames.visibility (1.5s)
+  ✓  39 [visual] › tests/e2e/playwright/visual/frames.spec.ts:44:7 › Frames column › shows all the looks of a tile at once @frames.select @frames.tiles @frames.visibility (1.5s)
+  ✘  42 [visual] › tests/e2e/playwright/visual/frames.spec.ts:62:7 › Frames column › shows both overflow hints in the middle of a long list @frames.overflow (2.9s)
+  ✘  41 [visual] › tests/e2e/playwright/visual/frames.spec.ts:62:7 › Frames column › shows both overflow hints in the middle of a long list @frames.overflow (2.9s)
+(node:61366) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:61365) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  44 [visual] › tests/e2e/playwright/visual/frames.spec.ts:79:7 › Frames column › shows the placeholder while dragging a tile @frames.reorder (1.6s)
+  ✓  43 [visual] › tests/e2e/playwright/visual/frames.spec.ts:79:7 › Frames column › shows the placeholder while dragging a tile @frames.reorder (1.6s)
+  ✓  46 [visual] › tests/e2e/playwright/visual/frames.spec.ts:103:9 › Frames column › centers the thumbnail of a wide sprite @frames.tiles (1.3s)
+  ✓  45 [visual] › tests/e2e/playwright/visual/frames.spec.ts:103:9 › Frames column › centers the thumbnail of a wide sprite @frames.tiles (1.3s)
+  ✓  48 [visual] › tests/e2e/playwright/visual/frames.spec.ts:103:9 › Frames column › centers the thumbnail of a tall sprite @frames.tiles (1.3s)
+  ✓  47 [visual] › tests/e2e/playwright/visual/frames.spec.ts:103:9 › Frames column › centers the thumbnail of a tall sprite @frames.tiles (1.3s)
+(node:61379) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:61380) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  50 [visual] › tests/e2e/playwright/visual/frames.spec.ts:34:7 › Frames column › offers fewer actions on the only frame @frames.at-least-one @frames.tiles (1.3s)
+  ✓  49 [visual] › tests/e2e/playwright/visual/frames.spec.ts:34:7 › Frames column › offers fewer actions on the only frame @frames.at-least-one @frames.tiles (1.3s)
+  ✓  52 [visual] › tests/e2e/playwright/visual/frames.spec.ts:44:7 › Frames column › shows all the looks of a tile at once @frames.select @frames.tiles @frames.visibility (1.5s)
+  ✓  51 [visual] › tests/e2e/playwright/visual/frames.spec.ts:44:7 › Frames column › shows all the looks of a tile at once @frames.select @frames.tiles @frames.visibility (1.5s)
+  ✘  53 [visual] › tests/e2e/playwright/visual/frames.spec.ts:62:7 › Frames column › shows both overflow hints in the middle of a long list @frames.overflow (2.9s)
+  ✘  54 [visual] › tests/e2e/playwright/visual/frames.spec.ts:62:7 › Frames column › shows both overflow hints in the middle of a long list @frames.overflow (2.9s)
+(node:61395) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:61396) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  56 [visual] › tests/e2e/playwright/visual/frames.spec.ts:79:7 › Frames column › shows the placeholder while dragging a tile @frames.reorder (1.5s)
+  ✓  55 [visual] › tests/e2e/playwright/visual/frames.spec.ts:79:7 › Frames column › shows the placeholder while dragging a tile @frames.reorder (1.5s)
+  ✓  58 [visual] › tests/e2e/playwright/visual/frames.spec.ts:103:9 › Frames column › centers the thumbnail of a wide sprite @frames.tiles (1.3s)
+  ✓  57 [visual] › tests/e2e/playwright/visual/frames.spec.ts:103:9 › Frames column › centers the thumbnail of a wide sprite @frames.tiles (1.3s)
+  ✓  60 [visual] › tests/e2e/playwright/visual/frames.spec.ts:103:9 › Frames column › centers the thumbnail of a tall sprite @frames.tiles (1.3s)
+  ✓  59 [visual] › tests/e2e/playwright/visual/frames.spec.ts:103:9 › Frames column › centers the thumbnail of a tall sprite @frames.tiles (1.3s)
+
+
+  1) [visual] › tests/e2e/playwright/visual/frames.spec.ts:62:7 › Frames column › shows both overflow hints in the middle of a long list @frames.overflow 
+
+    Error: expect(locator).toHaveScreenshot(expected) failed
+
+    Locator: locator('[data-test-id="frame-list"]')
+      82493 pixels (ratio 0.60 of all image pixels) are different.
+
+      Snapshot: frames--overflow-both.png
+
+    Call log:
+      - Expect "soft toHaveScreenshot(frames--overflow-both.png)" with timeout 5000ms
+        - verifying given screenshot expectation
+      - waiting for locator('[data-test-id="frame-list"]')
+        - locator resolved to <div id="preview-list-wrapper" data-test-id="frame-list" class="preview-list-wrapper bottom-overflow-visible top-overflow-visible">…</div>
+      - taking element screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - attempting scroll into view action
+        - waiting for element to be stable
+      - 82493 pixels (ratio 0.60 of all image pixels) are different.
+      - waiting 100ms before taking screenshot
+      - waiting for locator('[data-test-id="frame-list"]')
+        - locator resolved to <div id="preview-list-wrapper" data-test-id="frame-list" class="preview-list-wrapper bottom-overflow-visible top-overflow-visible">…</div>
+      - taking element screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - attempting scroll into view action
+        - waiting for element to be stable
+      - captured a stable screenshot
+      - 82493 pixels (ratio 0.60 of all image pixels) are different.
+
+
+       at tests/e2e/playwright/testutils.ts:3800
+
+      3798 |   options?: { mask?: Locator[] }
+      3799 | ): Promise<void> => {
+    > 3800 |   await expect.soft(target).toHaveScreenshot(`${name}.png`, options);
+           |                             ^
+      3801 | };
+      3802 |
+      3803 | /** Wait for the debounced relayout of the canvas, after a load or a resize */
+        at expectVisualState (<repo>/tests/e2e/playwright/testutils.ts:3800:29)
+        at <repo>/tests/e2e/playwright/visual/frames.spec.ts:75:30
+
+    attachment #1: frames--overflow-both (image/png) ───────────────────────────────────────────────
+    Expected: tests/e2e/playwright/tmp-visual-local/frames--overflow-both.png
+    Received: tests/e2e/playwright/tmp/frames-Frames-column-shows-0f5b5-n-the-middle-of-a-long-list-visual/frames--overflow-both-actual.png
+    Diff:     tests/e2e/playwright/tmp/frames-Frames-column-shows-0f5b5-n-the-middle-of-a-long-list-visual/frames--overflow-both-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: tests/e2e/playwright/tmp/frames-Frames-column-shows-0f5b5-n-the-middle-of-a-long-list-visual/error-context.md
+
+  2) [visual] › tests/e2e/playwright/visual/frames.spec.ts:62:7 › Frames column › shows both overflow hints in the middle of a long list @frames.overflow 
+
+    Error: expect(locator).toHaveScreenshot(expected) failed
+
+    Locator: locator('[data-test-id="frame-list"]')
+      82493 pixels (ratio 0.60 of all image pixels) are different.
+
+      Snapshot: frames--overflow-both.png
+
+    Call log:
+      - Expect "soft toHaveScreenshot(frames--overflow-both.png)" with timeout 5000ms
+        - verifying given screenshot expectation
+      - waiting for locator('[data-test-id="frame-list"]')
+        - locator resolved to <div id="preview-list-wrapper" data-test-id="frame-list" class="preview-list-wrapper bottom-overflow-visible top-overflow-visible">…</div>
+      - taking element screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - attempting scroll into view action
+        - waiting for element to be stable
+      - 82493 pixels (ratio 0.60 of all image pixels) are different.
+      - waiting 100ms before taking screenshot
+      - waiting for locator('[data-test-id="frame-list"]')
+        - locator resolved to <div id="preview-list-wrapper" data-test-id="frame-list" class="preview-list-wrapper bottom-overflow-visible top-overflow-visible">…</div>
+      - taking element screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - attempting scroll into view action
+        - waiting for element to be stable
+      - captured a stable screenshot
+      - 82493 pixels (ratio 0.60 of all image pixels) are different.
+
+
+       at tests/e2e/playwright/testutils.ts:3800
+
+      3798 |   options?: { mask?: Locator[] }
+      3799 | ): Promise<void> => {
+    > 3800 |   await expect.soft(target).toHaveScreenshot(`${name}.png`, options);
+           |                             ^
+      3801 | };
+      3802 |
+      3803 | /** Wait for the debounced relayout of the canvas, after a load or a resize */
+        at expectVisualState (<repo>/tests/e2e/playwright/testutils.ts:3800:29)
+        at <repo>/tests/e2e/playwright/visual/frames.spec.ts:75:30
+
+    attachment #1: frames--overflow-both (image/png) ───────────────────────────────────────────────
+    Expected: tests/e2e/playwright/tmp-visual-local/frames--overflow-both.png
+    Received: tests/e2e/playwright/tmp/frames-Frames-column-shows-0f5b5-n-the-middle-of-a-long-list-visual-repeat1/frames--overflow-both-actual.png
+    Diff:     tests/e2e/playwright/tmp/frames-Frames-column-shows-0f5b5-n-the-middle-of-a-long-list-visual-repeat1/frames--overflow-both-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: tests/e2e/playwright/tmp/frames-Frames-column-shows-0f5b5-n-the-middle-of-a-long-list-visual-repeat1/error-context.md
+
+  3) [visual] › tests/e2e/playwright/visual/frames.spec.ts:62:7 › Frames column › shows both overflow hints in the middle of a long list @frames.overflow 
+
+    Error: expect(locator).toHaveScreenshot(expected) failed
+
+    Locator: locator('[data-test-id="frame-list"]')
+      82493 pixels (ratio 0.60 of all image pixels) are different.
+
+      Snapshot: frames--overflow-both.png
+
+    Call log:
+      - Expect "soft toHaveScreenshot(frames--overflow-both.png)" with timeout 5000ms
+        - verifying given screenshot expectation
+      - waiting for locator('[data-test-id="frame-list"]')
+        - locator resolved to <div id="preview-list-wrapper" data-test-id="frame-list" class="preview-list-wrapper bottom-overflow-visible top-overflow-visible">…</div>
+      - taking element screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - attempting scroll into view action
+        - waiting for element to be stable
+      - 82493 pixels (ratio 0.60 of all image pixels) are different.
+      - waiting 100ms before taking screenshot
+      - waiting for locator('[data-test-id="frame-list"]')
+        - locator resolved to <div id="preview-list-wrapper" data-test-id="frame-list" class="preview-list-wrapper bottom-overflow-visible top-overflow-visible">…</div>
+      - taking element screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - attempting scroll into view action
+        - waiting for element to be stable
+      - captured a stable screenshot
+      - 82493 pixels (ratio 0.60 of all image pixels) are different.
+
+
+       at tests/e2e/playwright/testutils.ts:3800
+
+      3798 |   options?: { mask?: Locator[] }
+      3799 | ): Promise<void> => {
+    > 3800 |   await expect.soft(target).toHaveScreenshot(`${name}.png`, options);
+           |                             ^
+      3801 | };
+      3802 |
+      3803 | /** Wait for the debounced relayout of the canvas, after a load or a resize */
+        at expectVisualState (<repo>/tests/e2e/playwright/testutils.ts:3800:29)
+        at <repo>/tests/e2e/playwright/visual/frames.spec.ts:75:30
+
+    attachment #1: frames--overflow-both (image/png) ───────────────────────────────────────────────
+    Expected: tests/e2e/playwright/tmp-visual-local/frames--overflow-both.png
+    Received: tests/e2e/playwright/tmp/frames-Frames-column-shows-0f5b5-n-the-middle-of-a-long-list-visual-repeat2/frames--overflow-both-actual.png
+    Diff:     tests/e2e/playwright/tmp/frames-Frames-column-shows-0f5b5-n-the-middle-of-a-long-list-visual-repeat2/frames--overflow-both-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: tests/e2e/playwright/tmp/frames-Frames-column-shows-0f5b5-n-the-middle-of-a-long-list-visual-repeat2/error-context.md
+
+  4) [visual] › tests/e2e/playwright/visual/frames.spec.ts:62:7 › Frames column › shows both overflow hints in the middle of a long list @frames.overflow 
+
+    Error: expect(locator).toHaveScreenshot(expected) failed
+
+    Locator: locator('[data-test-id="frame-list"]')
+      82493 pixels (ratio 0.60 of all image pixels) are different.
+
+      Snapshot: frames--overflow-both.png
+
+    Call log:
+      - Expect "soft toHaveScreenshot(frames--overflow-both.png)" with timeout 5000ms
+        - verifying given screenshot expectation
+      - waiting for locator('[data-test-id="frame-list"]')
+        - locator resolved to <div id="preview-list-wrapper" data-test-id="frame-list" class="preview-list-wrapper bottom-overflow-visible top-overflow-visible">…</div>
+      - taking element screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - attempting scroll into view action
+        - waiting for element to be stable
+      - 82493 pixels (ratio 0.60 of all image pixels) are different.
+      - waiting 100ms before taking screenshot
+      - waiting for locator('[data-test-id="frame-list"]')
+        - locator resolved to <div id="preview-list-wrapper" data-test-id="frame-list" class="preview-list-wrapper bottom-overflow-visible top-overflow-visible">…</div>
+      - taking element screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - attempting scroll into view action
+        - waiting for element to be stable
+      - captured a stable screenshot
+      - 82493 pixels (ratio 0.60 of all image pixels) are different.
+
+
+       at tests/e2e/playwright/testutils.ts:3800
+
+      3798 |   options?: { mask?: Locator[] }
+      3799 | ): Promise<void> => {
+    > 3800 |   await expect.soft(target).toHaveScreenshot(`${name}.png`, options);
+           |                             ^
+      3801 | };
+      3802 |
+      3803 | /** Wait for the debounced relayout of the canvas, after a load or a resize */
+        at expectVisualState (<repo>/tests/e2e/playwright/testutils.ts:3800:29)
+        at <repo>/tests/e2e/playwright/visual/frames.spec.ts:75:30
+
+    attachment #1: frames--overflow-both (image/png) ───────────────────────────────────────────────
+    Expected: tests/e2e/playwright/tmp-visual-local/frames--overflow-both.png
+    Received: tests/e2e/playwright/tmp/frames-Frames-column-shows-0f5b5-n-the-middle-of-a-long-list-visual-repeat3/frames--overflow-both-actual.png
+    Diff:     tests/e2e/playwright/tmp/frames-Frames-column-shows-0f5b5-n-the-middle-of-a-long-list-visual-repeat3/frames--overflow-both-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: tests/e2e/playwright/tmp/frames-Frames-column-shows-0f5b5-n-the-middle-of-a-long-list-visual-repeat3/error-context.md
+
+  5) [visual] › tests/e2e/playwright/visual/frames.spec.ts:62:7 › Frames column › shows both overflow hints in the middle of a long list @frames.overflow 
+
+    Error: expect(locator).toHaveScreenshot(expected) failed
+
+    Locator: locator('[data-test-id="frame-list"]')
+      82493 pixels (ratio 0.60 of all image pixels) are different.
+
+      Snapshot: frames--overflow-both.png
+
+    Call log:
+      - Expect "soft toHaveScreenshot(frames--overflow-both.png)" with timeout 5000ms
+        - verifying given screenshot expectation
+      - waiting for locator('[data-test-id="frame-list"]')
+        - locator resolved to <div id="preview-list-wrapper" data-test-id="frame-list" class="preview-list-wrapper bottom-overflow-visible top-overflow-visible">…</div>
+      - taking element screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - attempting scroll into view action
+        - waiting for element to be stable
+      - 82493 pixels (ratio 0.60 of all image pixels) are different.
+      - waiting 100ms before taking screenshot
+      - waiting for locator('[data-test-id="frame-list"]')
+        - locator resolved to <div id="preview-list-wrapper" data-test-id="frame-list" class="preview-list-wrapper bottom-overflow-visible top-overflow-visible">…</div>
+      - taking element screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - attempting scroll into view action
+        - waiting for element to be stable
+      - captured a stable screenshot
+      - 82493 pixels (ratio 0.60 of all image pixels) are different.
+
+
+       at tests/e2e/playwright/testutils.ts:3800
+
+      3798 |   options?: { mask?: Locator[] }
+      3799 | ): Promise<void> => {
+    > 3800 |   await expect.soft(target).toHaveScreenshot(`${name}.png`, options);
+           |                             ^
+      3801 | };
+      3802 |
+      3803 | /** Wait for the debounced relayout of the canvas, after a load or a resize */
+        at expectVisualState (<repo>/tests/e2e/playwright/testutils.ts:3800:29)
+        at <repo>/tests/e2e/playwright/visual/frames.spec.ts:75:30
+
+    attachment #1: frames--overflow-both (image/png) ───────────────────────────────────────────────
+    Expected: tests/e2e/playwright/tmp-visual-local/frames--overflow-both.png
+    Received: tests/e2e/playwright/tmp/frames-Frames-column-shows-0f5b5-n-the-middle-of-a-long-list-visual-repeat4/frames--overflow-both-actual.png
+    Diff:     tests/e2e/playwright/tmp/frames-Frames-column-shows-0f5b5-n-the-middle-of-a-long-list-visual-repeat4/frames--overflow-both-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: tests/e2e/playwright/tmp/frames-Frames-column-shows-0f5b5-n-the-middle-of-a-long-list-visual-repeat4/error-context.md
+
+  6) [visual] › tests/e2e/playwright/visual/frames.spec.ts:62:7 › Frames column › shows both overflow hints in the middle of a long list @frames.overflow 
+
+    Error: expect(locator).toHaveScreenshot(expected) failed
+
+    Locator: locator('[data-test-id="frame-list"]')
+      82493 pixels (ratio 0.60 of all image pixels) are different.
+
+      Snapshot: frames--overflow-both.png
+
+    Call log:
+      - Expect "soft toHaveScreenshot(frames--overflow-both.png)" with timeout 5000ms
+        - verifying given screenshot expectation
+      - waiting for locator('[data-test-id="frame-list"]')
+        - locator resolved to <div id="preview-list-wrapper" data-test-id="frame-list" class="preview-list-wrapper bottom-overflow-visible top-overflow-visible">…</div>
+      - taking element screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - attempting scroll into view action
+        - waiting for element to be stable
+      - 82493 pixels (ratio 0.60 of all image pixels) are different.
+      - waiting 100ms before taking screenshot
+      - waiting for locator('[data-test-id="frame-list"]')
+        - locator resolved to <div id="preview-list-wrapper" data-test-id="frame-list" class="preview-list-wrapper bottom-overflow-visible top-overflow-visible">…</div>
+      - taking element screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - attempting scroll into view action
+        - waiting for element to be stable
+      - captured a stable screenshot
+      - 82493 pixels (ratio 0.60 of all image pixels) are different.
+
+
+       at tests/e2e/playwright/testutils.ts:3800
+
+      3798 |   options?: { mask?: Locator[] }
+      3799 | ): Promise<void> => {
+    > 3800 |   await expect.soft(target).toHaveScreenshot(`${name}.png`, options);
+           |                             ^
+      3801 | };
+      3802 |
+      3803 | /** Wait for the debounced relayout of the canvas, after a load or a resize */
+        at expectVisualState (<repo>/tests/e2e/playwright/testutils.ts:3800:29)
+        at <repo>/tests/e2e/playwright/visual/frames.spec.ts:75:30
+
+    attachment #1: frames--overflow-both (image/png) ───────────────────────────────────────────────
+    Expected: tests/e2e/playwright/tmp-visual-local/frames--overflow-both.png
+    Received: tests/e2e/playwright/tmp/frames-Frames-column-shows-0f5b5-n-the-middle-of-a-long-list-visual-repeat5/frames--overflow-both-actual.png
+    Diff:     tests/e2e/playwright/tmp/frames-Frames-column-shows-0f5b5-n-the-middle-of-a-long-list-visual-repeat5/frames--overflow-both-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: tests/e2e/playwright/tmp/frames-Frames-column-shows-0f5b5-n-the-middle-of-a-long-list-visual-repeat5/error-context.md
+
+  7) [visual] › tests/e2e/playwright/visual/frames.spec.ts:62:7 › Frames column › shows both overflow hints in the middle of a long list @frames.overflow 
+
+    Error: expect(locator).toHaveScreenshot(expected) failed
+
+    Locator: locator('[data-test-id="frame-list"]')
+      82493 pixels (ratio 0.60 of all image pixels) are different.
+
+      Snapshot: frames--overflow-both.png
+
+    Call log:
+      - Expect "soft toHaveScreenshot(frames--overflow-both.png)" with timeout 5000ms
+        - verifying given screenshot expectation
+      - waiting for locator('[data-test-id="frame-list"]')
+        - locator resolved to <div id="preview-list-wrapper" data-test-id="frame-list" class="preview-list-wrapper bottom-overflow-visible top-overflow-visible">…</div>
+      - taking element screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - attempting scroll into view action
+        - waiting for element to be stable
+      - 82493 pixels (ratio 0.60 of all image pixels) are different.
+      - waiting 100ms before taking screenshot
+      - waiting for locator('[data-test-id="frame-list"]')
+        - locator resolved to <div id="preview-list-wrapper" data-test-id="frame-list" class="preview-list-wrapper bottom-overflow-visible top-overflow-visible">…</div>
+      - taking element screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - attempting scroll into view action
+        - waiting for element to be stable
+      - captured a stable screenshot
+      - 82493 pixels (ratio 0.60 of all image pixels) are different.
+
+
+       at tests/e2e/playwright/testutils.ts:3800
+
+      3798 |   options?: { mask?: Locator[] }
+      3799 | ): Promise<void> => {
+    > 3800 |   await expect.soft(target).toHaveScreenshot(`${name}.png`, options);
+           |                             ^
+      3801 | };
+      3802 |
+      3803 | /** Wait for the debounced relayout of the canvas, after a load or a resize */
+        at expectVisualState (<repo>/tests/e2e/playwright/testutils.ts:3800:29)
+        at <repo>/tests/e2e/playwright/visual/frames.spec.ts:75:30
+
+    attachment #1: frames--overflow-both (image/png) ───────────────────────────────────────────────
+    Expected: tests/e2e/playwright/tmp-visual-local/frames--overflow-both.png
+    Received: tests/e2e/playwright/tmp/frames-Frames-column-shows-0f5b5-n-the-middle-of-a-long-list-visual-repeat6/frames--overflow-both-actual.png
+    Diff:     tests/e2e/playwright/tmp/frames-Frames-column-shows-0f5b5-n-the-middle-of-a-long-list-visual-repeat6/frames--overflow-both-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: tests/e2e/playwright/tmp/frames-Frames-column-shows-0f5b5-n-the-middle-of-a-long-list-visual-repeat6/error-context.md
+
+  8) [visual] › tests/e2e/playwright/visual/frames.spec.ts:62:7 › Frames column › shows both overflow hints in the middle of a long list @frames.overflow 
+
+    Error: expect(locator).toHaveScreenshot(expected) failed
+
+    Locator: locator('[data-test-id="frame-list"]')
+      82493 pixels (ratio 0.60 of all image pixels) are different.
+
+      Snapshot: frames--overflow-both.png
+
+    Call log:
+      - Expect "soft toHaveScreenshot(frames--overflow-both.png)" with timeout 5000ms
+        - verifying given screenshot expectation
+      - waiting for locator('[data-test-id="frame-list"]')
+        - locator resolved to <div id="preview-list-wrapper" data-test-id="frame-list" class="preview-list-wrapper bottom-overflow-visible top-overflow-visible">…</div>
+      - taking element screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - attempting scroll into view action
+        - waiting for element to be stable
+      - 82493 pixels (ratio 0.60 of all image pixels) are different.
+      - waiting 100ms before taking screenshot
+      - waiting for locator('[data-test-id="frame-list"]')
+        - locator resolved to <div id="preview-list-wrapper" data-test-id="frame-list" class="preview-list-wrapper bottom-overflow-visible top-overflow-visible">…</div>
+      - taking element screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - attempting scroll into view action
+        - waiting for element to be stable
+      - captured a stable screenshot
+      - 82493 pixels (ratio 0.60 of all image pixels) are different.
+
+
+       at tests/e2e/playwright/testutils.ts:3800
+
+      3798 |   options?: { mask?: Locator[] }
+      3799 | ): Promise<void> => {
+    > 3800 |   await expect.soft(target).toHaveScreenshot(`${name}.png`, options);
+           |                             ^
+      3801 | };
+      3802 |
+      3803 | /** Wait for the debounced relayout of the canvas, after a load or a resize */
+        at expectVisualState (<repo>/tests/e2e/playwright/testutils.ts:3800:29)
+        at <repo>/tests/e2e/playwright/visual/frames.spec.ts:75:30
+
+    attachment #1: frames--overflow-both (image/png) ───────────────────────────────────────────────
+    Expected: tests/e2e/playwright/tmp-visual-local/frames--overflow-both.png
+    Received: tests/e2e/playwright/tmp/frames-Frames-column-shows-0f5b5-n-the-middle-of-a-long-list-visual-repeat7/frames--overflow-both-actual.png
+    Diff:     tests/e2e/playwright/tmp/frames-Frames-column-shows-0f5b5-n-the-middle-of-a-long-list-visual-repeat7/frames--overflow-both-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: tests/e2e/playwright/tmp/frames-Frames-column-shows-0f5b5-n-the-middle-of-a-long-list-visual-repeat7/error-context.md
+
+  9) [visual] › tests/e2e/playwright/visual/frames.spec.ts:62:7 › Frames column › shows both overflow hints in the middle of a long list @frames.overflow 
+
+    Error: expect(locator).toHaveScreenshot(expected) failed
+
+    Locator: locator('[data-test-id="frame-list"]')
+      82493 pixels (ratio 0.60 of all image pixels) are different.
+
+      Snapshot: frames--overflow-both.png
+
+    Call log:
+      - Expect "soft toHaveScreenshot(frames--overflow-both.png)" with timeout 5000ms
+        - verifying given screenshot expectation
+      - waiting for locator('[data-test-id="frame-list"]')
+        - locator resolved to <div id="preview-list-wrapper" data-test-id="frame-list" class="preview-list-wrapper bottom-overflow-visible top-overflow-visible">…</div>
+      - taking element screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - attempting scroll into view action
+        - waiting for element to be stable
+      - 82493 pixels (ratio 0.60 of all image pixels) are different.
+      - waiting 100ms before taking screenshot
+      - waiting for locator('[data-test-id="frame-list"]')
+        - locator resolved to <div id="preview-list-wrapper" data-test-id="frame-list" class="preview-list-wrapper bottom-overflow-visible top-overflow-visible">…</div>
+      - taking element screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - attempting scroll into view action
+        - waiting for element to be stable
+      - captured a stable screenshot
+      - 82493 pixels (ratio 0.60 of all image pixels) are different.
+
+
+       at tests/e2e/playwright/testutils.ts:3800
+
+      3798 |   options?: { mask?: Locator[] }
+      3799 | ): Promise<void> => {
+    > 3800 |   await expect.soft(target).toHaveScreenshot(`${name}.png`, options);
+           |                             ^
+      3801 | };
+      3802 |
+      3803 | /** Wait for the debounced relayout of the canvas, after a load or a resize */
+        at expectVisualState (<repo>/tests/e2e/playwright/testutils.ts:3800:29)
+        at <repo>/tests/e2e/playwright/visual/frames.spec.ts:75:30
+
+    attachment #1: frames--overflow-both (image/png) ───────────────────────────────────────────────
+    Expected: tests/e2e/playwright/tmp-visual-local/frames--overflow-both.png
+    Received: tests/e2e/playwright/tmp/frames-Frames-column-shows-0f5b5-n-the-middle-of-a-long-list-visual-repeat8/frames--overflow-both-actual.png
+    Diff:     tests/e2e/playwright/tmp/frames-Frames-column-shows-0f5b5-n-the-middle-of-a-long-list-visual-repeat8/frames--overflow-both-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: tests/e2e/playwright/tmp/frames-Frames-column-shows-0f5b5-n-the-middle-of-a-long-list-visual-repeat8/error-context.md
+
+  10) [visual] › tests/e2e/playwright/visual/frames.spec.ts:62:7 › Frames column › shows both overflow hints in the middle of a long list @frames.overflow 
+
+    Error: expect(locator).toHaveScreenshot(expected) failed
+
+    Locator: locator('[data-test-id="frame-list"]')
+      82493 pixels (ratio 0.60 of all image pixels) are different.
+
+      Snapshot: frames--overflow-both.png
+
+    Call log:
+      - Expect "soft toHaveScreenshot(frames--overflow-both.png)" with timeout 5000ms
+        - verifying given screenshot expectation
+      - waiting for locator('[data-test-id="frame-list"]')
+        - locator resolved to <div id="preview-list-wrapper" data-test-id="frame-list" class="preview-list-wrapper bottom-overflow-visible top-overflow-visible">…</div>
+      - taking element screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - attempting scroll into view action
+        - waiting for element to be stable
+      - 82493 pixels (ratio 0.60 of all image pixels) are different.
+      - waiting 100ms before taking screenshot
+      - waiting for locator('[data-test-id="frame-list"]')
+        - locator resolved to <div id="preview-list-wrapper" data-test-id="frame-list" class="preview-list-wrapper bottom-overflow-visible top-overflow-visible">…</div>
+      - taking element screenshot
+        - disabled all CSS animations
+      - waiting for fonts to load...
+      - fonts loaded
+      - attempting scroll into view action
+        - waiting for element to be stable
+      - captured a stable screenshot
+      - 82493 pixels (ratio 0.60 of all image pixels) are different.
+
+
+       at tests/e2e/playwright/testutils.ts:3800
+
+      3798 |   options?: { mask?: Locator[] }
+      3799 | ): Promise<void> => {
+    > 3800 |   await expect.soft(target).toHaveScreenshot(`${name}.png`, options);
+           |                             ^
+      3801 | };
+      3802 |
+      3803 | /** Wait for the debounced relayout of the canvas, after a load or a resize */
+        at expectVisualState (<repo>/tests/e2e/playwright/testutils.ts:3800:29)
+        at <repo>/tests/e2e/playwright/visual/frames.spec.ts:75:30
+
+    attachment #1: frames--overflow-both (image/png) ───────────────────────────────────────────────
+    Expected: tests/e2e/playwright/tmp-visual-local/frames--overflow-both.png
+    Received: tests/e2e/playwright/tmp/frames-Frames-column-shows-0f5b5-n-the-middle-of-a-long-list-visual-repeat9/frames--overflow-both-actual.png
+    Diff:     tests/e2e/playwright/tmp/frames-Frames-column-shows-0f5b5-n-the-middle-of-a-long-list-visual-repeat9/frames--overflow-both-diff.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: tests/e2e/playwright/tmp/frames-Frames-column-shows-0f5b5-n-the-middle-of-a-long-list-visual-repeat9/error-context.md
+
+  10 failed
+    [visual] › tests/e2e/playwright/visual/frames.spec.ts:62:7 › Frames column › shows both overflow hints in the middle of a long list @frames.overflow 
+    [visual] › tests/e2e/playwright/visual/frames.spec.ts:62:7 › Frames column › shows both overflow hints in the middle of a long list @frames.overflow 
+    [visual] › tests/e2e/playwright/visual/frames.spec.ts:62:7 › Frames column › shows both overflow hints in the middle of a long list @frames.overflow 
+    [visual] › tests/e2e/playwright/visual/frames.spec.ts:62:7 › Frames column › shows both overflow hints in the middle of a long list @frames.overflow 
+    [visual] › tests/e2e/playwright/visual/frames.spec.ts:62:7 › Frames column › shows both overflow hints in the middle of a long list @frames.overflow 
+    [visual] › tests/e2e/playwright/visual/frames.spec.ts:62:7 › Frames column › shows both overflow hints in the middle of a long list @frames.overflow 
+    [visual] › tests/e2e/playwright/visual/frames.spec.ts:62:7 › Frames column › shows both overflow hints in the middle of a long list @frames.overflow 
+    [visual] › tests/e2e/playwright/visual/frames.spec.ts:62:7 › Frames column › shows both overflow hints in the middle of a long list @frames.overflow 
+    [visual] › tests/e2e/playwright/visual/frames.spec.ts:62:7 › Frames column › shows both overflow hints in the middle of a long list @frames.overflow 
+    [visual] › tests/e2e/playwright/visual/frames.spec.ts:62:7 › Frames column › shows both overflow hints in the middle of a long list @frames.overflow 
+  50 passed (53.3s)

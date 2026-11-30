@@ -1,0 +1,128 @@
+update	Check that the new baselines are stable	﻿2026-11-30T01:24:08.8795266Z ##[group]Run npm run visual -- --repeat-each=3
+update	Check that the new baselines are stable	2026-11-30T01:24:08.8795512Z ^[[36;1mnpm run visual -- --repeat-each=3^[[0m
+update	Check that the new baselines are stable	2026-11-30T01:24:08.8795764Z shell: sh -e {0}
+update	Check that the new baselines are stable	2026-11-30T01:24:08.8795886Z ##[endgroup]
+update	Check that the new baselines are stable	2026-11-30T01:24:08.9866048Z 
+update	Check that the new baselines are stable	2026-11-30T01:24:08.9866448Z > piskel@0.15.2-SNAPSHOT visual
+update	Check that the new baselines are stable	2026-11-30T01:24:08.9866859Z > npx playwright test --project=visual --workers=2 --repeat-each=3
+update	Check that the new baselines are stable	2026-11-30T01:24:08.9867136Z 
+update	Check that the new baselines are stable	2026-11-30T01:24:14.4213022Z 
+update	Check that the new baselines are stable	2026-11-30T01:24:14.4213598Z Running 243 tests using 2 workers
+update	Check that the new baselines are stable	2026-11-30T01:25:13.2557692Z ··F·············································································
+update	Check that the new baselines are stable	2026-11-30T01:26:13.1944401Z ················································································
+update	Check that the new baselines are stable	2026-11-30T01:27:12.8156684Z ····································································F···········
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0304315Z ···
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0321765Z 
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0322839Z   1) [visual] › tests/e2e/playwright/visual/color-picker.spec.ts:25:7 › Color picker › shows an opaque color in hexadecimal @colors-and-palettes.picker @colors-and-palettes.picker-opaque 
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0323559Z 
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0323726Z     Error: expect(locator).toHaveScreenshot(expected) failed
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0323966Z 
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0324101Z     Locator: locator('.sp-container:not(.sp-hidden)')
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0324462Z       417 pixels (ratio 0.01 of all image pixels) are different.
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0324840Z 
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0324950Z       Snapshot: color-picker--primary-hex.png
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0325194Z 
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0325269Z     Call log:
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0325661Z       - Expect "soft toHaveScreenshot(color-picker--primary-hex.png)" with timeout 5000ms
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0326121Z         - verifying given screenshot expectation
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0326440Z       - waiting for locator('.sp-container:not(.sp-hidden)')
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0327312Z         - locator resolved to <div data-y-position="top" data-x-position="left" class="sp-container sp-light sp-buttons-disabled sp-initial-disabled">…</div>
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0327948Z       - taking element screenshot
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0328208Z         - disabled all CSS animations
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0328454Z       - waiting for fonts to load...
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0328680Z       - fonts loaded
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0328894Z       - attempting scroll into view action
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0329164Z         - waiting for element to be stable
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0329487Z       - 417 pixels (ratio 0.01 of all image pixels) are different.
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0329834Z       - waiting 100ms before taking screenshot
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0330146Z       - waiting for locator('.sp-container:not(.sp-hidden)')
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0330943Z         - locator resolved to <div data-y-position="top" data-x-position="left" class="sp-container sp-light sp-buttons-disabled sp-initial-disabled">…</div>
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0331997Z       - taking element screenshot
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0332231Z         - disabled all CSS animations
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0332473Z       - waiting for fonts to load...
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0332643Z       - fonts loaded
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0332786Z       - attempting scroll into view action
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0333079Z         - waiting for element to be stable
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0333339Z       - captured a stable screenshot
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0333780Z       - 417 pixels (ratio 0.01 of all image pixels) are different.
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0334024Z 
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0334029Z 
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0334135Z        at tests/e2e/playwright/testutils.ts:3800
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0334370Z 
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0334481Z       3798 |   options?: { mask?: Locator[] }
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0334910Z       3799 | ): Promise<void> => {
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0335240Z     > 3800 |   await expect.soft(target).toHaveScreenshot(`${name}.png`, options);
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0335552Z            |                             ^
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0335824Z       3801 | };
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0335945Z       3802 |
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0336394Z       3803 | /** Wait for the debounced relayout of the canvas, after a load or a resize */
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0336784Z         at expectVisualState (/__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/testutils.ts:3800:29)
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0337224Z         at /__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/color-picker.spec.ts:32:30
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0337465Z 
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0337727Z     attachment #1: color-picker--primary-hex (image/png) ───────────────────────────────────────────
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0338080Z     Expected: tests/e2e/playwright/visual/snapshots/color-picker--primary-hex.png
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0338543Z     Received: tests/e2e/playwright/tmp/color-picker-Color-picker--28c1c-opaque-color-in-hexadecimal-visual/color-picker--primary-hex-actual.png
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0339134Z     Diff:     tests/e2e/playwright/tmp/color-picker-Color-picker--28c1c-opaque-color-in-hexadecimal-visual/color-picker--primary-hex-diff.png
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0339622Z     ────────────────────────────────────────────────────────────────────────────────────────────────
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0339783Z 
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0340015Z     Error Context: tests/e2e/playwright/tmp/color-picker-Color-picker--28c1c-opaque-color-in-hexadecimal-visual/error-context.md
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0340303Z 
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0340965Z   2) [visual] › tests/e2e/playwright/visual/settings-preferences-resize.spec.ts:44:7 › Preferences and resize drawers › shows the resize drawer, with its anchor disabled when resizing the content @settings.resize @settings.resize-anchor @settings.resize-content @settings.resize-ratio @settings.resize-invalid 
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0341598Z 
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0341695Z     Error: expect(locator).toHaveScreenshot(expected) failed
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0341836Z 
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0341934Z     Locator: locator('[data-test-id="settings-drawer"]')
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0342165Z       4 pixels (ratio 0.01 of all image pixels) are different.
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0342314Z 
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0342382Z       Snapshot: settings--resize-invalid.png
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0342501Z 
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0342548Z     Call log:
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0342756Z       - Expect "soft toHaveScreenshot(settings--resize-invalid.png)" with timeout 5000ms
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0343019Z         - verifying given screenshot expectation
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0343227Z       - waiting for locator('[data-test-id="settings-drawer"]')
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0343605Z         - locator resolved to <div id="drawer-container" class="drawer-content" data-test-id="settings-drawer">…</div>
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0343899Z       - taking element screenshot
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0344077Z         - disabled all CSS animations
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0344240Z       - waiting for fonts to load...
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0344392Z       - fonts loaded
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0344827Z       - attempting scroll into view action
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0345060Z         - waiting for element to be stable
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0345260Z       - 4 pixels (ratio 0.01 of all image pixels) are different.
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0345468Z       - waiting 100ms before taking screenshot
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0345667Z       - waiting for locator('[data-test-id="settings-drawer"]')
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0346039Z         - locator resolved to <div id="drawer-container" class="drawer-content" data-test-id="settings-drawer">…</div>
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0346322Z       - taking element screenshot
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0346475Z         - disabled all CSS animations
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0346633Z       - waiting for fonts to load...
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0346781Z       - fonts loaded
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0346920Z       - attempting scroll into view action
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0347088Z         - waiting for element to be stable
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0347250Z       - captured a stable screenshot
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0347439Z       - 4 pixels (ratio 0.01 of all image pixels) are different.
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0347574Z 
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0347577Z 
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0347650Z        at tests/e2e/playwright/testutils.ts:3800
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0347897Z 
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0347957Z       3798 |   options?: { mask?: Locator[] }
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0348121Z       3799 | ): Promise<void> => {
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0348342Z     > 3800 |   await expect.soft(target).toHaveScreenshot(`${name}.png`, options);
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0348567Z            |                             ^
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0348708Z       3801 | };
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0348820Z       3802 |
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0349018Z       3803 | /** Wait for the debounced relayout of the canvas, after a load or a resize */
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0349401Z         at expectVisualState (/__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/testutils.ts:3800:29)
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0349862Z         at /__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/settings-preferences-resize.spec.ts:63:30
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0350136Z 
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0350352Z     attachment #1: settings--resize-invalid (image/png) ────────────────────────────────────────────
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0350679Z     Expected: tests/e2e/playwright/visual/snapshots/settings--resize-invalid.png
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0351149Z     Received: tests/e2e/playwright/tmp/settings-preferences-resiz-cf37a-d-when-resizing-the-content-visual-repeat2/settings--resize-invalid-actual.png
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0351783Z     Diff:     tests/e2e/playwright/tmp/settings-preferences-resiz-cf37a-d-when-resizing-the-content-visual-repeat2/settings--resize-invalid-diff.png
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0352581Z     ────────────────────────────────────────────────────────────────────────────────────────────────
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0352828Z 
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0353246Z     Error Context: tests/e2e/playwright/tmp/settings-preferences-resiz-cf37a-d-when-resizing-the-content-visual-repeat2/error-context.md
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0353761Z 
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0353830Z   2 failed
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0354557Z     [visual] › tests/e2e/playwright/visual/color-picker.spec.ts:25:7 › Color picker › shows an opaque color in hexadecimal @colors-and-palettes.picker @colors-and-palettes.picker-opaque 
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0356403Z     [visual] › tests/e2e/playwright/visual/settings-preferences-resize.spec.ts:44:7 › Preferences and resize drawers › shows the resize drawer, with its anchor disabled when resizing the content @settings.resize @settings.resize-anchor @settings.resize-content @settings.resize-ratio @settings.resize-invalid 
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0357491Z   241 passed (3.1m)
+update	Check that the new baselines are stable	2026-11-30T01:27:17.0753651Z ##[error]Process completed with exit code 1.

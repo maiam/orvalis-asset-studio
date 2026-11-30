@@ -1,0 +1,65 @@
+[
+  {
+    "file": "bg-light.png",
+    "width": 795,
+    "height": 670,
+    "changed": 17452,
+    "changedBeforeOldOverlay": 0
+  },
+  {
+    "file": "bg-lowcont-dark.png",
+    "width": 795,
+    "height": 670,
+    "changed": 17452,
+    "changedBeforeOldOverlay": 0
+  },
+  {
+    "file": "bg-medium.png",
+    "width": 795,
+    "height": 670,
+    "changed": 17452,
+    "changedBeforeOldOverlay": 0
+  },
+  {
+    "file": "layer-opacity-000.png",
+    "width": 795,
+    "height": 670,
+    "changed": 17452,
+    "changedBeforeOldOverlay": 0
+  },
+  {
+    "file": "layer-opacity-020.png",
+    "width": 795,
+    "height": 670,
+    "changed": 17452,
+    "changedBeforeOldOverlay": 0
+  },
+  {
+    "file": "tile-mode-off.png",
+    "width": 795,
+    "height": 670,
+    "changed": 17452,
+    "changedBeforeOldOverlay": 0
+  },
+  {
+    "file": "tile-mode-on.png",
+    "width": 795,
+    "height": 670,
+    "changed": 17450,
+    "changedBeforeOldOverlay": 0
+  },
+  {
+    "file": "tile-opacity-005.png",
+    "width": 795,
+    "height": 670,
+    "changed": 17446,
+    "changedBeforeOldOverlay": 0
+  },
+  {
+    "file": "tile-opacity-030.png",
+    "width": 795,
+    "height": 670,
+    "changed": 17450,
+    "changedBeforeOldOverlay": 0
+  }
+]

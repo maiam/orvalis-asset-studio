@@ -1,0 +1,105 @@
+
+Running 60 tests using 2 workers
+
+(node:57864) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:57865) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   2 [visual] › tests/e2e/playwright/visual/color-picker.spec.ts:25:7 › Color picker › shows an opaque color in hexadecimal @colors-and-palettes.picker @colors-and-palettes.picker-opaque (1.3s)
+  ✓   1 [visual] › tests/e2e/playwright/visual/settings-preferences-resize.spec.ts:15:7 › Preferences and resize drawers › shows the preferences tabs @settings.drawers @settings.grid-enabled @settings.tile-mode @settings.background (1.7s)
+  ✓   3 [visual] › tests/e2e/playwright/visual/color-picker.spec.ts:36:7 › Color picker › shows a transparent color @colors-and-palettes.picker (1.3s)
+  ✓   5 [visual] › tests/e2e/playwright/visual/color-picker.spec.ts:46:7 › Color picker › shows a color in RGB when set in the preferences @settings.color-format (1.2s)
+  ✓   4 [visual] › tests/e2e/playwright/visual/settings-preferences-resize.spec.ts:44:7 › Preferences and resize drawers › shows the resize drawer, with its anchor disabled when resizing the content @settings.resize @settings.resize-anchor @settings.resize-content @settings.resize-ratio @settings.resize-invalid (2.4s)
+(node:57880) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   6 [visual] › tests/e2e/playwright/visual/color-picker.spec.ts:68:7 › Color picker in a short window › stays on screen @colors-and-palettes.picker (772ms)
+(node:57885) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   7 [visual] › tests/e2e/playwright/visual/color-picker.spec.ts:25:7 › Color picker › shows an opaque color in hexadecimal @colors-and-palettes.picker @colors-and-palettes.picker-opaque (1.3s)
+  ✓   8 [visual] › tests/e2e/playwright/visual/settings-preferences-resize.spec.ts:15:7 › Preferences and resize drawers › shows the preferences tabs @settings.drawers @settings.grid-enabled @settings.tile-mode @settings.background (1.6s)
+  ✓   9 [visual] › tests/e2e/playwright/visual/color-picker.spec.ts:36:7 › Color picker › shows a transparent color @colors-and-palettes.picker (1.1s)
+  ✓  11 [visual] › tests/e2e/playwright/visual/color-picker.spec.ts:46:7 › Color picker › shows a color in RGB when set in the preferences @settings.color-format (1.2s)
+  ✓  12 [visual] › tests/e2e/playwright/visual/color-picker.spec.ts:68:7 › Color picker in a short window › stays on screen @colors-and-palettes.picker (850ms)
+  ✓  10 [visual] › tests/e2e/playwright/visual/settings-preferences-resize.spec.ts:44:7 › Preferences and resize drawers › shows the resize drawer, with its anchor disabled when resizing the content @settings.resize @settings.resize-anchor @settings.resize-content @settings.resize-ratio @settings.resize-invalid (2.5s)
+(node:57894) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:57895) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  13 [visual] › tests/e2e/playwright/visual/color-picker.spec.ts:25:7 › Color picker › shows an opaque color in hexadecimal @colors-and-palettes.picker @colors-and-palettes.picker-opaque (1.3s)
+  ✓  14 [visual] › tests/e2e/playwright/visual/settings-preferences-resize.spec.ts:15:7 › Preferences and resize drawers › shows the preferences tabs @settings.drawers @settings.grid-enabled @settings.tile-mode @settings.background (1.7s)
+  ✓  15 [visual] › tests/e2e/playwright/visual/color-picker.spec.ts:36:7 › Color picker › shows a transparent color @colors-and-palettes.picker (1.1s)
+  ✓  17 [visual] › tests/e2e/playwright/visual/color-picker.spec.ts:46:7 › Color picker › shows a color in RGB when set in the preferences @settings.color-format (1.2s)
+  ✓  16 [visual] › tests/e2e/playwright/visual/settings-preferences-resize.spec.ts:44:7 › Preferences and resize drawers › shows the resize drawer, with its anchor disabled when resizing the content @settings.resize @settings.resize-anchor @settings.resize-content @settings.resize-ratio @settings.resize-invalid (2.5s)
+  ✓  18 [visual] › tests/e2e/playwright/visual/color-picker.spec.ts:68:7 › Color picker in a short window › stays on screen @colors-and-palettes.picker (766ms)
+(node:57908) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:57909) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  19 [visual] › tests/e2e/playwright/visual/color-picker.spec.ts:25:7 › Color picker › shows an opaque color in hexadecimal @colors-and-palettes.picker @colors-and-palettes.picker-opaque (1.3s)
+  ✓  20 [visual] › tests/e2e/playwright/visual/settings-preferences-resize.spec.ts:15:7 › Preferences and resize drawers › shows the preferences tabs @settings.drawers @settings.grid-enabled @settings.tile-mode @settings.background (1.7s)
+  ✓  21 [visual] › tests/e2e/playwright/visual/color-picker.spec.ts:36:7 › Color picker › shows a transparent color @colors-and-palettes.picker (1.1s)
+  ✓  23 [visual] › tests/e2e/playwright/visual/color-picker.spec.ts:46:7 › Color picker › shows a color in RGB when set in the preferences @settings.color-format (1.2s)
+  ✓  22 [visual] › tests/e2e/playwright/visual/settings-preferences-resize.spec.ts:44:7 › Preferences and resize drawers › shows the resize drawer, with its anchor disabled when resizing the content @settings.resize @settings.resize-anchor @settings.resize-content @settings.resize-ratio @settings.resize-invalid (2.5s)
+  ✓  24 [visual] › tests/e2e/playwright/visual/color-picker.spec.ts:68:7 › Color picker in a short window › stays on screen @colors-and-palettes.picker (799ms)
+(node:57936) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:57937) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  25 [visual] › tests/e2e/playwright/visual/color-picker.spec.ts:25:7 › Color picker › shows an opaque color in hexadecimal @colors-and-palettes.picker @colors-and-palettes.picker-opaque (1.3s)
+  ✓  26 [visual] › tests/e2e/playwright/visual/settings-preferences-resize.spec.ts:15:7 › Preferences and resize drawers › shows the preferences tabs @settings.drawers @settings.grid-enabled @settings.tile-mode @settings.background (1.8s)
+  ✓  27 [visual] › tests/e2e/playwright/visual/color-picker.spec.ts:36:7 › Color picker › shows a transparent color @colors-and-palettes.picker (1.2s)
+  ✓  29 [visual] › tests/e2e/playwright/visual/color-picker.spec.ts:46:7 › Color picker › shows a color in RGB when set in the preferences @settings.color-format (1.3s)
+  ✓  28 [visual] › tests/e2e/playwright/visual/settings-preferences-resize.spec.ts:44:7 › Preferences and resize drawers › shows the resize drawer, with its anchor disabled when resizing the content @settings.resize @settings.resize-anchor @settings.resize-content @settings.resize-ratio @settings.resize-invalid (2.4s)
+(node:57954) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  30 [visual] › tests/e2e/playwright/visual/color-picker.spec.ts:68:7 › Color picker in a short window › stays on screen @colors-and-palettes.picker (803ms)
+(node:57955) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  31 [visual] › tests/e2e/playwright/visual/color-picker.spec.ts:25:7 › Color picker › shows an opaque color in hexadecimal @colors-and-palettes.picker @colors-and-palettes.picker-opaque (1.3s)
+  ✓  32 [visual] › tests/e2e/playwright/visual/settings-preferences-resize.spec.ts:15:7 › Preferences and resize drawers › shows the preferences tabs @settings.drawers @settings.grid-enabled @settings.tile-mode @settings.background (1.7s)
+  ✓  33 [visual] › tests/e2e/playwright/visual/color-picker.spec.ts:36:7 › Color picker › shows a transparent color @colors-and-palettes.picker (1.2s)
+  ✓  35 [visual] › tests/e2e/playwright/visual/color-picker.spec.ts:46:7 › Color picker › shows a color in RGB when set in the preferences @settings.color-format (1.2s)
+  ✓  34 [visual] › tests/e2e/playwright/visual/settings-preferences-resize.spec.ts:44:7 › Preferences and resize drawers › shows the resize drawer, with its anchor disabled when resizing the content @settings.resize @settings.resize-anchor @settings.resize-content @settings.resize-ratio @settings.resize-invalid (2.4s)
+  ✓  36 [visual] › tests/e2e/playwright/visual/color-picker.spec.ts:68:7 › Color picker in a short window › stays on screen @colors-and-palettes.picker (902ms)
+(node:57969) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:57970) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  37 [visual] › tests/e2e/playwright/visual/color-picker.spec.ts:25:7 › Color picker › shows an opaque color in hexadecimal @colors-and-palettes.picker @colors-and-palettes.picker-opaque (1.3s)
+  ✓  38 [visual] › tests/e2e/playwright/visual/settings-preferences-resize.spec.ts:15:7 › Preferences and resize drawers › shows the preferences tabs @settings.drawers @settings.grid-enabled @settings.tile-mode @settings.background (1.7s)
+  ✓  39 [visual] › tests/e2e/playwright/visual/color-picker.spec.ts:36:7 › Color picker › shows a transparent color @colors-and-palettes.picker (1.2s)
+  ✓  41 [visual] › tests/e2e/playwright/visual/color-picker.spec.ts:46:7 › Color picker › shows a color in RGB when set in the preferences @settings.color-format (1.2s)
+  ✓  40 [visual] › tests/e2e/playwright/visual/settings-preferences-resize.spec.ts:44:7 › Preferences and resize drawers › shows the resize drawer, with its anchor disabled when resizing the content @settings.resize @settings.resize-anchor @settings.resize-content @settings.resize-ratio @settings.resize-invalid (2.5s)
+(node:57985) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  42 [visual] › tests/e2e/playwright/visual/color-picker.spec.ts:68:7 › Color picker in a short window › stays on screen @colors-and-palettes.picker (779ms)
+(node:57987) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  43 [visual] › tests/e2e/playwright/visual/color-picker.spec.ts:25:7 › Color picker › shows an opaque color in hexadecimal @colors-and-palettes.picker @colors-and-palettes.picker-opaque (1.3s)
+  ✓  44 [visual] › tests/e2e/playwright/visual/settings-preferences-resize.spec.ts:15:7 › Preferences and resize drawers › shows the preferences tabs @settings.drawers @settings.grid-enabled @settings.tile-mode @settings.background (1.7s)
+  ✓  45 [visual] › tests/e2e/playwright/visual/color-picker.spec.ts:36:7 › Color picker › shows a transparent color @colors-and-palettes.picker (1.1s)
+  ✓  47 [visual] › tests/e2e/playwright/visual/color-picker.spec.ts:46:7 › Color picker › shows a color in RGB when set in the preferences @settings.color-format (1.3s)
+  ✓  46 [visual] › tests/e2e/playwright/visual/settings-preferences-resize.spec.ts:44:7 › Preferences and resize drawers › shows the resize drawer, with its anchor disabled when resizing the content @settings.resize @settings.resize-anchor @settings.resize-content @settings.resize-ratio @settings.resize-invalid (2.5s)
+  ✓  48 [visual] › tests/e2e/playwright/visual/color-picker.spec.ts:68:7 › Color picker in a short window › stays on screen @colors-and-palettes.picker (782ms)
+(node:58006) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:58007) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  49 [visual] › tests/e2e/playwright/visual/color-picker.spec.ts:25:7 › Color picker › shows an opaque color in hexadecimal @colors-and-palettes.picker @colors-and-palettes.picker-opaque (1.3s)
+  ✓  50 [visual] › tests/e2e/playwright/visual/settings-preferences-resize.spec.ts:15:7 › Preferences and resize drawers › shows the preferences tabs @settings.drawers @settings.grid-enabled @settings.tile-mode @settings.background (1.7s)
+  ✓  51 [visual] › tests/e2e/playwright/visual/color-picker.spec.ts:36:7 › Color picker › shows a transparent color @colors-and-palettes.picker (1.2s)
+  ✓  53 [visual] › tests/e2e/playwright/visual/color-picker.spec.ts:46:7 › Color picker › shows a color in RGB when set in the preferences @settings.color-format (1.2s)
+  ✓  52 [visual] › tests/e2e/playwright/visual/settings-preferences-resize.spec.ts:44:7 › Preferences and resize drawers › shows the resize drawer, with its anchor disabled when resizing the content @settings.resize @settings.resize-anchor @settings.resize-content @settings.resize-ratio @settings.resize-invalid (2.5s)
+(node:58026) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  54 [visual] › tests/e2e/playwright/visual/color-picker.spec.ts:68:7 › Color picker in a short window › stays on screen @colors-and-palettes.picker (794ms)
+(node:58028) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  55 [visual] › tests/e2e/playwright/visual/color-picker.spec.ts:25:7 › Color picker › shows an opaque color in hexadecimal @colors-and-palettes.picker @colors-and-palettes.picker-opaque (1.3s)
+  ✓  56 [visual] › tests/e2e/playwright/visual/settings-preferences-resize.spec.ts:15:7 › Preferences and resize drawers › shows the preferences tabs @settings.drawers @settings.grid-enabled @settings.tile-mode @settings.background (1.7s)
+  ✓  57 [visual] › tests/e2e/playwright/visual/color-picker.spec.ts:36:7 › Color picker › shows a transparent color @colors-and-palettes.picker (1.1s)
+  ✓  59 [visual] › tests/e2e/playwright/visual/color-picker.spec.ts:46:7 › Color picker › shows a color in RGB when set in the preferences @settings.color-format (1.3s)
+  ✓  58 [visual] › tests/e2e/playwright/visual/settings-preferences-resize.spec.ts:44:7 › Preferences and resize drawers › shows the resize drawer, with its anchor disabled when resizing the content @settings.resize @settings.resize-anchor @settings.resize-content @settings.resize-ratio @settings.resize-invalid (2.5s)
+  ✓  60 [visual] › tests/e2e/playwright/visual/color-picker.spec.ts:68:7 › Color picker in a short window › stays on screen @colors-and-palettes.picker (824ms)
+
+  60 passed (47.5s)

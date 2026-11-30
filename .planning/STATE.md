@@ -4,7 +4,8 @@ Fase 00: remediação técnica e substituição autorizada dos ícones herdados 
 geometria original v01 verificadas. CI final concluída com sucesso. Fechamento técnico em
 phases/00-foundation/CLOSURE.md.
 Plano completo das fases 01–11 detalhado a pedido do usuário.
-Fase 01 em implementação: interface, timeline e idiomas. Release v0.1.0 não aprovado e não publicado.
+Fase 01 verificada tecnicamente: interface, timeline e idiomas.
+Nenhuma versão de lançamento aprovada ou publicada.
 Ver PLAN.md, ROADMAP.md, REQUIREMENTS.md, TRACEABILITY.md e VALIDATION.md.
 
 ## Histórico preservado
@@ -67,10 +68,20 @@ Foram registrados 11 planos de execução e 46 requisitos F01–F11, com depend�
 interfaces reais a reaproveitar, critérios observáveis, riscos e evidências exigidas.
 Não houve alteração de código, schema, dependência ou configuração de publicação.
 
-Próxima ação: incremento 01.01 de phases/01-identity-interface/PLAN.md, mapear
-controles existentes e seus destinos, seguido de layout/identidade e adaptação da
-linha do tempo. As demais fases continuam planejadas, sem implementação.
-O usuário autorizou posteriormente seguir com a implementação da Fase 01.
-Mapa de controles em phases/01-identity-interface/CONTROL-MAP.md. Critérios ainda
-em verificação; não declarar a fase concluída nem avançar à Fase 02.
-Não há release ou arte aprovados.
+## Fechamento da Fase 01
+
+- Código verificado: 0965521b17ef10e6cc9d28fc76551a4ee822f8f8.
+- CI final: https://github.com/maiam/orvalis-asset-studio/actions/runs/46456845541
+- Linux/macOS: 126 unitários e 800 integrações por sistema, todos PASS.
+- Visual: 243 execuções (81 × 3), todas PASS, zero retries/tolerância extra.
+- Nenhum flaky reportado. Instalação, lint (8 avisos herdados), build, spec-check
+  (324 claims), audit (0) e 132 derivados originais: PASS.
+- 92 capturas UI e nove referências de canvas revisadas; preservação dos pixels
+  fora da sobreposição antiga comprovada. Falhas intermediárias registradas.
+- VERIFICATION.md e evidências em phases/01-identity-interface/.
+- Histórico, licença, lockfile, visibilidade pública e publicação desativada mantidos.
+
+Próxima ação do roteiro: incremento 02.01 de phases/02-asset-library/PLAN.md.
+A Fase 02 e posteriores continuam planejadas, sem implementação. Não há arte,
+tag, pacote ou release aprovado/publicado. O fechamento técnico não presume
+aprovação artística do usuário.

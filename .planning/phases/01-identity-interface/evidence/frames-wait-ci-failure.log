@@ -1,0 +1,128 @@
+update	Check that the new baselines are stable	﻿2026-11-30T15:52:18.6636900Z ##[group]Run npm run visual -- --repeat-each=3
+update	Check that the new baselines are stable	2026-11-30T15:52:18.6637228Z ^[[36;1mnpm run visual -- --repeat-each=3^[[0m
+update	Check that the new baselines are stable	2026-11-30T15:52:18.6637546Z shell: sh -e {0}
+update	Check that the new baselines are stable	2026-11-30T15:52:18.6637727Z ##[endgroup]
+update	Check that the new baselines are stable	2026-11-30T15:52:18.7840151Z 
+update	Check that the new baselines are stable	2026-11-30T15:52:18.7840644Z > piskel@0.15.2-SNAPSHOT visual
+update	Check that the new baselines are stable	2026-11-30T15:52:18.7841021Z > npx playwright test --project=visual --workers=2 --repeat-each=3
+update	Check that the new baselines are stable	2026-11-30T15:52:18.7841255Z 
+update	Check that the new baselines are stable	2026-11-30T15:52:25.9877916Z 
+update	Check that the new baselines are stable	2026-11-30T15:52:25.9878573Z Running 243 tests using 2 workers
+update	Check that the new baselines are stable	2026-11-30T15:53:27.1107025Z ····································F···········································
+update	Check that the new baselines are stable	2026-11-30T15:54:28.6396789Z ····································F···········································
+update	Check that the new baselines are stable	2026-11-30T15:55:29.6513433Z ················································································
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1382941Z ···
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1402501Z 
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1404046Z   1) [visual] › tests/e2e/playwright/visual/frames.spec.ts:62:7 › Frames column › shows both overflow hints in the middle of a long list @frames.overflow 
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1404946Z 
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1405160Z     Error: expect(locator).toHaveScreenshot(expected) failed
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1405476Z 
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1405641Z     Locator: locator('[data-test-id="frame-list"]')
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1406116Z       82569 pixels (ratio 0.60 of all image pixels) are different.
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1406428Z 
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1406572Z       Snapshot: frames--overflow-both.png
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1406824Z 
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1406920Z     Call log:
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1407370Z       - Expect "soft toHaveScreenshot(frames--overflow-both.png)" with timeout 5000ms
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1407972Z         - verifying given screenshot expectation
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1408390Z       - waiting for locator('[data-test-id="frame-list"]')
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1409728Z         - locator resolved to <div id="preview-list-wrapper" data-test-id="frame-list" class="preview-list-wrapper bottom-overflow-visible top-overflow-visible">…</div>
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1410656Z       - taking element screenshot
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1410990Z         - disabled all CSS animations
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1411323Z       - waiting for fonts to load...
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1411631Z       - fonts loaded
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1411908Z       - attempting scroll into view action
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1412264Z         - waiting for element to be stable
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1412667Z       - 82569 pixels (ratio 0.60 of all image pixels) are different.
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1413122Z       - waiting 100ms before taking screenshot
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1413540Z       - waiting for locator('[data-test-id="frame-list"]')
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1414744Z         - locator resolved to <div id="preview-list-wrapper" data-test-id="frame-list" class="preview-list-wrapper bottom-overflow-visible top-overflow-visible">…</div>
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1415913Z       - taking element screenshot
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1416240Z         - disabled all CSS animations
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1416623Z       - waiting for fonts to load...
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1416922Z       - fonts loaded
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1417195Z       - attempting scroll into view action
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1417634Z         - waiting for element to be stable
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1418014Z       - captured a stable screenshot
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1418439Z       - 82569 pixels (ratio 0.60 of all image pixels) are different.
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1418729Z 
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1418735Z 
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1418871Z        at tests/e2e/playwright/testutils.ts:3800
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1419110Z 
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1420118Z       3798 |   options?: { mask?: Locator[] }
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1420445Z       3799 | ): Promise<void> => {
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1420858Z     > 3800 |   await expect.soft(target).toHaveScreenshot(`${name}.png`, options);
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1421313Z            |                             ^
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1421592Z       3801 | };
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1421802Z       3802 |
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1422176Z       3803 | /** Wait for the debounced relayout of the canvas, after a load or a resize */
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1423243Z         at expectVisualState (/__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/testutils.ts:3800:29)
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1424140Z         at /__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/frames.spec.ts:75:30
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1424597Z 
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1425068Z     attachment #1: frames--overflow-both (image/png) ───────────────────────────────────────────────
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1425748Z     Expected: tests/e2e/playwright/visual/snapshots/frames--overflow-both.png
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1426690Z     Received: tests/e2e/playwright/tmp/frames-Frames-column-shows-0f5b5-n-the-middle-of-a-long-list-visual/frames--overflow-both-actual.png
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1427896Z     Diff:     tests/e2e/playwright/tmp/frames-Frames-column-shows-0f5b5-n-the-middle-of-a-long-list-visual/frames--overflow-both-diff.png
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1428903Z     ────────────────────────────────────────────────────────────────────────────────────────────────
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1429462Z 
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1429973Z     Error Context: tests/e2e/playwright/tmp/frames-Frames-column-shows-0f5b5-n-the-middle-of-a-long-list-visual/error-context.md
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1430614Z 
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1431268Z   2) [visual] › tests/e2e/playwright/visual/frames.spec.ts:62:7 › Frames column › shows both overflow hints in the middle of a long list @frames.overflow 
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1431867Z 
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1432045Z     Error: expect(locator).toHaveScreenshot(expected) failed
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1432319Z 
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1432457Z     Locator: locator('[data-test-id="frame-list"]')
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1432864Z       82569 pixels (ratio 0.60 of all image pixels) are different.
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1433151Z 
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1433282Z       Snapshot: frames--overflow-both.png
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1433526Z 
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1433629Z     Call log:
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1434020Z       - Expect "soft toHaveScreenshot(frames--overflow-both.png)" with timeout 5000ms
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1434536Z         - verifying given screenshot expectation
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1434929Z       - waiting for locator('[data-test-id="frame-list"]')
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1435953Z         - locator resolved to <div id="preview-list-wrapper" data-test-id="frame-list" class="preview-list-wrapper bottom-overflow-visible top-overflow-visible">…</div>
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1436763Z       - taking element screenshot
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1437056Z         - disabled all CSS animations
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1437360Z       - waiting for fonts to load...
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1437641Z       - fonts loaded
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1437895Z       - attempting scroll into view action
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1438217Z         - waiting for element to be stable
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1438886Z       - 82569 pixels (ratio 0.60 of all image pixels) are different.
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1439434Z       - waiting 100ms before taking screenshot
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1439815Z       - waiting for locator('[data-test-id="frame-list"]')
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1440640Z         - locator resolved to <div id="preview-list-wrapper" data-test-id="frame-list" class="preview-list-wrapper bottom-overflow-visible top-overflow-visible">…</div>
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1441254Z       - taking element screenshot
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1441486Z         - disabled all CSS animations
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1441699Z       - waiting for fonts to load...
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1441896Z       - fonts loaded
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1442079Z       - attempting scroll into view action
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1442301Z         - waiting for element to be stable
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1442512Z       - captured a stable screenshot
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1442765Z       - 82569 pixels (ratio 0.60 of all image pixels) are different.
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1442966Z 
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1442977Z 
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1443071Z        at tests/e2e/playwright/testutils.ts:3800
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1443303Z 
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1443391Z       3798 |   options?: { mask?: Locator[] }
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1443873Z       3799 | ): Promise<void> => {
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1444163Z     > 3800 |   await expect.soft(target).toHaveScreenshot(`${name}.png`, options);
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1444460Z            |                             ^
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1444652Z       3801 | };
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1444804Z       3802 |
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1445064Z       3803 | /** Wait for the debounced relayout of the canvas, after a load or a resize */
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1445581Z         at expectVisualState (/__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/testutils.ts:3800:29)
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1446145Z         at /__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/frames.spec.ts:75:30
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1446448Z 
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1446751Z     attachment #1: frames--overflow-both (image/png) ───────────────────────────────────────────────
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1447195Z     Expected: tests/e2e/playwright/visual/snapshots/frames--overflow-both.png
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1447871Z     Received: tests/e2e/playwright/tmp/frames-Frames-column-shows-0f5b5-n-the-middle-of-a-long-list-visual-repeat1/frames--overflow-both-actual.png
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1448700Z     Diff:     tests/e2e/playwright/tmp/frames-Frames-column-shows-0f5b5-n-the-middle-of-a-long-list-visual-repeat1/frames--overflow-both-diff.png
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1449623Z     ────────────────────────────────────────────────────────────────────────────────────────────────
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1449850Z 
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1450206Z     Error Context: tests/e2e/playwright/tmp/frames-Frames-column-shows-0f5b5-n-the-middle-of-a-long-list-visual-repeat1/error-context.md
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1450625Z 
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1450696Z   2 failed
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1451208Z     [visual] › tests/e2e/playwright/visual/frames.spec.ts:62:7 › Frames column › shows both overflow hints in the middle of a long list @frames.overflow 
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1452000Z     [visual] › tests/e2e/playwright/visual/frames.spec.ts:62:7 › Frames column › shows both overflow hints in the middle of a long list @frames.overflow 
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1452472Z   241 passed (3.2m)
+update	Check that the new baselines are stable	2026-11-30T15:55:34.1778628Z ##[error]Process completed with exit code 1.

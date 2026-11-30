@@ -123,6 +123,6 @@ ordem de frames, armazenamento ou exportação para fazer testes passarem.
 
 ## Próxima ação concreta
 
-Iniciar o incremento 01.01: mapa de controles atuais e seus destinos na interface,
-seguido de proposta de layout e identidade baseada nos ícones originais. A Fase 01
-está planejada; sua implementação ainda não foi executada por este trabalho de plano.
+Fase 01 implementada e verificada; ver phases/01-identity-interface/VERIFICATION.md
+e CI 46456845541. Próxima ação do roteiro: incremento 02.01 do plano da biblioteca
+local. Fases 02–11 continuam planejadas, sem implementação.

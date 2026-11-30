@@ -63,3 +63,16 @@ Definir invariantes e migrações antes de persistir esses campos em dados reais
 Eventos novos devem informar asset/revisão e tipo de alteração, para descartar
 respostas obsoletas de workers/provedores. Não escolher um framework global ou
 reescrever o sistema de eventos apenas por este planejamento.
+
+
+## Fase 01 — interface implementada
+
+StudioShell monta identidade, recolhimento dos painéis, atalhos de acesso aos
+serviços existentes e créditos. I18n mantém catálogo pt-BR/en e metadados em
+markup controlado; Template anota antes da interpolação e protege slots contra
+normalização do parser HTML. Dados de Piskel/Layer/Frame não são traduzidos.
+DrawingController mede a coluna central; FramesListController conserva serviços
+e eventos, com sortable/scroll horizontal. Diálogos encerram DOM antigo ao fechar,
+contêm navegação de foco e devolvem foco ao elemento que os abriu.
+A lateral usa salvamentos locais/importadores existentes. Biblioteca de projetos,
+novo schema e persistência adicional não foram implementados nesta fase.

@@ -51,3 +51,22 @@
 - ADR-023: recortar a Fase 08 inicial em ciclos, partes/rig 2D e UV de cubo;
   malhas/skinning 3D completos exigem novo escopo. Escolhas de renderizador,
   provedor IA e shell desktop ficam para ADRs com provas técnicas das fases próprias.
+
+- ADR-024 (2026-11-30): a estrutura Orvalis reaproveita controladores, eventos,
+  pontos de montagem e documento Piskel. Resize usa a área real do canvas;
+  timeline usa eixo horizontal, preservando atalhos e contratos de frames.
+- ADR-025: idioma padrão pt-BR, preferência própria e fallback inglês. Tradução
+  marca somente conteúdo da aplicação antes de inserir valores do usuário;
+  slots de template e nomes/dados importados são preservados. Diálogos têm
+  limpeza imediata, contenção de foco e retorno ao controle de origem.
+- ADR-026: capturas visuais usam Chromium em software no container fixado e
+  controles de contorno reto para evitar variações de antialiasing. Produto e
+  integração mantêm renderização normal. Tolerância zero, três repetições,
+  nenhum retry visual; propostas instáveis são rejeitadas e registradas. As rampas
+  HSV do Spectrum usam strips PNG originais calculados, com reprodução conferida
+  no build; evitam variação de dithering entre processos sem mascarar o seletor.
+- ADR-027: referências de canvas conservam área 795x670 e tolerância anterior;
+  folha de captura oculta apenas controles sobrepostos. O projeto visual
+  continua verificando a interface completa. A geração manual limpa as nove
+  referências antigas antes da captura para evitar conservar uma imagem antiga
+  aceita pela tolerância da integração. Artefatos nunca fazem commits ou push.
