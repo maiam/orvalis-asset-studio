@@ -429,3 +429,12 @@ a {
 .preview-container {
   flex-shrink: 0;
 }
+/* Crisp validation edges keep invalid fields legible at native pixel scale. */
+.textfield.textfield-invalid,
+.textfield.textfield-invalid:focus {
+  border-radius: 0;
+}
+.textfield.textfield-invalid:focus-visible {
+  outline: 2px solid #b5cf83;
+  outline-offset: 2px;
+}

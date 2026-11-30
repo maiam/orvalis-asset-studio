@@ -188,6 +188,7 @@ export function applyTranslations(root: ParentNode): void {
         const label = (
           title.content.querySelector(".tooltip-container > div")
             ?.textContent ||
+          title.content.querySelector(".highlight")?.textContent ||
           title.content.textContent ||
           ""
         ).trim();

@@ -20,7 +20,7 @@ test.use({ viewport: { width: 1373, height: 886 } });
 
 // Compare the canvas pixels, not the preferences drawer overlapping its edge.
 // The drawer itself is covered by the strict visual project.
-const screenshotOpts = { maxDiffPixelRatio: 0.01, style: '#application-action-section .drawer { visibility: hidden !important; }' };
+const screenshotOpts = { maxDiffPixelRatio: 0.01, stylePath: 'tests/e2e/playwright/integration/settings/canvas-snapshot.css' };
 
 /** Open the preferences panel (defaults to Misc tab) */
 async function openMiscPreferences(page: Page) {

@@ -33,6 +33,9 @@ export default defineConfig({
       retries: 0,
       use: {
         browserName: 'chromium',
+        // Keep CSS gradients/border rasterization deterministic in pixel baselines.
+        // Product rendering and integration browser coverage remain unchanged.
+        launchOptions: { args: ['--disable-gpu'] },
         viewport: { width: 1280, height: 720 },
         timezoneId: 'UTC',
         locale: 'en-US',

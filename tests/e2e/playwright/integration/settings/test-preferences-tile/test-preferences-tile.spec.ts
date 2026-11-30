@@ -20,7 +20,7 @@ const canvas = (page: Page) => page.locator('#drawing-canvas-container');
 
 // Compare the canvas pixels, not the preferences drawer overlapping its edge.
 // The drawer itself is covered by the strict visual project.
-const screenshotOpts = { maxDiffPixelRatio: 0.01, style: '#application-action-section .drawer { visibility: hidden !important; }' };
+const screenshotOpts = { maxDiffPixelRatio: 0.01, stylePath: 'tests/e2e/playwright/integration/settings/canvas-snapshot.css' };
 
 /** 4x4 sprites: the screenshots of the canvas were taken with them */
 const RED_PIXEL = [

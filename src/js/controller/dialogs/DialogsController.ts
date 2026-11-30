@@ -227,8 +227,11 @@ export class DialogsController {
     container.setAttribute("aria-modal", "true");
     const heading = container.querySelector<HTMLElement>(".dialog-head");
     if (heading) {
-      heading.id = "studio-dialog-title";
-      container.setAttribute("aria-labelledby", heading.id);
+      const label =
+        heading.querySelector<HTMLElement>(".dialog-title,[data-i18n]") ||
+        heading;
+      label.id = "studio-dialog-title";
+      container.setAttribute("aria-labelledby", label.id);
     }
     container.tabIndex = -1;
     const close = container.querySelector<HTMLElement>(".dialog-close");

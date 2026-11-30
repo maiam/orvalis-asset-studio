@@ -129,8 +129,9 @@ export function initStudioShell(): void {
 
   const credits = document.createElement("dialog");
   credits.className = "studio-credits-dialog";
+  credits.setAttribute("aria-labelledby", "studio-credits-title");
   credits.innerHTML =
-    '<h2>Orvalis Asset Studio</h2><p data-i18n="Based on Piskel. Apache-2.0. Original Orvalis UI icons."></p><p><a href="https://github.com/piskelapp/piskel" target="_blank" rel="noopener">Piskel — Julian Descottes &amp; contributors</a></p><p><a href="THIRD_PARTY_NOTICES.md" target="_blank">Licenses / Licenças</a></p><form method="dialog"><button class="studio-button" data-i18n="Cancel">Cancel</button></form>';
+    '<h2 id="studio-credits-title">Orvalis Asset Studio</h2><p data-i18n="Based on Piskel. Apache-2.0. Original Orvalis UI icons."></p><p><a href="https://github.com/piskelapp/piskel" target="_blank" rel="noopener">Piskel — Julian Descottes &amp; contributors</a></p><p><a href="THIRD_PARTY_NOTICES.md" target="_blank">Licenses / Licenças</a></p><form method="dialog"><button class="studio-button" data-i18n="Cancel">Cancel</button></form>';
   document.body.append(credits);
   document
     .querySelector("#studio-credits")
