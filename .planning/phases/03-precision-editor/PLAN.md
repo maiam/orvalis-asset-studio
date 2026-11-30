@@ -1,6 +1,6 @@
 # Fase 03 — Editor de precisão
 
-Versão alvo: 0.4.0. Implementação autorizada e em verificação desde 2026-11-30.
+Versão alvo: 0.4.0. Verificada tecnicamente em 2026-11-30; sem release publicado.
 Entrada: Fase 02 tecnicamente verificada. Saída: todos os critérios abaixo com evidência real.
 
 ## Objetivo e entrega
@@ -63,5 +63,5 @@ Após cada incremento, atualizar STATE.md com a próxima ação concreta.
 
 ## Andamento dos incrementos
 
-03.01 inventariado em INVENTORY.md. 03.02–03.05 implementados, em verificação.
-Ver VERIFICATION.md para resultados, falhas reais e pendências de CI/visual.
+03.01 inventariado em INVENTORY.md. 03.02–03.05 implementados e verificados.
+Ver VERIFICATION.md para resultados, falhas reais e limites.

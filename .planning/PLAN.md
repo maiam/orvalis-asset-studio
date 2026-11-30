@@ -123,6 +123,6 @@ ordem de frames, armazenamento ou exportação para fazer testes passarem.
 
 ## Próxima ação concreta
 
-Fases 01 e 02 implementadas e verificadas; ver os respectivos VERIFICATION.md
-e CIs 46456845541 e 46484869154. Próxima ação do roteiro: incremento 03.01 de
-phases/03-precision-editor/PLAN.md. Fases 03–11 continuam planejadas, sem implementação.
+Fases 01, 02 e 03 implementadas e verificadas; ver os respectivos VERIFICATION.md
+e CIs 46456845541, 46484869154 e 46497605766. Próxima fase planejada: 04; depende de
+autorização específica. Fases 04–11 continuam planejadas, sem implementação.
