@@ -216,9 +216,8 @@ export class LibraryPanel {
       void this.run(() => this.refresh());
     });
     this.dialog.addEventListener("close", () => button.focus());
-    $.subscribe(Events.PISKEL_RESET, () => {
-      this.opened = undefined;
-    });
+    // The asset belongs to this editing session. Undo/redo and resize rebuild
+    // Piskel objects; those resets must not detach the active asset.
   }
   private field(
     input: HTMLInputElement | HTMLSelectElement,
@@ -300,7 +299,8 @@ export class LibraryPanel {
       const saveButton =
         this.dialog.querySelector<HTMLButtonElement>("#library-save");
       if (saveButton) {
-        saveButton.disabled = !this.opened;
+        saveButton.disabled =
+          !this.opened || this.opened.projectId !== this.projectId;
       }
       this.busy = false;
       this.dialog.removeAttribute("aria-busy");
@@ -478,7 +478,7 @@ export class LibraryPanel {
         snapshot
       );
     } else {
-      if (!this.opened) {
+      if (!this.opened || this.opened.projectId !== this.projectId) {
         throw new LibraryError("missing");
       }
       saved = await this.repository.save(
