@@ -56,4 +56,3 @@ Ver phases/00-foundation/ORIGINAL-ICONS.md e evidence/original-icons/.
 
 Ícones v01 disponíveis para revisão visual do usuário; nenhuma aprovação
 artística ou de release foi presumida. Não avançar à Fase 01 sem nova instrução.
-
