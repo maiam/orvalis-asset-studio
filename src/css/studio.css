@@ -643,3 +643,7 @@ body .color-picker-slider input[type="range"] {
     flex-direction: column;
   }
 }
+.studio-library button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
