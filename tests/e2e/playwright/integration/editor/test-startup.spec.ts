@@ -41,7 +41,7 @@ test.describe('Loading screen', () => {
 
     // The loading screen shows, and there's no editor yet.
     await expect(getLoadingScreen(page)).toBeVisible();
-    await expect(getLoadingScreen(page)).toHaveText('Loading Piskel ...');
+    await expect(getLoadingScreen(page)).toHaveText('Orvalis Asset Studio …');
     await assertEditorNotReady(page);
 
     // Once the script loads, the editor is ready and the loading screen goes away.

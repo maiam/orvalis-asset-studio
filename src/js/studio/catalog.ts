@@ -384,5 +384,13 @@ export const portuguese: Record<string, string> = {
   "Piskel file import failed ({reason})":
     "Falha ao importar arquivo .piskel ({reason})",
   "Key cannot be remapped ({key})": "Esta tecla não pode ser alterada ({key})",
-  "Shortcut key removed for {id}": "Tecla removida do atalho {id}"
+  "Shortcut key removed for {id}": "Tecla removida do atalho {id}",
+  "Expand canvas to": "Expandir área para",
+  "Keep canvas size at": "Manter área em",
+  "Session recorded": "Sessão registrada",
+  "Snapshot recorded": "Cópia registrada",
+  saved: "salvos",
+  ", size": ", tamanho",
+  frame: "quadro",
+  frames: "quadros"
 };

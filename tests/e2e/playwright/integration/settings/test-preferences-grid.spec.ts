@@ -9,6 +9,9 @@ import {
   setPiskelFromGrid,
 } from "../../testutils";
 
+// Preserve the original drawing-area geometry for exact grid-color samples.
+test.use({ viewport: { width: 1373, height: 886 } });
+
 /** An empty 10x10 sprite: a grid line every pixel makes 9 lines across it */
 const EMPTY = [
   '..........',

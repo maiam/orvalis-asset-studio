@@ -51,4 +51,18 @@ describe("Studio localization boundaries", () => {
     applyTranslations(host);
     expect(host.querySelector("button")?.textContent).toBe("Save");
   });
+  it("preserves case-sensitive template slots in standalone attributes", () => {
+    const source = annotate(
+      '<input type="radio" {{expandChecked}}><span>{{assetName}}</span>'
+    );
+    expect(source).toContain("{{expandChecked}}");
+    expect(source).not.toContain("{{expandchecked}}");
+    const host = document.createElement("div");
+    host.innerHTML = Template.replace(source, {
+      expandChecked: 'checked="checked"',
+      assetName: "Layers"
+    });
+    expect(host.querySelector("input")?.checked).toBe(true);
+    expect(host.querySelector("span")?.textContent).toBe("Layers");
+  });
 });

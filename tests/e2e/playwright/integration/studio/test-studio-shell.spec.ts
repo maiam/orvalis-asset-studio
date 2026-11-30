@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import {
   openEditor, waitForEditorReady, setPiskelFromGrid, drawAtPixel,
-  getFrameTiles, assertFrameCount, dragFrame, createPngFile, assertWizardStep, clickWizardNext, assertColorRows,
+  getFrameTiles, assertFrameCount, dragFrame, createPngFile, assertWizardStep, clickWizardNext, clickWizardReplace, assertColorRows,
 } from '../../testutils';
 
 test('Portuguese default, persistent English preference and credits', async ({ page }) => {
@@ -61,7 +61,7 @@ test('twenty-frame timeline scrolls horizontally and follows keyboard selection'
   await dragFrame(page, 0, 2);
   await assertFrameCount(page, 20);
   await expect(getFrameTiles(page).nth(2)).toHaveClass(/selected/);
-  expect(await page.evaluate(() => window.pskl.app.piskelController.getCurrentFrame().getPixel(0, 0))).toBe('#FF0000');
+  expect(await page.evaluate(() => window.pskl.app.piskelController.getCurrentFrame().getPixel(0, 0))).toBe(0xff0000ff);
 });
 
 for (const size of [{width:1280,height:720},{width:1920,height:1080},{width:800,height:600},{width:1280,height:450}]) {
@@ -119,6 +119,9 @@ test('file shelf imports a PNG through the existing controller in Portuguese', a
   await expect(page.locator('[name="import-type"][value="single"]')).toBeChecked();
   await page.locator('[name="smooth-resize-checkbox"]').uncheck();
   await clickWizardNext(page);
+  await assertWizardStep(page, 'select mode');
+  page.once('dialog', dialog => dialog.accept());
+  await clickWizardReplace(page);
   await expect(page.locator('#dialog-container-wrapper')).not.toHaveClass(/show/);
   await assertColorRows(page, ['RG','B.']);
 });

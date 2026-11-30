@@ -13,9 +13,9 @@ import {
   setPiskelFromGrid,
 } from "../../testutils";
 
-// Keep the original 799x670 drawing-area fixture while the surrounding shell changes.
+// Keep the original 795x670 drawing-area fixture while the surrounding shell changes.
 // The numerical zoom/grid/pan expectations below are intentionally unchanged.
-test.use({ viewport: { width: 1377, height: 886 } });
+test.use({ viewport: { width: 1373, height: 886 } });
 
 const NEUTRAL_GRAY = [160, 160, 160, 255];
 const TRANSPARENT = [0, 0, 0, 0];

@@ -40,7 +40,13 @@ export function getLocale(): Locale {
 // User names, descriptions and imported document content are never catalog keys.
 export function annotate(html: string): string {
   const fragment = document.createElement("template");
-  fragment.innerHTML = html;
+  // HTML parsers lowercase standalone attribute names. Protect template slots
+  // (including checked-attribute fragments) until Template.replace substitutes them.
+  const slots: string[] = [];
+  fragment.innerHTML = html.replace(/\{\{[^}]+\}\}/g, (slot) => {
+    slots.push(slot);
+    return `__orvalis_i18n_slot_${slots.length - 1}__`;
+  });
   const walker = document.createTreeWalker(
     fragment.content,
     NodeFilter.SHOW_TEXT
@@ -52,6 +58,31 @@ export function annotate(html: string): string {
   for (const node of nodes) {
     const parent = node.parentElement;
     const key = normalize(node.data);
+    if (
+      node.data.includes("__orvalis_i18n_slot_") &&
+      parent &&
+      !parent.closest("script,style,textarea,[data-i18n]")
+    ) {
+      const pieces = node.data.split(/(__orvalis_i18n_slot_\d+__)/g);
+      const replacement = document.createDocumentFragment();
+      for (const piece of pieces) {
+        const message = normalize(piece);
+        if (!Object.prototype.hasOwnProperty.call(portuguese, message)) {
+          replacement.append(piece);
+          continue;
+        }
+        const span = document.createElement("span");
+        span.dataset.i18n = message;
+        span.textContent = message;
+        replacement.append(
+          piece.match(/^\s*/)?.[0] || "",
+          span,
+          piece.match(/\s*$/)?.[0] || ""
+        );
+      }
+      node.replaceWith(replacement);
+      continue;
+    }
     if (
       !parent ||
       parent.closest("script,style,textarea,[data-i18n]") ||
@@ -77,18 +108,26 @@ export function annotate(html: string): string {
   for (const el of fragment.content.querySelectorAll<HTMLElement>("*")) {
     for (const attr of ["title", "placeholder", "aria-label"]) {
       const value = el.getAttribute(attr);
-      if (value && !value.includes("{{")) {
+      if (
+        value &&
+        !value.includes("{{") &&
+        !value.includes("__orvalis_i18n_slot_")
+      ) {
         el.setAttribute("data-i18n-" + attr, value);
       }
     }
     if (
       el instanceof HTMLInputElement &&
-      ["button", "submit"].includes(el.type)
+      ["button", "submit"].includes(el.type) &&
+      !el.value.includes("__orvalis_i18n_slot_")
     ) {
       el.dataset.i18nValue = el.value;
     }
   }
-  return fragment.innerHTML;
+  return fragment.innerHTML.replace(
+    /__orvalis_i18n_slot_(\d+)__(?:="")?/g,
+    (_match, index: string) => slots[Number(index)]
+  );
 }
 
 function translatedAttribute(source: string): string {
@@ -138,7 +177,8 @@ export function applyTranslations(root: ParentNode): void {
       if (
         attr === "title" &&
         el.matches("button,[role=button],.tool-icon") &&
-        !el.hasAttribute("data-i18n-aria-label")
+        (!el.hasAttribute("data-i18n-aria-label") ||
+          el.dataset.studioAutoAria === "true")
       ) {
         const title = document.createElement("template");
         title.innerHTML = source;
@@ -153,6 +193,7 @@ export function applyTranslations(root: ParentNode): void {
         ).trim();
         if (label) {
           el.dataset.i18nAriaLabel = label;
+          el.dataset.studioAutoAria = "true";
         }
       }
       // Bootstrap moves tooltip titles to this attribute on first use.
@@ -189,11 +230,41 @@ export function initTranslations(): void {
   setLocale(locale);
   new MutationObserver((records) => {
     for (const record of records) {
+      if (
+        record.type === "attributes" &&
+        record.target instanceof HTMLElement
+      ) {
+        const el = record.target;
+        if (
+          el.matches(".layer-name,.local-piskel-name,[data-test-id=layer-name]")
+        ) {
+          continue;
+        }
+        const value = el.getAttribute(record.attributeName || "");
+        if (!value) {
+          // Bootstrap clears title when moving it to data-original-title.
+          if (
+            record.attributeName === "data-original-title" ||
+            !el.getAttribute("data-original-title")
+          ) {
+            delete el.dataset.i18nTitle;
+          }
+        } else if (value !== translatedAttribute(el.dataset.i18nTitle || "")) {
+          // A controller updated a live tooltip (color value, validation, shortcut).
+          el.dataset.i18nTitle = value;
+          applyTranslations(el);
+        }
+      }
       for (const node of record.addedNodes) {
         if (node instanceof HTMLElement) {
           applyTranslations(node);
         }
       }
     }
-  }).observe(document.body, { childList: true, subtree: true });
+  }).observe(document.body, {
+    childList: true,
+    subtree: true,
+    attributes: true,
+    attributeFilter: ["title", "data-original-title"]
+  });
 }

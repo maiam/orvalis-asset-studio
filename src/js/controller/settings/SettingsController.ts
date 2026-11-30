@@ -150,6 +150,7 @@ export class SettingsController {
     );
     if (selectedSettingButton) {
       selectedSettingButton.classList.add(SEL_SETTING_CLS);
+      $(selectedSettingButton).tooltip("hide");
     }
     this.settingsContainer.classList.add(EXP_DRAWER_CLS);
 

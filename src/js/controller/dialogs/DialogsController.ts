@@ -84,6 +84,40 @@ export class DialogsController {
     $.subscribe(Events.DIALOG_SHOW, this.onDialogDisplayEvent_.bind(this));
     $.subscribe(Events.DIALOG_HIDE, this.hideDialog.bind(this));
 
+    document.addEventListener(
+      "keydown",
+      (event) => {
+        if (!this.isDisplayingDialog_() || this.isHiding_) {
+          return;
+        }
+        if (event.key === "Escape") {
+          event.preventDefault();
+          event.stopImmediatePropagation();
+          this.hideDialog();
+        } else if (
+          event.key === "Tab" &&
+          !this.dialogContainer_?.contains(document.activeElement)
+        ) {
+          event.preventDefault();
+          this.dialogContainer_
+            ?.querySelector<HTMLElement>(".dialog-close")
+            ?.focus();
+        }
+      },
+      true
+    );
+    new MutationObserver(() => {
+      if (
+        this.isDisplayingDialog_() &&
+        !this.isHiding_ &&
+        document.activeElement === document.body
+      ) {
+        this.dialogContainer_
+          ?.querySelector<HTMLElement>(".dialog-close")
+          ?.focus();
+      }
+    }).observe(this.dialogContainer_, { childList: true, subtree: true });
+
     const createPaletteShortcut = Shortcuts.COLOR.CREATE_PALETTE;
     assertInitialized(app.shortcutService, "shortcutService").registerShortcut(
       createPaletteShortcut,
@@ -191,6 +225,11 @@ export class DialogsController {
     );
     container.setAttribute("role", "dialog");
     container.setAttribute("aria-modal", "true");
+    const heading = container.querySelector<HTMLElement>(".dialog-head");
+    if (heading) {
+      heading.id = "studio-dialog-title";
+      container.setAttribute("aria-labelledby", heading.id);
+    }
     container.tabIndex = -1;
     const close = container.querySelector<HTMLElement>(".dialog-close");
     if (close) {
@@ -205,6 +244,7 @@ export class DialogsController {
       };
     }
     container.onkeydown = (event) => {
+      event.stopPropagation();
       if (event.key === "Escape") {
         event.preventDefault();
         event.stopPropagation();

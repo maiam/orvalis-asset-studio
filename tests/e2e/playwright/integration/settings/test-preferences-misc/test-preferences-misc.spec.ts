@@ -15,7 +15,8 @@ import {
 
 const FPS_MESSAGE = '1 or more (no decimals)';
 
-test.use({ viewport: { width: 1280, height: 720 } });
+// Preserve the original 795x670 canvas snapshots; only surrounding UI changed.
+test.use({ viewport: { width: 1373, height: 886 } });
 
 const screenshotOpts = { maxDiffPixelRatio: 0.01 };
 

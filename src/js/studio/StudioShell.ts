@@ -102,6 +102,29 @@ export function initStudioShell(): void {
         }
       });
     });
+  Dom.getElement<HTMLElement>("#main-wrapper").addEventListener(
+    "keydown",
+    (event) => {
+      if (event.key !== "Enter" && event.key !== " ") {
+        return;
+      }
+      const target =
+        event.target instanceof HTMLElement
+          ? event.target.closest<HTMLElement>("[data-tool-id]")
+          : null;
+      if (!target) {
+        return;
+      }
+      event.preventDefault();
+      event.stopPropagation();
+      target.dispatchEvent(
+        new MouseEvent(
+          target.closest("#tools-container") ? "mousedown" : "click",
+          { bubbles: true }
+        )
+      );
+    }
+  );
   applyTranslations(document.body);
 
   const credits = document.createElement("dialog");
