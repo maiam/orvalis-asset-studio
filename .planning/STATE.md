@@ -1,7 +1,8 @@
 # GSD — Estado
 
 Fase 00: remediação técnica e substituição autorizada dos ícones herdados por
-geometria original v01 verificadas. CI final concluída com sucesso.
+geometria original v01 verificadas. CI final concluída com sucesso. Fechamento técnico em
+phases/00-foundation/CLOSURE.md.
 Fase 01 não iniciada. Release v0.1.0 não aprovado e não publicado.
 
 ## Histórico preservado

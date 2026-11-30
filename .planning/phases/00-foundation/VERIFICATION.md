@@ -1,5 +1,7 @@
 # Verificação da Fase 00 — 2026-11-29
 
+> Estado consolidado atual: [CLOSURE.md](CLOSURE.md).
+>
 > Registro do baseline inicial. A remediação posterior e os resultados atuais estão em [REMEDIATION.md](REMEDIATION.md). As 26 ocorrências abaixo são históricas.
 
 

@@ -34,3 +34,11 @@
   máscara externa dos frames. Rolagem real permanece na lista interna.
 - ADR-018: comparar os 79 testes visuais três vezes, sem retries, no container
   upstream fixado. Não regenerar snapshots para aceitar regressões.
+
+- ADR-019: substituir os 37 papéis raster e 18 glifos da interface por geometria
+  própria autorizada pelo usuário. Manter nomes, dimensões, Unicode e avanços;
+  fontes antigas ficam fora do build e PNGs antigos disponíveis no histórico.
+  Créditos arquivados não são relicenciados; ver ORIGINAL-ICONS.md.
+- ADR-020: diferenças intencionais dos ícones exigem revisão explícita dos mapas
+  de pixels e referências no mesmo container da CI. Foram revisadas 90 imagens
+  (42 alteradas nos ícones, 48 idênticas), sem afrouxar tolerância ou retries.
