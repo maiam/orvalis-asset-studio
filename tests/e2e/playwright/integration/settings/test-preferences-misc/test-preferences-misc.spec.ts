@@ -18,7 +18,9 @@ const FPS_MESSAGE = '1 or more (no decimals)';
 // Preserve the original 795x670 canvas snapshots; only surrounding UI changed.
 test.use({ viewport: { width: 1373, height: 886 } });
 
-const screenshotOpts = { maxDiffPixelRatio: 0.01 };
+// Compare the canvas pixels, not the preferences drawer overlapping its edge.
+// The drawer itself is covered by the strict visual project.
+const screenshotOpts = { maxDiffPixelRatio: 0.01, style: '#application-action-section .drawer { visibility: hidden !important; }' };
 
 /** Open the preferences panel (defaults to Misc tab) */
 async function openMiscPreferences(page: Page) {

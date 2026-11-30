@@ -18,7 +18,9 @@ async function openTilePreferences(page: Page) {
 
 const canvas = (page: Page) => page.locator('#drawing-canvas-container');
 
-const screenshotOpts = { maxDiffPixelRatio: 0.01 };
+// Compare the canvas pixels, not the preferences drawer overlapping its edge.
+// The drawer itself is covered by the strict visual project.
+const screenshotOpts = { maxDiffPixelRatio: 0.01, style: '#application-action-section .drawer { visibility: hidden !important; }' };
 
 /** 4x4 sprites: the screenshots of the canvas were taken with them */
 const RED_PIXEL = [

@@ -1,9 +1,14 @@
 name: Update visual baselines
 
-# Regenerates the visual test screenshots in the same container that compares
-# them, and uploads proposed baselines for review without writing to the branch.
+# Proposes references in the same container that compares them. No branch writes.
 on:
   workflow_dispatch:
+    inputs:
+      scope:
+        description: References to propose
+        type: choice
+        options: [visual, canvas, all]
+        default: visual
 
 permissions:
   contents: read
@@ -11,19 +16,31 @@ permissions:
 jobs:
   update:
     runs-on: ubuntu-latest
-    # Keep this tag equal to the @playwright/test version.
     container: mcr.microsoft.com/playwright:v1.61.1-noble
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - run: npm ci
       - run: npm run visual -- --update-snapshots
+        if: inputs.scope != 'canvas'
       - name: Check that the new baselines are stable
+        if: inputs.scope != 'canvas'
         run: npm run visual -- --repeat-each=3
-      - run: npm run visual:storyboard
-        if: always()
+      - name: Propose clean canvas references (no overlapping drawer)
+        if: inputs.scope != 'visual'
+        run: npx playwright test --project=integration tests/e2e/playwright/integration/settings/test-preferences-misc/test-preferences-misc.spec.ts tests/e2e/playwright/integration/settings/test-preferences-tile/test-preferences-tile.spec.ts --update-snapshots --workers=2 --retries=0
+      - name: Check that canvas references are stable
+        if: inputs.scope != 'visual'
+        run: npx playwright test --project=integration tests/e2e/playwright/integration/settings/test-preferences-misc/test-preferences-misc.spec.ts tests/e2e/playwright/integration/settings/test-preferences-tile/test-preferences-tile.spec.ts --repeat-each=3 --workers=2 --retries=0
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: inputs.scope != 'visual'
+        with:
+          name: proposed-canvas-baselines
+          path: tests/e2e/playwright/integration/settings/**/snapshots
+      - run: npm run visual:storyboard
+        if: always() && inputs.scope != 'canvas'
+      - uses: actions/upload-artifact@v4
+        if: always() && inputs.scope != 'canvas'
         with:
           name: visual-storyboard
           path: tests/e2e/playwright/tmp-visual-storyboard
@@ -33,6 +50,7 @@ jobs:
           name: visual-diffs
           path: tests/e2e/playwright/tmp
       - uses: actions/upload-artifact@v4
+        if: inputs.scope != 'canvas'
         with:
           name: proposed-visual-baselines
           path: tests/e2e/playwright/visual/**/snapshots

@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import {
   openEditor, waitForEditorReady, setPiskelFromGrid, drawAtPixel,
-  getFrameTiles, assertFrameCount, dragFrame, createPngFile, assertWizardStep, clickWizardNext, clickWizardReplace, assertColorRows,
+  getFrameTiles, assertFrameCount, dragFrame, createPngFile, assertWizardStep, clickWizardNext, assertColorRows,
 } from '../../testutils';
 
 test('Portuguese default, persistent English preference and credits', async ({ page }) => {
@@ -118,10 +118,11 @@ test('file shelf imports a PNG through the existing controller in Portuguese', a
   await assertWizardStep(page, 'image import');
   await expect(page.locator('[name="import-type"][value="single"]')).toBeChecked();
   await page.locator('[name="smooth-resize-checkbox"]').uncheck();
+  page.once('dialog', async dialog => {
+    expect(dialog.message()).toContain('Isso substituirá');
+    await dialog.accept();
+  });
   await clickWizardNext(page);
-  await assertWizardStep(page, 'select mode');
-  page.once('dialog', dialog => dialog.accept());
-  await clickWizardReplace(page);
   await expect(page.locator('#dialog-container-wrapper')).not.toHaveClass(/show/);
   await assertColorRows(page, ['RG','B.']);
 });
