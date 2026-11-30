@@ -35,3 +35,31 @@ As cópias de jQuery 3.7.1 e UI 1.14.2 (custom Sortable) são geradas dos pacote
 fixados no lock. A máscara externa dos frames recorta os avisos e não é rolável;
 a lista interna continua responsável pela rolagem. Licenças/atribuições acompanham
 o produto gerado. Ver phases/00-foundation/REMEDIATION.md.
+
+## Proposta de evolução — ainda não implementada
+
+A implementação das fases 01–11 seguirá os contratos de PLAN.md. Componentes
+adicionais devem entrar como adaptadores do núcleo atual, sem substituí-lo.
+
+| Componente proposto | Entrada/saída | Responsabilidade e limite |
+|---|---|---|
+| Interface/idiomas | Ações do usuário, preferência; eventos atuais | Montar controles, traduzir textos e adaptar layout; não possuir os pixels |
+| Repositório de assets | Manifesto versionado, editável e derivados | IDs, projetos, revisões, transações, migração e backup local |
+| Validador | Documento + perfil; diagnósticos estruturados | Verificar resolução/RGBA/paleta; não corrigir silenciosamente |
+| Gerador procedural | Receita versionada; RGBA | Função determinística, preview isolado e aplicação pelo histórico |
+| Preview voxel | Seis associações de textura + eventos de mudança | Renderização isolada; sem mutação do documento |
+| Fachada de comandos | Comandos versionados/lotes; resultados/erros | Validar e coordenar serviços existentes com undo/rollback |
+| Adaptador de IA | Pedido + revisão; proposta | Opcional, revisão explícita e aplicação pela fachada |
+| Exportador de animação | Frames/ciclos/pivôs; PNG + manifesto | Contrato consumível externamente, sem dependência do layout |
+| Adaptadores remotos | Plano de alterações + destino | Conflito, revisão e resultado auditável; sem publicação implícita |
+| Ponte desktop | Arquivos locais/diálogos | Isolar privilégios nativos e preservar serviços do editor |
+
+Manifesto inicial a definir na Fase 02: schemaVersion, projectId, assetId,
+revisionId, parentRevisionId, nome/categoria, dimensões, referência de paleta,
+status de revisão e referências/hashes do editável e derivados. Receitas,
+associações voxel e ciclos entram em extensões versionadas nas fases próprias.
+Definir invariantes e migrações antes de persistir esses campos em dados reais.
+
+Eventos novos devem informar asset/revisão e tipo de alteração, para descartar
+respostas obsoletas de workers/provedores. Não escolher um framework global ou
+reescrever o sistema de eventos apenas por este planejamento.

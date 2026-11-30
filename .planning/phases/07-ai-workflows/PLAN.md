@@ -1,0 +1,61 @@
+# Fase 07 — Inteligência artificial
+
+Versão alvo: 0.8.0. Planejada; implementação não iniciada e condicionada às fases anteriores.
+Entrada: Fase 06 tecnicamente verificada. Saída: todos os critérios abaixo com evidência real.
+
+## Objetivo e entrega
+
+Oferecer geração artística, comandos de precisão e análise/correção por
+adaptadores opcionais. O resultado é sempre proposta revisável, com aplicação
+explícita e reversível ao documento.
+
+## Incrementos executáveis
+
+07.01. Definir interface de provedor e capacidades; escolher integração disponível por ADR, mantendo editor utilizável sem conexão ou credenciais.
+
+07.02. Gerar proposta artística como referência/camada separada, preservando origem, parâmetros e resolução original; conversão para pixel art é operação explícita.
+
+07.03. Traduzir instruções de precisão em lista de comandos validada da Fase 06, nunca código arbitrário.
+
+07.04. Apresentar antes/depois e diagnóstico de dimensões, paleta e alpha; permitir aceitar, rejeitar ou aplicar parte da proposta com transação coerente.
+
+07.05. Tratar cancelamento, limites, falha de rede, resultado atrasado e mudança de revisão durante geração; registrar o que foi aplicado.
+
+07.06. Preparar adaptadores para Ilustrador/Ateliê quando disponíveis, sem tornar plugins dependência obrigatória do produto.
+
+## Interfaces existentes a reaproveitar
+
+- `src/js/service/HistoryService.ts`
+- `src/js/Events.ts`
+
+Os contratos adicionais descritos no plano são propostas, não módulos já implementados.
+
+## Critérios observáveis
+
+- **F07-01 — Proposta revisável:** Instrução de teste gera proposta sem tocar no documento; rejeitar/cancelar mantém o original e aceitar aplica mudança visível e verificável.
+- **F07-02 — Precisão e rollback:** Comandos gerados respeitam esquema, dimensões, paleta e permissões; aceitar um lote permite desfazer/refazer toda a alteração.
+- **F07-03 — Concorrência e falha:** Resposta para revisão antiga não sobrescreve edição recente; falta de rede/provedor/credencial informa erro e preserva editor local.
+- **F07-04 — Origem e integração real:** Proposta aplicada registra origem, parâmetros e revisão de destino. Além de testes com adaptador simulado, pelo menos um provedor real é validado com uso autorizado e evidência sem segredos.
+
+## Verificação
+
+Casos determinísticos com adaptador simulado para aceitação/rejeição,
+cancelamento, respostas malformadas e revisão divergente. Um ensaio real valida
+a integração; avaliar resultado por regras/ações observáveis, sem exigir que um
+modelo artístico produza sempre os mesmos pixels.
+
+Disponibilidade, custo e termos de provedores podem mudar. Escolher e
+verificar na entrada da fase; não colocar chaves em bundle ou armazenamento
+persistente inseguro e não enviar assets a serviços sem ação consciente do usuário.
+
+## Fora do escopo
+
+Sem publicação autônoma no jogo, treinamento próprio, garantia de autoria
+jurídica ou dependência obrigatória de modelo específico.
+
+## Evidência e retomada
+
+Antes de marcar a fase concluída, criar VERIFICATION.md nesta pasta com commit,
+ambiente, critério, comando/cenário, resultado, evidência e pendências. Registrar
+falhas e correções; revisão visual e publicação não são inferidas de CI verde.
+Após cada incremento, atualizar STATE.md com a próxima ação concreta.

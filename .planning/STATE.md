@@ -3,7 +3,9 @@
 Fase 00: remediação técnica e substituição autorizada dos ícones herdados por
 geometria original v01 verificadas. CI final concluída com sucesso. Fechamento técnico em
 phases/00-foundation/CLOSURE.md.
-Fase 01 não iniciada. Release v0.1.0 não aprovado e não publicado.
+Plano completo das fases 01–11 detalhado a pedido do usuário.
+Fase 01 planejada; implementação não iniciada. Release v0.1.0 não aprovado e não publicado.
+Ver PLAN.md, ROADMAP.md, REQUIREMENTS.md, TRACEABILITY.md e VALIDATION.md.
 
 ## Histórico preservado
 
@@ -56,4 +58,16 @@ Ver phases/00-foundation/ORIGINAL-ICONS.md e evidence/original-icons/.
   PNGs e fonte permaneceram idênticos. Evidência da falha preservada.
 
 Ícones v01 disponíveis para revisão visual do usuário; nenhuma aprovação
-artística ou de release foi presumida. Não avançar à Fase 01 sem nova instrução.
+artística ou de release foi presumida.
+
+## Continuidade autorizada
+
+O usuário autorizou avançar no plano completo após o fechamento técnico da Fase 00.
+Foram registrados 11 planos de execução e 46 requisitos F01–F11, com dependências,
+interfaces reais a reaproveitar, critérios observáveis, riscos e evidências exigidas.
+Não houve alteração de código, schema, dependência ou configuração de publicação.
+
+Próxima ação: incremento 01.01 de phases/01-identity-interface/PLAN.md, mapear
+controles existentes e seus destinos, seguido de layout/identidade e adaptação da
+linha do tempo. As demais fases continuam planejadas, sem implementação.
+A autorização deste turno foi de planejamento; não há release ou arte aprovados.

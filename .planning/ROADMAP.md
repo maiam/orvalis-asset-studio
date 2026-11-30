@@ -1,4 +1,4 @@
-# Roadmap aprovado
+# Roadmap — plano completo
 
 | Fase | Versão | Entrega |
 |---|---|---|
@@ -15,4 +15,23 @@
 |10|0.11.0|Desktop|
 |11|1.0.0|Estabilização|
 
-Nenhuma fase posterior começa antes da verificação da anterior.
+Nenhuma fase posterior começa antes da verificação técnica da anterior.
+Versões são alvos; não indicam releases publicados. Fase 00 verificada, Fase 01
+planejada e implementação das demais fases ainda não iniciada.
+
+## Planos de execução
+
+- [Plano completo](PLAN.md)
+- [Requisitos](REQUIREMENTS.md) e [rastreabilidade](TRACEABILITY.md)
+- [Estratégia de verificação](VALIDATION.md)
+- [01-identity-interface](phases/01-identity-interface/PLAN.md)
+- [02-asset-library](phases/02-asset-library/PLAN.md)
+- [03-precision-editor](phases/03-precision-editor/PLAN.md)
+- [04-procedural-engine](phases/04-procedural-engine/PLAN.md)
+- [05-voxel-preview](phases/05-voxel-preview/PLAN.md)
+- [06-command-api](phases/06-command-api/PLAN.md)
+- [07-ai-workflows](phases/07-ai-workflows/PLAN.md)
+- [08-characters-animation](phases/08-characters-animation/PLAN.md)
+- [09-storage-integrations](phases/09-storage-integrations/PLAN.md)
+- [10-desktop-app](phases/10-desktop-app/PLAN.md)
+- [11-stabilization-release](phases/11-stabilization-release/PLAN.md)

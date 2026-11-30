@@ -39,7 +39,7 @@ LICENSE permanece intacta; README tem aviso adicional do fork e mantém o conte�
 upstream. Repositório público, main e ancestralidade foram reconferidos no fechamento.
 Não houve force push, publicação de pacote, criação de tag ou release.
 
-Fase 01 permanece não iniciada. A conversa original “Análise do Piskel”
+A implementação da Fase 01 permanece não iniciada. A conversa original “Análise do Piskel”
 (6b0ca3fa-f94c-83e9-a81f-6a991ea7d429, mensagem de planejamento
 298f8cf4-4197-47ff-82c3-4570de2851e6) foi recuperada no fechamento. Ela propõe
 identidade e interface com biblioteca lateral, ferramentas, canvas central,
@@ -51,3 +51,8 @@ O roadmap resumido do repo registra apenas “Interface”. A próxima ação, a
 confirmar a mudança de escopo solicitada nesta conversa, é desdobrar o conceito
 original em requisitos observáveis e um plano executável, antes da implementação.
 Não houve criação de tag ou aprovação de release para encerrar este registro.
+
+
+Atualização de continuidade: o usuário autorizou o plano completo; o conceito foi
+desdobrado em [PLAN.md](../../PLAN.md), planos por fase e requisitos rastreáveis.
+O planejamento da Fase 01 está pronto; a implementação permanece não iniciada.

@@ -1,0 +1,10 @@
+{
+  "result": "PASS",
+  "phasePlans": 11,
+  "detailedRequirements": 46,
+  "localMarkdownLinksChecked": 33,
+  "existingSourceReferencesChecked": 57,
+  "scope": "planning documents only; runtime tests not rerun",
+  "implementationStatus": "not started for phases 01–11",
+  "publication": "no tags, packages or releases authorized by this plan"
+}

@@ -42,3 +42,12 @@
 - ADR-020: diferenças intencionais dos ícones exigem revisão explícita dos mapas
   de pixels e referências no mesmo container da CI. Foram revisadas 90 imagens
   (42 alteradas nos ícones, 48 idênticas), sem afrouxar tolerância ou retries.
+
+- ADR-021: expandir o roteiro original em 11 planos executáveis e requisitos
+  rastreáveis; manter sequência por verificação técnica. Alvos de versão não
+  equivalem a publicação e o plano não declara funcionalidades implementadas.
+- ADR-022: preservar o documento Piskel; biblioteca e extensões usam metadados
+  versionados, migrações testadas e backups portáteis. Preview não altera pixels.
+- ADR-023: recortar a Fase 08 inicial em ciclos, partes/rig 2D e UV de cubo;
+  malhas/skinning 3D completos exigem novo escopo. Escolhas de renderizador,
+  provedor IA e shell desktop ficam para ADRs com provas técnicas das fases próprias.
