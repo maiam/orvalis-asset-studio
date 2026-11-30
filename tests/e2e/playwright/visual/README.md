@@ -12,6 +12,10 @@ behaves.
 | `npm run visual:local` | Compare with `tmp-visual-local/`, to write tests on any machine. Add `-- --update-snapshots` to create that folder. |
 | `npm run visual:storyboard` | Build a page with all the committed screenshots, in `tmp-visual-storyboard/index.html`. Add `-- tests/e2e/playwright/tmp-visual-local` to show your local ones instead. |
 
+Visual captures use Chromium software rendering (`--disable-gpu`) to keep CSS
+gradients deterministic. This affects reference capture only; product and
+integration rendering remain unchanged.
+
 Committed baselines come only from the **Update visual baselines** GitHub
 workflow, which runs in the same container as the `visual` CI job. Run it on a
 branch after an intended visual change. Screenshots from another machine won't
@@ -38,3 +42,11 @@ match, because fonts differ.
 | Dead code such as `.gif-upload-status` | No user can reach it |
 | Bugs from `docs/known-issues.md` | A baseline shouldn't lock in a bug |
 | Tool column below about 580px of height | It clips the color swatches, so the picker can't be opened |
+
+
+The manual workflow accepts `scope`: `visual` (default), `canvas`, or `all`.
+Canvas mode proposes the integration settings screenshots without the drawer
+covering their edge, using `integration/settings/canvas-snapshot.css` as
+`stylePath`. The full drawer is still verified by the visual project. Every
+proposal is an artifact for review; the workflow has no permission to commit,
+push or publish. Do not accept references only because regeneration succeeded.

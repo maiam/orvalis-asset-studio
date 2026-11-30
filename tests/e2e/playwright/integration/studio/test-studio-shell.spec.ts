@@ -71,6 +71,10 @@ for (const size of [{width:1280,height:720},{width:1920,height:1080},{width:800,
     await setPiskelFromGrid(page, [['T','T'],['T','T']]);
     await page.locator('[data-tool-id="tool-pen"]').click();
     await drawAtPixel(page, 0, 0);
+    // Short windows must expose the color controls by scrolling the tool strip.
+    await page.locator('.palette-wrapper .sp-replacer').first().click();
+    await expect(page.locator('.sp-container:not(.sp-hidden)')).toBeInViewport({ ratio: 1 });
+    await page.locator('.studio-brand').click();
     await page.locator('[data-setting="save"]').focus();
     await page.keyboard.press('Enter');
     await page.locator('[data-test-id="save-file-download-button"]').scrollIntoViewIfNeeded();
