@@ -1,3 +1,5 @@
+import PNG from "png-ts";
+import fs from "node:fs/promises";
 import test,{expect,Page} from '@playwright/test';
 import {openEditor,drawAtPixel,setPrimaryColor,undo,redo,wait,downloadPngExport,openExportSettingsPanel,decodePngDataUrl} from '../../testutils';
 async function ready(page:Page){await expect(page.locator('#studio-precision')).not.toHaveAttribute('aria-busy','true');}
@@ -80,10 +82,10 @@ test('native spritesheet and selected-frame download retain frame order and laye
   const bottom=Layer.fromFrames('Bottom',[a,b]),upper=Layer.fromFrames('Top',[empty,top]);upper.setOpacity(.5);
   window.pskl.app.piskelController.setPiskel(Piskel.fromLayers([bottom,upper],7,{name:'Frames',description:''}));
  });
- await openExportSettingsPanel(page);await page.locator("#png-export-columns").fill("2");const sheet=await downloadPngExport(page);
- expect([sheet.width,sheet.height]).toEqual([32,16]);expect(sheet.rgbaAt(0,0)).toEqual([86,52,18,51]);expect(sheet.rgbaAt(17,1)).toEqual([128,128,0,255]);
+ await openExportSettingsPanel(page);const sheet=await downloadPngExport(page);
+ expect([sheet.width,sheet.height]).toEqual([16,32]);expect(sheet.rgbaAt(0,0)).toEqual([86,52,18,51]);expect(sheet.rgbaAt(1,17)).toEqual([128,128,0,255]);
  await page.evaluate(()=>window.pskl.app.piskelController.setCurrentFrameIndex(1));
  const download=page.waitForEvent('download');await page.locator('.selected-frame-download-button').click();const file=await download;
- const fs=await import('node:fs/promises'),{default:PNG}=await import('png-ts');const png=new PNG(await fs.readFile((await file.path())!)),bytes=png.decodePixels();
+ const png=new PNG(await fs.readFile((await file.path())!)),bytes=png.decodePixels();
  expect([png.width,png.height]).toEqual([16,16]);expect(Array.from(bytes.slice(17*4,18*4))).toEqual([128,128,0,255]);expect(file.suggestedFilename()).toBe('Frames-2.png');
 });

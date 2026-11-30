@@ -27,6 +27,12 @@ projeto separado para manter ambos. Os dados pertencem à origem deste navegador
 o backup portátil permite movê-los. Salvamentos antigos e exportação `.piskel`
 continuam disponíveis pelos controles existentes.
 
+O **Editor de precisão** permite definir resolução 16/32/64/128/256, paleta RGBA
+e transparência por projeto, validar o desenho sem alterá-lo e aplicar escala
+sem interpolação com desfazer/refazer. Expõe os eixos do lápis espelhado, grade e
+repetição 3×3. O download PNG em escala nativa preserva amostras RGBA, inclusive
+alpha parcial. Consulte o [guia de uso](.planning/phases/03-precision-editor/USAGE.md).
+
 O [estado GSD](.planning/STATE.md) registra o que foi verificado e os próximos
 passos. As demais entregas futuras estão nos planos das fases seguintes. Nenhuma versão de lançamento foi aprovada ou publicada.
 A licença e os créditos originais são preservados; ícones e rampas da interface

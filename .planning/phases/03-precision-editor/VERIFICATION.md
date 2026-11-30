@@ -42,3 +42,15 @@ Capturas locais não são referências da CI.
 
 Pendente: instalação limpa/build na CI, revisão visual
 no container fixado, PR e CI completa Linux/macOS/visual. Fase 04 não iniciada.
+
+## Evidência adicional
+
+- Checkout limpo separado `/tmp/orvalis-phase03-clean-20261130`, commit 022c7c01,
+  Node 22.22.2/macOS arm64: `npm ci` PASS (163 pacotes; audit 0) e `npm run build`
+  PASS, incluindo gates de UI original. Nenhuma dependência/lockfile alterado.
+- Spritesheet nativo de dois frames e frame selecionado: PASS (15,3 s incluindo
+  build), RGBA com alpha parcial e composição de camada 50% verificados.
+  Tentativas anteriores corrigiram apenas o teste: orientação automática vertical,
+  campo de coluna antes de abrir aba PNG e importação CommonJS do decoder.
+- Proposta visual do código 022c7c01 em execução:
+  https://github.com/maiam/orvalis-asset-studio/actions/runs/46496034301
