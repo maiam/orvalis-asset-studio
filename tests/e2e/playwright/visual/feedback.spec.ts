@@ -21,6 +21,7 @@ import {
   saveInBrowser,
   selectExportTab,
   testId,
+  waitForCanvasRelayout,
 } from "../testutils";
 
 const notification = (page: Page) => page.locator("#user-message");
@@ -98,6 +99,10 @@ test.describe("Progress bar", () => {
 test.describe("Tooltips", () => {
   test.beforeEach(async ({ page }) => {
     await openEditor(page);
+    // Bootstrap anchors hints once, on hover. Wait for fonts and the editor's
+    // debounced initial relayout before measuring that anchor and its backdrop.
+    await page.evaluate(() => document.fonts.ready.then(() => undefined));
+    await waitForCanvasRelayout(page);
   });
 
   test(
