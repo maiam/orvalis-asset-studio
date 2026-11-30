@@ -107,3 +107,9 @@ Próxima ação do roteiro: incremento 03.01 de phases/03-precision-editor/PLAN.
 Fases 03–11 continuam planejadas, sem implementação. Não há arte, tag, pacote ou
 release aprovado/publicado. Aprovação local de asset é estado da revisão, não
 aprovação de lançamento do produto.
+
+## Fluxo de entrega atualizado
+
+Usuário autorizou branch → PR para main → mesclagem após CI. Ver DELIVERY.md e
+AGENTS.md. As fases 00–02 mantêm sua integração histórica; a alteração de fluxo é
+uma nova entrega por PR. Fase 03 continua não iniciada. Não há release publicado.

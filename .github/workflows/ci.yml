@@ -45,8 +45,8 @@ jobs:
       - run: npm run build
 
   e2e:
-    # Keep the check name independent of the pinned runner version: the master
-    # ruleset requires "e2e (ubuntu-latest)" and "e2e (macos-latest)".
+    # Keep these names stable: main protection requires these two checks,
+    # plus lint and visual.
     name: e2e (${{ startsWith(matrix.os, 'ubuntu') && 'ubuntu-latest' || 'macos-latest' }})
     needs: lint
     runs-on: ${{ matrix.os }}

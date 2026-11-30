@@ -81,3 +81,9 @@
 - ADR-030: PNG/canvas pode arredondar RGB de alpha baixo. Revisões guardam .piskel
   compatível, PNG derivado e complemento de bytes RGBA exatos, com hash SHA-256.
   Reabrir restaura bytes no modelo existente; não substituir Piskel/Layer/Frame.
+
+- ADR-031 (2026-11-30): a pedido do usuário, novas entregas usam branch e PR para
+  main, mescladas após lint, e2e Linux, e2e macOS e visual passarem. Proteção exige
+  PR e checks atualizados também para administradores. Sem force push, exclusão
+  de main ou bypass; auto-merge com merge commit preserva o histórico. Não se
+  presume autorização para novas fases, aprovação artística ou publicação.
