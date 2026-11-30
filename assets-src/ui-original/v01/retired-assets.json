@@ -1,0 +1,334 @@
+{
+  "baseline": "ebdf3f7b934f253760c723a4454cc0e0b2652bde",
+  "note": "Originals remain available in Git history; legacy font reference files are outside the product build.",
+  "assets": [
+    {
+      "path": "src/img/icons/common/common-backup-white.png",
+      "sha256": "08774fbee494be14b027e6c30ea6b55b3470a9f7d01156083458db30d6354910"
+    },
+    {
+      "path": "src/img/icons/common/common-backup-white@2x.png",
+      "sha256": "a546fa5c658c4056344ce7110cd0f92682a9cec6df96108d1a7c372ffdd2b13c"
+    },
+    {
+      "path": "src/img/icons/common/common-keyboard-gold.png",
+      "sha256": "6da46b763a6945b4a61f5e2d978c1f2e2d8f64ed57c5c7661e99f5eff4565c7c"
+    },
+    {
+      "path": "src/img/icons/common/common-keyboard-gold@2x.png",
+      "sha256": "37b22b0018c9e9e3e6767b6074863a5d883354292e5eb5141db4bcde31fa4672"
+    },
+    {
+      "path": "src/img/icons/common/common-swapcolors-arrow-grey.png",
+      "sha256": "6be095068c44833140db0739ab06a55711dcb5e013ea1c5a442fc9931eb8736f"
+    },
+    {
+      "path": "src/img/icons/common/common-swapcolors-arrow-grey@2x.png",
+      "sha256": "89b99d34cc717958018100c1fa6f8e6db8fe2043ae82b680093ef47d6978a276"
+    },
+    {
+      "path": "src/img/icons/common/common-warning-red.png",
+      "sha256": "3a3f4b8db38159ec96ad18faa605df3b86c67a13c3967e7757804deba7afde87"
+    },
+    {
+      "path": "src/img/icons/common/common-warning-red@2x.png",
+      "sha256": "f805788dce56a01a212278c93cae8b5d6923e787f0bf0ed7498ccab8019ad0dc"
+    },
+    {
+      "path": "src/img/icons/frame/frame-dragndrop-white.png",
+      "sha256": "38e45ac3e476632615c8ebc19d5b9f2555f02abdda69fa55cc6faa749347e3a6"
+    },
+    {
+      "path": "src/img/icons/frame/frame-dragndrop-white@2x.png",
+      "sha256": "5f5641e616e40bb520307e5f683bf4c858f65184e6c4153a4f4c9504cdd07a49"
+    },
+    {
+      "path": "src/img/icons/frame/frame-duplicate-white.png",
+      "sha256": "a3fd07fbba5a3ffc9f6bb25739f741d795d0d3c391dea42fdb1b2f0e1f9f1e85"
+    },
+    {
+      "path": "src/img/icons/frame/frame-duplicate-white@2x.png",
+      "sha256": "f97af0f409a1325bff9f7dc7c5569f33d132509c3aac07f0258faf04bed6a5cb"
+    },
+    {
+      "path": "src/img/icons/frame/frame-plus-white.png",
+      "sha256": "e5122e02e9dd39c6d1c6321d07cb7fe1387f3611ae0bd9296d2f11641e13c97e"
+    },
+    {
+      "path": "src/img/icons/frame/frame-plus-white@2x.png",
+      "sha256": "7fb41205df6d050e800f4406c382e7e7c17198d3d9c0f54ed840bb8f91b62dd5"
+    },
+    {
+      "path": "src/img/icons/frame/frame-recyclebin-white.png",
+      "sha256": "eb9e76ecf29952f8be8bf8a964eeb013480e7fff2fbd5aba62819563926d9c91"
+    },
+    {
+      "path": "src/img/icons/frame/frame-recyclebin-white@2x.png",
+      "sha256": "5c840f08325b3356d1b7ed0a1765d0fc706f1e0d7c78a475d056911cfb302f35"
+    },
+    {
+      "path": "src/img/icons/minimap/minimap-grid-gold.png",
+      "sha256": "8ae1a439021ef9ab035e2d74413f62d5a56b31d8b52ff54b88c66df1095d285b"
+    },
+    {
+      "path": "src/img/icons/minimap/minimap-grid-gold@2x.png",
+      "sha256": "dd52ae5812e448286d1781892ac8ae5c1013c366b0f7c6a2468cef1cbcbfcd16"
+    },
+    {
+      "path": "src/img/icons/minimap/minimap-grid-white.png",
+      "sha256": "9ad956f161eb088029c01462f84a1692084ad4cc9166a540d2eb2a27397cc97d"
+    },
+    {
+      "path": "src/img/icons/minimap/minimap-grid-white@2x.png",
+      "sha256": "63f0da02908daf5de601807a340460ae4837b550a6ebd1d042551dd5325d2830"
+    },
+    {
+      "path": "src/img/icons/minimap/minimap-popup-preview-arrow-gold.png",
+      "sha256": "8b3a9d3016052dcdc298ebaa9da09e2dc55fafc342492d496b2aa62718da3c88"
+    },
+    {
+      "path": "src/img/icons/minimap/minimap-popup-preview-arrow-gold@2x.png",
+      "sha256": "f0245fe45345b96161114a46f2e38bd9d91f630af4a05d378fab68fdd8837499"
+    },
+    {
+      "path": "src/img/icons/minimap/minimap-popup-preview-arrow-white.png",
+      "sha256": "8b8d98f77b49e4577e7d11a0ac115f49695142eb5056e6a5a17f8fa7321333e7"
+    },
+    {
+      "path": "src/img/icons/minimap/minimap-popup-preview-arrow-white@2x.png",
+      "sha256": "97ed2dca1d2ae58652bc072fdc8fb2818cbd4edb2887bb33db79cb15305b612e"
+    },
+    {
+      "path": "src/img/icons/settings/settings-export-white.png",
+      "sha256": "d851d5db87db4351009eec8dc7c4998cbcb11eb1535d98e7c60a6aecda890d86"
+    },
+    {
+      "path": "src/img/icons/settings/settings-export-white@2x.png",
+      "sha256": "ad554ece68772a31883e3daec550fd80b69c79c908e7047edac6c9bffc051b30"
+    },
+    {
+      "path": "src/img/icons/settings/settings-gear-white.png",
+      "sha256": "4499a6186a5ad292374b04d7e9b524fbc8d8b0fcf9a273708b3f60ceb5b7f5c3"
+    },
+    {
+      "path": "src/img/icons/settings/settings-gear-white@2x.png",
+      "sha256": "bae0cdc34b8f129525600b210d798032dda195e3c53b0b6c6bcc4e762f311e82"
+    },
+    {
+      "path": "src/img/icons/settings/settings-open-folder-white.png",
+      "sha256": "e01a337d10a710466d097a12ce33e1dc395766845134234ae07a2d48d0934c87"
+    },
+    {
+      "path": "src/img/icons/settings/settings-open-folder-white@2x.png",
+      "sha256": "ce953bbd501a3ef8415dc056434795d49e9a36cffc92fd90f38ea91a86cea939"
+    },
+    {
+      "path": "src/img/icons/settings/settings-resize-white.png",
+      "sha256": "d56be24db18be2a865547be785eff022b8522bd67fa4daf7bf09ccf26bc3dccf"
+    },
+    {
+      "path": "src/img/icons/settings/settings-resize-white@2x.png",
+      "sha256": "766aa8bc3b423bf59df6cf84374e20426c9bef5615912263a8d88c7c75ad2e28"
+    },
+    {
+      "path": "src/img/icons/settings/settings-save-white.png",
+      "sha256": "46e1ba3da97ac9d15437b76acf231b023688b59c8e636bae807a6478d7548b58"
+    },
+    {
+      "path": "src/img/icons/settings/settings-save-white@2x.png",
+      "sha256": "dbc07c4cc3f0bce4e3e1ea8bd30e1072d97fa5cd6e14957305afeeb97e341a53"
+    },
+    {
+      "path": "src/img/icons/tools/tool-circle.png",
+      "sha256": "bc4a8dd6720a0a6f2a905f319ac19f8d98530349956661b08f657135d41656d0"
+    },
+    {
+      "path": "src/img/icons/tools/tool-circle@2x.png",
+      "sha256": "f33562373f11807033b4f6857db4e3f3fa04e499afd0e7375723b08d31c95fd6"
+    },
+    {
+      "path": "src/img/icons/tools/tool-colorpicker.png",
+      "sha256": "4bf8ead2b7a765fd6de64f2b977fb1ee740cdfe7b84e7783751dde106a4a15bf"
+    },
+    {
+      "path": "src/img/icons/tools/tool-colorpicker@2x.png",
+      "sha256": "124f146ccebfbc17a91af3756fc8ba09d858af31d1921f0d58d27072a1568ecb"
+    },
+    {
+      "path": "src/img/icons/tools/tool-colorswap.png",
+      "sha256": "3243c33c161537f00f679cfa121494c540c99b5c15b52871152113e531673b2e"
+    },
+    {
+      "path": "src/img/icons/tools/tool-colorswap@2x.png",
+      "sha256": "64c830dbad6be42512abe5bc9195318e4d1141a0fe0cbf334906757f7945e931"
+    },
+    {
+      "path": "src/img/icons/tools/tool-dithering.png",
+      "sha256": "d12246496c912c30915a914c936a3b721e6d746c3c0c1bfecd3c3dd1039e0786"
+    },
+    {
+      "path": "src/img/icons/tools/tool-dithering@2x.png",
+      "sha256": "6689f6f75fbdac4f065437a609f6bb8cacf270ffcbb5dd1813d3a8d13ba53622"
+    },
+    {
+      "path": "src/img/icons/tools/tool-eraser.png",
+      "sha256": "4efba12aa7f4e5bb0687fa647f9fce78f762d32fa315a5840df1332d2590d7fc"
+    },
+    {
+      "path": "src/img/icons/tools/tool-eraser@2x.png",
+      "sha256": "56e82f7c9743577312af47ac3667046a8ac2d56b328ff69bc204136cc698f73d"
+    },
+    {
+      "path": "src/img/icons/tools/tool-lasso-select.png",
+      "sha256": "9660999007dd1a9142ad8790c058dfd69a4d84646d28fd256e9e853c0bffdcbf"
+    },
+    {
+      "path": "src/img/icons/tools/tool-lasso-select@2x.png",
+      "sha256": "9cd21da8cc78050d7f59b13e659c7d7c016ad222dea8d7b35afc7263432dfc2f"
+    },
+    {
+      "path": "src/img/icons/tools/tool-lighten.png",
+      "sha256": "f5dfb2866b0e2a579afe55b78c8f42ff07d0236343407d4546e55e694fe79a14"
+    },
+    {
+      "path": "src/img/icons/tools/tool-lighten@2x.png",
+      "sha256": "e795cb22c513fe96e21ef2041bde4aa454e0e503e4afa4c9895765dc440e4693"
+    },
+    {
+      "path": "src/img/icons/tools/tool-move.png",
+      "sha256": "267eb2e5c36186031285c7c36405f4d530d80a5a8f2c85c95640b556f01afabf"
+    },
+    {
+      "path": "src/img/icons/tools/tool-move@2x.png",
+      "sha256": "6094cf04ee84e282612e5c7b4747901ed677305beb00e5e12e0d8941cc349f10"
+    },
+    {
+      "path": "src/img/icons/tools/tool-paint-bucket.png",
+      "sha256": "cf731d42d44539025c39d71738152d452595003bfd102032f6273a186668dbeb"
+    },
+    {
+      "path": "src/img/icons/tools/tool-paint-bucket@2x.png",
+      "sha256": "5e8d8c1ed59cdfad9bdf3e38385767ca38778e8ebd85f481c3d841d1fd0bf540"
+    },
+    {
+      "path": "src/img/icons/tools/tool-pen.png",
+      "sha256": "97014f9f204ecc807797297731b15601d9441d1722ff954727323a53be23af28"
+    },
+    {
+      "path": "src/img/icons/tools/tool-pen@2x.png",
+      "sha256": "64223773c9808b9603c6c6212899b926416254052a77d2d8a70762749d912a09"
+    },
+    {
+      "path": "src/img/icons/tools/tool-rectangle-select.png",
+      "sha256": "b685778e8d8950aff7fbe925df05fc8d0e9f07bfed85bc9d69e1a51b11544eea"
+    },
+    {
+      "path": "src/img/icons/tools/tool-rectangle-select@2x.png",
+      "sha256": "2323dff45eaa140cbed6232e228f0c1c65600a7054a7b957f1d8287914af6cef"
+    },
+    {
+      "path": "src/img/icons/tools/tool-rectangle.png",
+      "sha256": "26b00dfb89e6871c556d50115446f15b3e1ccc8c3d821f35f3fd8794e72d59d6"
+    },
+    {
+      "path": "src/img/icons/tools/tool-rectangle@2x.png",
+      "sha256": "e77cba79dd37e721e511fc6b462ccbbe2d6ee991500c216d6c6d2920c5a6c169"
+    },
+    {
+      "path": "src/img/icons/tools/tool-shape-select.png",
+      "sha256": "efaf187736421080a7ad5ff7764c4716ad55b462bb0445405970ee01e80125df"
+    },
+    {
+      "path": "src/img/icons/tools/tool-shape-select@2x.png",
+      "sha256": "61a5b86841ea2e48b1e2915a2fe83db85d880ad00b3a6ed5fde7a8d7bc693333"
+    },
+    {
+      "path": "src/img/icons/tools/tool-stroke.png",
+      "sha256": "562df7fd4477835c9f66429cff79d62c87115277a24aee20ae58ec6a0feee00d"
+    },
+    {
+      "path": "src/img/icons/tools/tool-stroke@2x.png",
+      "sha256": "626ac5a09516c669e0022d2ff2212db1ce677d33635698adfb2dcec3d238b299"
+    },
+    {
+      "path": "src/img/icons/tools/tool-vertical-mirror-pen.png",
+      "sha256": "8827aa9770e5ad13f81d9fab5edbf60c553b176a9fb80a8cbd8c631fbac2b96f"
+    },
+    {
+      "path": "src/img/icons/tools/tool-vertical-mirror-pen@2x.png",
+      "sha256": "6a44be2dbb81a7d78ae4bf016a1afe5ab859171946d0792821375a1377a4e80c"
+    },
+    {
+      "path": "src/img/icons/transform/tool-center.png",
+      "sha256": "e858c69c17c4e20067d6e3867ccae13d5798cc17cb22c0c845c6b6783e473a38"
+    },
+    {
+      "path": "src/img/icons/transform/tool-center@2x.png",
+      "sha256": "fe2daf87003f8280a51034debba674dc6f0fdeba3811bd66ac2afea2e6db352f"
+    },
+    {
+      "path": "src/img/icons/transform/tool-clone.png",
+      "sha256": "21fda61d69789b7588f5c76dfff69a2b9258e3ebb9bfcdabeab2fddb1655e9aa"
+    },
+    {
+      "path": "src/img/icons/transform/tool-clone@2x.png",
+      "sha256": "40bfcd03096a247ef6ae587a32c24684dcdf92a9501c985e9f9d757af69c5847"
+    },
+    {
+      "path": "src/img/icons/transform/tool-crop.png",
+      "sha256": "4607e4321b8361a9d54715a761790b682cf022c47287a58d16179d51b50af373"
+    },
+    {
+      "path": "src/img/icons/transform/tool-crop@2x.png",
+      "sha256": "d8d412a4c1252d5563c1c10b7b8ba06b1574006caeb5a4365189cfd704dbbecb"
+    },
+    {
+      "path": "src/img/icons/transform/tool-flip.png",
+      "sha256": "a090274656f3f01c514cb4168a6550d376f644b25e7c15c47b6aa7df0a19a2b0"
+    },
+    {
+      "path": "src/img/icons/transform/tool-flip@2x.png",
+      "sha256": "4f08828f86121462281b7d7467a62af40d4a905853374db319378c09b97c6b95"
+    },
+    {
+      "path": "src/img/icons/transform/tool-rotate.png",
+      "sha256": "cb2dadc9b8fc8f0c8e44031a9e665099ab3507752c2d09a8d951041abb1de4b6"
+    },
+    {
+      "path": "src/img/icons/transform/tool-rotate@2x.png",
+      "sha256": "67ffdd8d59265be36cdb0337bad3fc70340d8a0e7ba5d218ed1cb5ab0dfcdf52"
+    },
+    {
+      "path": "src/css/fonts/icomoon.ttf",
+      "sha256": "72bf869c447e4fb49f3de89a23ec7ad4c8522c9c7a6b01c1d282762cde18cf29"
+    },
+    {
+      "path": "src/css/fonts/piskel.woff",
+      "sha256": "0dcf9dbc778d42e514c07a83e42ff73800c25979337e751835ad237e8673900a"
+    },
+    {
+      "path": "src/css/fonts/icomoon.woff",
+      "sha256": "bf622f7c36a89d9fd8b873d5bcfebe1b7ab199ed313395d7642b2c131a8b80d0"
+    },
+    {
+      "path": "src/css/fonts/icomoon.eot",
+      "sha256": "0935e10540bba53d0b2c676587c64c4ff5d4e9da39edb87bcfb0f3df8dbbf563"
+    },
+    {
+      "path": "src/css/fonts/piskel.svg",
+      "sha256": "0d6970f9f374990970e54f0aed464bd3353d0d3f45aa4345726606baa95c9a73"
+    },
+    {
+      "path": "src/css/fonts/piskel.eot",
+      "sha256": "f463694b024c8b91b179c88b194573a1f8b27e824a655868d4d7b6d6ac980042"
+    },
+    {
+      "path": "src/css/fonts/icomoon.svg",
+      "sha256": "aa673505c0011c1097faa57a738614eebe359bf0f1885a256e7ad2ffeaad1491"
+    },
+    {
+      "path": "src/css/fonts/piskel.ttf",
+      "sha256": "75c612c89296badb8a3f579fdd7ad7af805dd6b4f029d124b334cd22cb4af3f8"
+    }
+  ]
+}

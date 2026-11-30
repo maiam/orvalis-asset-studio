@@ -1,18 +1,15 @@
 @font-face {
-  font-family: "piskel";
-  src: url("fonts/icomoon.eot?-3olv93");
+  font-family: "orvalis-ui";
   src:
-    url("fonts/icomoon.eot?#iefix-3olv93") format("embedded-opentype"),
-    url("fonts/icomoon.woff?-3olv93") format("woff"),
-    url("fonts/icomoon.ttf?-3olv93") format("truetype"),
-    url("fonts/icomoon.svg?-3olv93#icomoon") format("svg");
+    url("fonts/orvalis-ui.woff") format("woff"),
+    url("fonts/orvalis-ui.ttf") format("truetype");
   font-weight: normal;
   font-style: normal;
 }
 
 [class^="piskel-icon-"],
 [class*=" piskel-icon-"] {
-  font-family: "piskel";
+  font-family: "orvalis-ui";
   speak: none;
   font-style: normal;
   font-weight: normal;

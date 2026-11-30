@@ -1,6 +1,6 @@
 # Third-party attribution audit
 
-Piskel copyright 2017 Julian Descottes, Apache-2.0 (LICENSE and README.md preserved).
+Piskel copyright 2017 Julian Descottes, Apache-2.0 (LICENSE preserved; original README content retained below a fork notice).
 This inventory does not replace original license texts or constitute release approval.
 
 | Component | Evidence in imported source | Status |
@@ -14,7 +14,7 @@ This inventory does not replace original license texts or constitute release app
 | gif.js and gif.worker.js | src/js/lib/gif/, upstream README credits | MIT text recovered from gif.js v0.1.6 README; see licenses/gif.js-MIT.txt and embedded notices |
 | Modified SuperGif/libgif | src/js/lib/gif/libgif.js, upstream README credits | MIT text recovered from upstream commit 8f57a8d (2011); see licenses/libgif-MIT.txt |
 | canvas-toBlob | upstream README credits | Not present in current src; historical README credit preserved |
-| Noun Project icons | misc/icons/noun-project/*/license.txt and README | Attribution required; preserved below |
+| Legacy Noun Project icons | misc/icons/noun-project/*/license.txt and README | Historical references only; replaced in product |
 
 - Sheep by Unrecognized MJ from The Noun Project.
 - Undo by Kyle Levi Fox from The Noun Project.
@@ -27,7 +27,7 @@ and [Sheep #8389 by Unrecognized MJ](https://thenounproject.com/icon/sheep-8389/
 [Current Noun Project creator terms](https://thenounproject.com/legal/creator-terms/icons/)
 identify the attribution option as CC BY 3.0. This does not by itself prove the
 historical version of each downloaded grant. The Folder by Simple Icons asset
-still lacks an exact original source ID; confirm it before release.
+still lacks an exact original source ID. These historical assets are not used in the current UI.
 No paid-license exemption is assumed.
 
 The updated lockfile license inventory is in
@@ -35,8 +35,7 @@ The updated lockfile license inventory is in
 package declarations, not independent license verification. npm audit does not
 cover vendored browser libraries. The updated npm audit reports zero known vulnerabilities in the npm tree.
 Retire.js also reports no known findings among detected libraries after the
-jQuery updates. Neither scan is an exhaustive security clearance. Remaining icon
-provenance gaps still block release approval. The build now includes LICENSE,
+jQuery updates. Neither scan is an exhaustive security clearance. Historical icon provenance gaps remain recorded; no permission is inferred for reusing those archived assets. The build now includes LICENSE,
 this notice, and licenses/ alongside the packaged JavaScript, including the
 Anthony Dekker notice for the NeuQuant code embedded in the GIF worker.
 
@@ -47,3 +46,19 @@ embedding and color handling), not claimed to be identical copies. The libgif
 MIT license commit 8f57a8d0ebf6f815b42faa6291a5ea3f98698fb7 predates Piskel's
 initial 2014-04-12 import (a59bfcab). Full evidence is recorded in
 .planning/phases/00-foundation/evidence/remediation/license-provenance.txt.
+
+
+## Original Orvalis UI icons (2026-11-29)
+
+The current UI uses 37 original raster roles (74 normal/retina PNGs) and 18
+original font glyphs. Editable geometry and the generation manifest are in
+assets-src/ui-original/v01/, licensed under the project Apache-2.0 LICENSE.
+No third-party paths or font outlines are generation inputs. Existing names,
+code points, dimensions and advances are retained for compatibility.
+
+Legacy PNGs remain retrievable from Git history; legacy fonts are retained in
+misc/icons/retired-fonts/ for historical reference, outside dest/prod. Original
+credits and license notices are preserved and do not grant a new license to
+those archived files. npm run check:original-ui rejects known retired file
+hashes and old font filenames in the product build. This replacement does not
+constitute release approval.

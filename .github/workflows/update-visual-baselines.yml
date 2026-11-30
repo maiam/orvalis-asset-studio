@@ -1,7 +1,7 @@
 name: Update visual baselines
 
 # Regenerates the visual test screenshots in the same container that compares
-# them, and commits the result to the branch this workflow was started on.
+# them, and uploads proposed baselines for review without writing to the branch.
 on:
   workflow_dispatch:
 

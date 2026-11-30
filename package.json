@@ -22,11 +22,11 @@
   "main": "./dest/prod/index.html",
   "scripts": {
     "prepare": "husky",
-    "build": "npm run build:vendors && npm run build:sprites && npm run check:sprites && vite build && node scripts/partials.js",
+    "build": "npm run build:icons && npm run build:vendors && npm run build:sprites && npm run check:sprites && vite build && node scripts/partials.js && npm run check:original-ui",
     "build:sprites": "node scripts/sprite.js",
     "start": "npm run build && node scripts/serve.js",
     "start:test": "npm run build && node scripts/serve.js --test",
-    "lint": "biome check src/ tests/unit-tests/ && tsc --noEmit && node scripts/check-forbidden-patterns.js",
+    "lint": "biome check src/ tests/unit-tests/ && tsc --noEmit && node scripts/check-forbidden-patterns.js && npm run check:icons",
     "lint:fix": "biome check --write src/ tests/unit-tests/",
     "spec-check": "node scripts/spec-check.js",
     "build:desktop": "npm run lint && npm run build && node scripts/desktop.js",
@@ -45,12 +45,16 @@
     "release-piskel-web": "npm run build && node ./bin/copy-to-piskel-web",
     "preversion": "npm run lint && npm test && npm run build",
     "check:sprites": "node scripts/check-sprites.js",
-    "build:vendors": "node scripts/vendor-jquery.js"
+    "build:vendors": "node scripts/vendor-jquery.js",
+    "build:icons": "node scripts/build-original-icons.js",
+    "check:icons": "node scripts/build-original-icons.js --check",
+    "check:original-ui": "node scripts/check-original-ui.js"
   },
   "devDependencies": {
     "@biomejs/biome": "2.4.10",
     "@jridgewell/remapping": "2.3.5",
     "@playwright/test": "1.61.1",
+    "@resvg/resvg-js": "2.6.2",
     "@types/adm-zip": "0.5.8",
     "@vitest/browser-playwright": "5.1.0",
     "adm-zip": "0.6.1",
@@ -65,7 +69,10 @@
     "png-ts": "0.0.3",
     "pngjs": "7.0.0",
     "spritesheet-templates": "10.5.2",
+    "svg2ttf": "6.1.0",
+    "svgpath": "2.6.0",
     "terser": "5.46.1",
+    "ttf2woff": "3.0.0",
     "typescript": "5.9.3",
     "vite": "8.4.0",
     "vitest": "5.1.0"

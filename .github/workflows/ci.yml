@@ -39,6 +39,7 @@ jobs:
       - run: npx biome ci src/ tests/unit-tests/
       - run: npx tsc --noEmit
       - run: node scripts/check-forbidden-patterns.js
+      - run: npm run check:icons
       - run: npm run spec-check
       - run: npm audit --audit-level=moderate
       - run: npm run build

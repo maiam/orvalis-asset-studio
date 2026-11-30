@@ -1,3 +1,7 @@
+> Orvalis Asset Studio: the current UI uses original geometric icons from
+> `assets-src/ui-original/v01/`, under Apache-2.0. Legacy icon credits below
+> remain historical; retired artwork/font references are excluded from the build.
+
 Piskel 
 ======
 

@@ -1,0 +1,376 @@
+{
+  "version": "v01",
+  "license": "Apache-2.0",
+  "created": "2026-11-29",
+  "raster": [
+    {
+      "path": "src/img/icons/common/common-backup-white.png",
+      "width": 90,
+      "height": 90,
+      "design": "backup",
+      "color": "#FFFFFF"
+    },
+    {
+      "path": "src/img/icons/common/common-keyboard-gold.png",
+      "width": 36,
+      "height": 21,
+      "design": "keyboard",
+      "color": "#FFD700"
+    },
+    {
+      "path": "src/img/icons/common/common-swapcolors-arrow-grey.png",
+      "width": 18,
+      "height": 18,
+      "design": "swap",
+      "color": "#888888"
+    },
+    {
+      "path": "src/img/icons/common/common-warning-red.png",
+      "width": 21,
+      "height": 21,
+      "design": "warning",
+      "color": "#FF3333"
+    },
+    {
+      "path": "src/img/icons/frame/frame-dragndrop-white.png",
+      "width": 30,
+      "height": 30,
+      "design": "move",
+      "color": "#FFFFFF"
+    },
+    {
+      "path": "src/img/icons/frame/frame-duplicate-white.png",
+      "width": 30,
+      "height": 30,
+      "design": "clone",
+      "color": "#FFFFFF"
+    },
+    {
+      "path": "src/img/icons/frame/frame-plus-white.png",
+      "width": 26,
+      "height": 26,
+      "design": "plus",
+      "color": "#FFFFFF"
+    },
+    {
+      "path": "src/img/icons/frame/frame-recyclebin-white.png",
+      "width": 30,
+      "height": 30,
+      "design": "trash",
+      "color": "#FFFFFF"
+    },
+    {
+      "path": "src/img/icons/minimap/minimap-grid-gold.png",
+      "width": 18,
+      "height": 18,
+      "design": "grid",
+      "color": "#FFD700"
+    },
+    {
+      "path": "src/img/icons/minimap/minimap-grid-white.png",
+      "width": 18,
+      "height": 18,
+      "design": "grid",
+      "color": "#FFFFFF"
+    },
+    {
+      "path": "src/img/icons/minimap/minimap-popup-preview-arrow-gold.png",
+      "width": 18,
+      "height": 18,
+      "design": "popup",
+      "color": "#FFD700"
+    },
+    {
+      "path": "src/img/icons/minimap/minimap-popup-preview-arrow-white.png",
+      "width": 18,
+      "height": 18,
+      "design": "popup",
+      "color": "#FFFFFF"
+    },
+    {
+      "path": "src/img/icons/settings/settings-export-white.png",
+      "width": 46,
+      "height": 46,
+      "design": "download",
+      "color": "#FFFFFF"
+    },
+    {
+      "path": "src/img/icons/settings/settings-gear-white.png",
+      "width": 46,
+      "height": 46,
+      "design": "gear",
+      "color": "#FFFFFF"
+    },
+    {
+      "path": "src/img/icons/settings/settings-open-folder-white.png",
+      "width": 46,
+      "height": 46,
+      "design": "folder",
+      "color": "#FFFFFF"
+    },
+    {
+      "path": "src/img/icons/settings/settings-resize-white.png",
+      "width": 46,
+      "height": 46,
+      "design": "resize",
+      "color": "#FFFFFF"
+    },
+    {
+      "path": "src/img/icons/settings/settings-save-white.png",
+      "width": 46,
+      "height": 46,
+      "design": "save",
+      "color": "#FFFFFF"
+    },
+    {
+      "path": "src/img/icons/tools/tool-circle.png",
+      "width": 46,
+      "height": 46,
+      "design": "circle",
+      "color": "#FFFFFF"
+    },
+    {
+      "path": "src/img/icons/tools/tool-colorpicker.png",
+      "width": 46,
+      "height": 46,
+      "design": "colorpicker",
+      "color": "#FFFFFF"
+    },
+    {
+      "path": "src/img/icons/tools/tool-colorswap.png",
+      "width": 46,
+      "height": 46,
+      "design": "colorswap",
+      "color": "#FFFFFF"
+    },
+    {
+      "path": "src/img/icons/tools/tool-dithering.png",
+      "width": 46,
+      "height": 46,
+      "design": "dithering",
+      "color": "#FFFFFF"
+    },
+    {
+      "path": "src/img/icons/tools/tool-eraser.png",
+      "width": 46,
+      "height": 46,
+      "design": "eraser",
+      "color": "#FFFFFF"
+    },
+    {
+      "path": "src/img/icons/tools/tool-lasso-select.png",
+      "width": 46,
+      "height": 46,
+      "design": "lasso",
+      "color": "#FFFFFF"
+    },
+    {
+      "path": "src/img/icons/tools/tool-lighten.png",
+      "width": 46,
+      "height": 46,
+      "design": "lighten",
+      "color": "#FFFFFF"
+    },
+    {
+      "path": "src/img/icons/tools/tool-move.png",
+      "width": 46,
+      "height": 46,
+      "design": "move",
+      "color": "#FFFFFF"
+    },
+    {
+      "path": "src/img/icons/tools/tool-paint-bucket.png",
+      "width": 46,
+      "height": 46,
+      "design": "bucket",
+      "color": "#FFFFFF"
+    },
+    {
+      "path": "src/img/icons/tools/tool-pen.png",
+      "width": 46,
+      "height": 46,
+      "design": "pen",
+      "color": "#FFFFFF"
+    },
+    {
+      "path": "src/img/icons/tools/tool-rectangle-select.png",
+      "width": 46,
+      "height": 46,
+      "design": "rectangle-select",
+      "color": "#FFFFFF"
+    },
+    {
+      "path": "src/img/icons/tools/tool-rectangle.png",
+      "width": 46,
+      "height": 46,
+      "design": "rectangle",
+      "color": "#FFFFFF"
+    },
+    {
+      "path": "src/img/icons/tools/tool-shape-select.png",
+      "width": 46,
+      "height": 46,
+      "design": "shape-select",
+      "color": "#FFFFFF"
+    },
+    {
+      "path": "src/img/icons/tools/tool-stroke.png",
+      "width": 46,
+      "height": 46,
+      "design": "stroke",
+      "color": "#FFFFFF"
+    },
+    {
+      "path": "src/img/icons/tools/tool-vertical-mirror-pen.png",
+      "width": 46,
+      "height": 46,
+      "design": "mirror-pen",
+      "color": "#FFFFFF"
+    },
+    {
+      "path": "src/img/icons/transform/tool-center.png",
+      "width": 46,
+      "height": 46,
+      "design": "center",
+      "color": "#FFFFFF"
+    },
+    {
+      "path": "src/img/icons/transform/tool-clone.png",
+      "width": 46,
+      "height": 46,
+      "design": "clone",
+      "color": "#FFFFFF"
+    },
+    {
+      "path": "src/img/icons/transform/tool-crop.png",
+      "width": 46,
+      "height": 46,
+      "design": "crop",
+      "color": "#FFFFFF"
+    },
+    {
+      "path": "src/img/icons/transform/tool-flip.png",
+      "width": 46,
+      "height": 46,
+      "design": "flip",
+      "color": "#FFFFFF"
+    },
+    {
+      "path": "src/img/icons/transform/tool-rotate.png",
+      "width": 46,
+      "height": 46,
+      "design": "rotate",
+      "color": "#FFFFFF"
+    }
+  ],
+  "glyphs": [
+    {
+      "name": "eye",
+      "codepoint": 58882,
+      "advance": 512,
+      "design": "eye"
+    },
+    {
+      "name": "onion",
+      "codepoint": 58881,
+      "advance": 576,
+      "design": "onion"
+    },
+    {
+      "name": "download",
+      "codepoint": 58880,
+      "advance": 512,
+      "design": "download"
+    },
+    {
+      "name": "rotateleft",
+      "codepoint": 58883,
+      "advance": 512,
+      "design": "rotateleft"
+    },
+    {
+      "name": "rotateright",
+      "codepoint": 58884,
+      "advance": 512,
+      "design": "rotateright"
+    },
+    {
+      "name": "fliph",
+      "codepoint": 58885,
+      "advance": 512,
+      "design": "fliph"
+    },
+    {
+      "name": "flipv",
+      "codepoint": 58886,
+      "advance": 512,
+      "design": "flipv"
+    },
+    {
+      "name": "trashplain",
+      "codepoint": 58887,
+      "advance": 512,
+      "design": "trashplain"
+    },
+    {
+      "name": "trash",
+      "codepoint": 58888,
+      "advance": 512,
+      "design": "trash"
+    },
+    {
+      "name": "merge",
+      "codepoint": 58889,
+      "advance": 512,
+      "design": "merge"
+    },
+    {
+      "name": "pencil",
+      "codepoint": 58896,
+      "advance": 512,
+      "design": "pencil"
+    },
+    {
+      "name": "close",
+      "codepoint": 58897,
+      "advance": 512,
+      "design": "close"
+    },
+    {
+      "name": "minus",
+      "codepoint": 58890,
+      "advance": 512,
+      "design": "minus"
+    },
+    {
+      "name": "plus",
+      "codepoint": 58891,
+      "advance": 512,
+      "design": "plus"
+    },
+    {
+      "name": "arrow-up-fat",
+      "codepoint": 58892,
+      "advance": 512,
+      "design": "arrow-up-fat"
+    },
+    {
+      "name": "arrow-down-fat",
+      "codepoint": 58893,
+      "advance": 512,
+      "design": "arrow-down-fat"
+    },
+    {
+      "name": "arrow-up-thin",
+      "codepoint": 58894,
+      "advance": 512,
+      "design": "arrow-up-thin"
+    },
+    {
+      "name": "arrow-down-thin",
+      "codepoint": 58895,
+      "advance": 512,
+      "design": "arrow-down-thin"
+    }
+  ]
+}
