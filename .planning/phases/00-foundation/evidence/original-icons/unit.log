@@ -3,18 +3,18 @@
 > vitest run
 
 
- RUN  v5.1.0 /private/tmp/orvalis-original-icons/work/repo
+ RUN  v5.1.0 <repo>
 
-9:15:38 PM [vite] (client) Failed to load source map for /private/tmp/orvalis-original-icons/work/repo/src/js/lib/gif/gif.js.
+9:15:38 PM [vite] (client) Failed to load source map for <repo>/src/js/lib/gif/gif.js.
 Error: An error occurred while trying to read the map file at gif.js.map
-Error: ENOENT: no such file or directory, open '/private/tmp/orvalis-original-icons/work/repo/src/js/lib/gif/gif.js.map'
+Error: ENOENT: no such file or directory, open '<repo>/src/js/lib/gif/gif.js.map'
     at Object.readFileSync (node:fs:440:20)
-    at file:///private/tmp/orvalis-original-icons/work/repo/node_modules/vite/dist/node/chunks/node.js:19133:15
-    at readFromFileMap (file:///private/tmp/orvalis-original-icons/work/repo/node_modules/vite/dist/node/chunks/node.js:18833:13)
-    at exports.fromMapFileComment (file:///private/tmp/orvalis-original-icons/work/repo/node_modules/vite/dist/node/chunks/node.js:18928:12)
-    at exports.fromMapFileSource (file:///private/tmp/orvalis-original-icons/work/repo/node_modules/vite/dist/node/chunks/node.js:18939:22)
-    at extractSourcemapFromFile (file:///private/tmp/orvalis-original-icons/work/repo/node_modules/vite/dist/node/chunks/node.js:19119:87)
-    at loadAndTransform (file:///private/tmp/orvalis-original-icons/work/repo/node_modules/vite/dist/node/chunks/node.js:19269:22)
+    at file://<repo>/node_modules/vite/dist/node/chunks/node.js:19133:15
+    at readFromFileMap (file://<repo>/node_modules/vite/dist/node/chunks/node.js:18833:13)
+    at exports.fromMapFileComment (file://<repo>/node_modules/vite/dist/node/chunks/node.js:18928:12)
+    at exports.fromMapFileSource (file://<repo>/node_modules/vite/dist/node/chunks/node.js:18939:22)
+    at extractSourcemapFromFile (file://<repo>/node_modules/vite/dist/node/chunks/node.js:19119:87)
+    at loadAndTransform (file://<repo>/node_modules/vite/dist/node/chunks/node.js:19269:22)
 
  Test Files  33 passed (33)
       Tests  121 passed (121)

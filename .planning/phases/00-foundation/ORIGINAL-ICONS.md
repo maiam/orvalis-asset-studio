@@ -27,14 +27,23 @@ aposentados e nomes de fontes antigas em dest/prod; check:sprites compara os
 74 novos PNGs com o atlas e coordenadas CSS em RGBA.
 README upstream recebeu somente um aviso inicial do fork; LICENSE intacta.
 
-## Verificação em andamento
+## Verificação
 
 - lint: PASS, 8 avisos herdados; check:icons: PASS.
 - spec-check: 324 claims, 324 cobertas.
 - Build e teste 16x16 com desenho/histórico/camadas/frames/reabertura: PASS.
 - Teste adicional carrega a fonte real e mede os 18 avanços públicos: PASS.
-- Prévia visual v01 inspecionada; diferenças de referências serão revisadas
-  explicitamente antes da CI completa. Não há aprovação artística do usuário.
+- 121 unitários PASS; npm audit: 0 achados reportados.
+- Geração de referências e estabilidade no container Playwright fixado: 79 +
+  237 execuções PASS, sem retries. Execução 46327838927, commit 38bdc249.
+- Revisão explícita das 90 imagens: 42 alteradas, 48 idênticas; dimensões iguais
+  em todas. Mapas de diferenças inspecionados nas oito pranchas de evidência:
+  pixels alterados concentrados nos ícones substituídos, sem mudança observada
+  de texto, tela de desenho ou disposição dos controles. Inspeção adicional das
+  imagens reais de layout, transformação e camadas; sem cortes observados.
+- Referências aceitas como mudança intencional de desenho e registradas no Git.
+  Tolerância visual continua zero, sem retries. CI completa ainda em andamento.
+- Prévia v01 revisada tecnicamente; não há aprovação artística do usuário.
 - Evidências: evidence/original-icons/.
 
 Fase 01 não iniciada. Nenhum pacote, tag ou release publicado/aprovado.

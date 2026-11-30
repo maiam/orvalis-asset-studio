@@ -1,0 +1,842 @@
+[
+  {
+    "file": "chrome--cheatsheet-link-hover.png",
+    "width": 36,
+    "height": 21,
+    "changedPixels": 501,
+    "bounds": [
+      0,
+      0,
+      35,
+      20
+    ]
+  },
+  {
+    "file": "chrome--cursor-coordinates.png",
+    "width": 144,
+    "height": 32,
+    "changedPixels": 0,
+    "bounds": null
+  },
+  {
+    "file": "chrome--header-long-title-dirty.png",
+    "width": 1280,
+    "height": 40,
+    "changedPixels": 0,
+    "bounds": null
+  },
+  {
+    "file": "chrome--header-new.png",
+    "width": 1280,
+    "height": 40,
+    "changedPixels": 0,
+    "bounds": null
+  },
+  {
+    "file": "chrome--header-saving.png",
+    "width": 1280,
+    "height": 40,
+    "changedPixels": 0,
+    "bounds": null
+  },
+  {
+    "file": "chrome--loading.png",
+    "width": 1280,
+    "height": 720,
+    "changedPixels": 0,
+    "bounds": null
+  },
+  {
+    "file": "color-picker--primary-hex.png",
+    "width": 272,
+    "height": 198,
+    "changedPixels": 0,
+    "bounds": null
+  },
+  {
+    "file": "color-picker--primary-rgb.png",
+    "width": 272,
+    "height": 198,
+    "changedPixels": 0,
+    "bounds": null
+  },
+  {
+    "file": "color-picker--secondary-transparent.png",
+    "width": 241,
+    "height": 198,
+    "changedPixels": 0,
+    "bounds": null
+  },
+  {
+    "file": "color-picker--short-window.png",
+    "width": 1280,
+    "height": 580,
+    "changedPixels": 9897,
+    "bounds": [
+      8,
+      80,
+      1274,
+      569
+    ]
+  },
+  {
+    "file": "dialogs--backups-empty.png",
+    "width": 700,
+    "height": 500,
+    "changedPixels": 1998,
+    "bounds": [
+      36,
+      82,
+      97,
+      142
+    ]
+  },
+  {
+    "file": "dialogs--backups-sessions.png",
+    "width": 700,
+    "height": 500,
+    "changedPixels": 1998,
+    "bounds": [
+      36,
+      82,
+      97,
+      142
+    ]
+  },
+  {
+    "file": "dialogs--backups-snapshots.png",
+    "width": 700,
+    "height": 500,
+    "changedPixels": 0,
+    "bounds": null
+  },
+  {
+    "file": "dialogs--cheatsheet-narrow.png",
+    "width": 980,
+    "height": 620,
+    "changedPixels": 2518,
+    "bounds": [
+      56,
+      122,
+      78,
+      552
+    ]
+  },
+  {
+    "file": "dialogs--cheatsheet-remapped.png",
+    "width": 980,
+    "height": 620,
+    "changedPixels": 2518,
+    "bounds": [
+      56,
+      122,
+      78,
+      552
+    ]
+  },
+  {
+    "file": "dialogs--cheatsheet-wide.png",
+    "width": 1100,
+    "height": 700,
+    "changedPixels": 3096,
+    "bounds": [
+      59,
+      122,
+      82,
+      635
+    ]
+  },
+  {
+    "file": "dialogs--local-saves-empty.png",
+    "width": 700,
+    "height": 500,
+    "changedPixels": 0,
+    "bounds": null
+  },
+  {
+    "file": "dialogs--local-saves-list.png",
+    "width": 700,
+    "height": 500,
+    "changedPixels": 0,
+    "bounds": null
+  },
+  {
+    "file": "dialogs--palette-create.png",
+    "width": 500,
+    "height": 600,
+    "changedPixels": 0,
+    "bounds": null
+  },
+  {
+    "file": "dialogs--palette-edit.png",
+    "width": 500,
+    "height": 600,
+    "changedPixels": 0,
+    "bounds": null
+  },
+  {
+    "file": "dialogs--palette-scrolling.png",
+    "width": 500,
+    "height": 600,
+    "changedPixels": 0,
+    "bounds": null
+  },
+  {
+    "file": "dialogs--performance.png",
+    "width": 500,
+    "height": 525,
+    "changedPixels": 191,
+    "bounds": [
+      25,
+      453,
+      41,
+      469
+    ]
+  },
+  {
+    "file": "dialogs--unsupported-browser.png",
+    "width": 600,
+    "height": 260,
+    "changedPixels": 0,
+    "bounds": null
+  },
+  {
+    "file": "drawers--export-data-uri-popup.png",
+    "width": 1280,
+    "height": 720,
+    "changedPixels": 0,
+    "bounds": null
+  },
+  {
+    "file": "drawers--export-gif-warning.png",
+    "width": 280,
+    "height": 550,
+    "changedPixels": 191,
+    "bounds": [
+      28,
+      187,
+      44,
+      203
+    ]
+  },
+  {
+    "file": "drawers--export-gif.png",
+    "width": 280,
+    "height": 550,
+    "changedPixels": 0,
+    "bounds": null
+  },
+  {
+    "file": "drawers--export-others.png",
+    "width": 280,
+    "height": 550,
+    "changedPixels": 0,
+    "bounds": null
+  },
+  {
+    "file": "drawers--export-png-several-frames.png",
+    "width": 280,
+    "height": 550,
+    "changedPixels": 0,
+    "bounds": null
+  },
+  {
+    "file": "drawers--export-png-single-frame.png",
+    "width": 280,
+    "height": 550,
+    "changedPixels": 0,
+    "bounds": null
+  },
+  {
+    "file": "drawers--export-zip-split.png",
+    "width": 280,
+    "height": 550,
+    "changedPixels": 0,
+    "bounds": null
+  },
+  {
+    "file": "drawers--import.png",
+    "width": 280,
+    "height": 550,
+    "changedPixels": 0,
+    "bounds": null
+  },
+  {
+    "file": "drawers--save-default.png",
+    "width": 280,
+    "height": 550,
+    "changedPixels": 0,
+    "bounds": null
+  },
+  {
+    "file": "drawers--save-in-progress.png",
+    "width": 280,
+    "height": 550,
+    "changedPixels": 0,
+    "bounds": null
+  },
+  {
+    "file": "feedback--notification-error.png",
+    "width": 326,
+    "height": 37,
+    "changedPixels": 0,
+    "bounds": null
+  },
+  {
+    "file": "feedback--notification-link.png",
+    "width": 370,
+    "height": 37,
+    "changedPixels": 0,
+    "bounds": null
+  },
+  {
+    "file": "feedback--notification-success.png",
+    "width": 224,
+    "height": 37,
+    "changedPixels": 0,
+    "bounds": null
+  },
+  {
+    "file": "feedback--popup-preview.png",
+    "width": 320,
+    "height": 320,
+    "changedPixels": 0,
+    "bounds": null
+  },
+  {
+    "file": "feedback--progress-bar.png",
+    "width": 382,
+    "height": 58,
+    "changedPixels": 0,
+    "bounds": null
+  },
+  {
+    "file": "feedback--tooltip-html-left.png",
+    "width": 183,
+    "height": 76,
+    "changedPixels": 1786,
+    "bounds": [
+      0,
+      10,
+      167,
+      74
+    ]
+  },
+  {
+    "file": "feedback--tooltip-tool-right.png",
+    "width": 85,
+    "height": 36,
+    "changedPixels": 488,
+    "bounds": [
+      6,
+      2,
+      76,
+      35
+    ]
+  },
+  {
+    "file": "feedback--tooltip-top.png",
+    "width": 130,
+    "height": 36,
+    "changedPixels": 455,
+    "bounds": [
+      51,
+      0,
+      129,
+      35
+    ]
+  },
+  {
+    "file": "frames--drag-placeholder.png",
+    "width": 111,
+    "height": 670,
+    "changedPixels": 651,
+    "bounds": [
+      7,
+      82,
+      93,
+      361
+    ]
+  },
+  {
+    "file": "frames--overflow-both.png",
+    "width": 111,
+    "height": 670,
+    "changedPixels": 0,
+    "bounds": null
+  },
+  {
+    "file": "frames--single-hover.png",
+    "width": 111,
+    "height": 670,
+    "changedPixels": 312,
+    "bounds": [
+      11,
+      75,
+      93,
+      142
+    ]
+  },
+  {
+    "file": "frames--sprite-tall.png",
+    "width": 111,
+    "height": 670,
+    "changedPixels": 0,
+    "bounds": null
+  },
+  {
+    "file": "frames--sprite-wide.png",
+    "width": 111,
+    "height": 670,
+    "changedPixels": 0,
+    "bounds": null
+  },
+  {
+    "file": "frames--tiles-packed.png",
+    "width": 111,
+    "height": 670,
+    "changedPixels": 651,
+    "bounds": [
+      7,
+      329,
+      93,
+      463
+    ]
+  },
+  {
+    "file": "layers--items-packed.png",
+    "width": 200,
+    "height": 187,
+    "changedPixels": 771,
+    "bounds": [
+      11,
+      10,
+      187,
+      53
+    ]
+  },
+  {
+    "file": "layers--renaming.png",
+    "width": 200,
+    "height": 89,
+    "changedPixels": 772,
+    "bounds": [
+      11,
+      10,
+      187,
+      53
+    ]
+  },
+  {
+    "file": "layers--scrolling.png",
+    "width": 200,
+    "height": 223,
+    "changedPixels": 775,
+    "bounds": [
+      11,
+      10,
+      187,
+      53
+    ]
+  },
+  {
+    "file": "layers--single-layer.png",
+    "width": 200,
+    "height": 89,
+    "changedPixels": 772,
+    "bounds": [
+      11,
+      10,
+      187,
+      53
+    ]
+  },
+  {
+    "file": "layout--canvas-grid-selection.png",
+    "width": 795,
+    "height": 670,
+    "changedPixels": 0,
+    "bounds": null
+  },
+  {
+    "file": "layout--high-density.png",
+    "width": 1280,
+    "height": 720,
+    "changedPixels": 13394,
+    "bounds": [
+      8,
+      150,
+      1274,
+      709
+    ]
+  },
+  {
+    "file": "layout--performance-warning.png",
+    "width": 1280,
+    "height": 720,
+    "changedPixels": 13407,
+    "bounds": [
+      8,
+      150,
+      1274,
+      709
+    ]
+  },
+  {
+    "file": "layout--sprite-tall.png",
+    "width": 1280,
+    "height": 720,
+    "changedPixels": 13216,
+    "bounds": [
+      8,
+      150,
+      1274,
+      709
+    ]
+  },
+  {
+    "file": "layout--sprite-wide.png",
+    "width": 1280,
+    "height": 720,
+    "changedPixels": 13216,
+    "bounds": [
+      8,
+      150,
+      1274,
+      709
+    ]
+  },
+  {
+    "file": "layout--window-1280x450.png",
+    "width": 1280,
+    "height": 450,
+    "changedPixels": 12859,
+    "bounds": [
+      8,
+      40,
+      1274,
+      444
+    ]
+  },
+  {
+    "file": "layout--window-1280x720.png",
+    "width": 1280,
+    "height": 720,
+    "changedPixels": 13216,
+    "bounds": [
+      8,
+      150,
+      1274,
+      709
+    ]
+  },
+  {
+    "file": "layout--window-1920x1080.png",
+    "width": 1920,
+    "height": 1080,
+    "changedPixels": 13216,
+    "bounds": [
+      8,
+      172,
+      1914,
+      1069
+    ]
+  },
+  {
+    "file": "layout--window-800x600.png",
+    "width": 800,
+    "height": 600,
+    "changedPixels": 13216,
+    "bounds": [
+      8,
+      90,
+      794,
+      589
+    ]
+  },
+  {
+    "file": "palettes--empty.png",
+    "width": 200,
+    "height": 104,
+    "changedPixels": 175,
+    "bounds": [
+      11,
+      41,
+      187,
+      53
+    ]
+  },
+  {
+    "file": "palettes--large-swatches.png",
+    "width": 200,
+    "height": 104,
+    "changedPixels": 175,
+    "bounds": [
+      11,
+      41,
+      187,
+      53
+    ]
+  },
+  {
+    "file": "palettes--tiny-scrolling.png",
+    "width": 200,
+    "height": 227,
+    "changedPixels": 175,
+    "bounds": [
+      11,
+      41,
+      187,
+      53
+    ]
+  },
+  {
+    "file": "preview--actions-toggled.png",
+    "width": 200,
+    "height": 226,
+    "changedPixels": 549,
+    "bounds": [
+      7,
+      14,
+      179,
+      224
+    ]
+  },
+  {
+    "file": "preview--default.png",
+    "width": 200,
+    "height": 226,
+    "changedPixels": 262,
+    "bounds": [
+      7,
+      203,
+      25,
+      224
+    ]
+  },
+  {
+    "file": "preview--minimap.png",
+    "width": 200,
+    "height": 226,
+    "changedPixels": 262,
+    "bounds": [
+      7,
+      203,
+      25,
+      224
+    ]
+  },
+  {
+    "file": "preview--size-menu-disabled.png",
+    "width": 200,
+    "height": 226,
+    "changedPixels": 547,
+    "bounds": [
+      7,
+      14,
+      179,
+      224
+    ]
+  },
+  {
+    "file": "preview--size-menu-open.png",
+    "width": 200,
+    "height": 226,
+    "changedPixels": 547,
+    "bounds": [
+      7,
+      14,
+      179,
+      224
+    ]
+  },
+  {
+    "file": "preview--tile-mode.png",
+    "width": 200,
+    "height": 226,
+    "changedPixels": 262,
+    "bounds": [
+      7,
+      203,
+      25,
+      224
+    ]
+  },
+  {
+    "file": "settings--drawer-open-page.png",
+    "width": 1280,
+    "height": 720,
+    "changedPixels": 9876,
+    "bounds": [
+      8,
+      150,
+      998,
+      709
+    ]
+  },
+  {
+    "file": "settings--preferences-grid.png",
+    "width": 280,
+    "height": 550,
+    "changedPixels": 0,
+    "bounds": null
+  },
+  {
+    "file": "settings--preferences-misc.png",
+    "width": 280,
+    "height": 550,
+    "changedPixels": 0,
+    "bounds": null
+  },
+  {
+    "file": "settings--preferences-tile.png",
+    "width": 280,
+    "height": 550,
+    "changedPixels": 0,
+    "bounds": null
+  },
+  {
+    "file": "settings--resize-content.png",
+    "width": 280,
+    "height": 550,
+    "changedPixels": 0,
+    "bounds": null
+  },
+  {
+    "file": "settings--resize-default.png",
+    "width": 280,
+    "height": 550,
+    "changedPixels": 0,
+    "bounds": null
+  },
+  {
+    "file": "settings--resize-invalid.png",
+    "width": 280,
+    "height": 550,
+    "changedPixels": 0,
+    "bounds": null
+  },
+  {
+    "file": "tools--colors-swapped.png",
+    "width": 75,
+    "height": 72,
+    "changedPixels": 157,
+    "bounds": [
+      6,
+      50,
+      23,
+      67
+    ]
+  },
+  {
+    "file": "tools--default.png",
+    "width": 100,
+    "height": 384,
+    "changedPixels": 6692,
+    "bounds": [
+      8,
+      8,
+      89,
+      375
+    ]
+  },
+  {
+    "file": "tools--pen-size-labeled.png",
+    "width": 100,
+    "height": 30,
+    "changedPixels": 0,
+    "bounds": null
+  },
+  {
+    "file": "tools--selected-and-hover.png",
+    "width": 100,
+    "height": 384,
+    "changedPixels": 6653,
+    "bounds": [
+      8,
+      8,
+      89,
+      375
+    ]
+  },
+  {
+    "file": "transformations--collapsed.png",
+    "width": 200,
+    "height": 82,
+    "changedPixels": 2131,
+    "bounds": [
+      9,
+      10,
+      192,
+      74
+    ]
+  },
+  {
+    "file": "transformations--expanded.png",
+    "width": 200,
+    "height": 133,
+    "changedPixels": 2792,
+    "bounds": [
+      9,
+      10,
+      192,
+      123
+    ]
+  },
+  {
+    "file": "wizard--adjust-bigger-expand.png",
+    "width": 500,
+    "height": 350,
+    "changedPixels": 0,
+    "bounds": null
+  },
+  {
+    "file": "wizard--adjust-bigger-keep-warning.png",
+    "width": 500,
+    "height": 350,
+    "changedPixels": 0,
+    "bounds": null
+  },
+  {
+    "file": "wizard--adjust-smaller.png",
+    "width": 500,
+    "height": 350,
+    "changedPixels": 0,
+    "bounds": null
+  },
+  {
+    "file": "wizard--image-empty-sprite-long-name.png",
+    "width": 500,
+    "height": 350,
+    "changedPixels": 0,
+    "bounds": null
+  },
+  {
+    "file": "wizard--image-spritesheet.png",
+    "width": 500,
+    "height": 350,
+    "changedPixels": 0,
+    "bounds": null
+  },
+  {
+    "file": "wizard--insert-location.png",
+    "width": 500,
+    "height": 350,
+    "changedPixels": 0,
+    "bounds": null
+  },
+  {
+    "file": "wizard--select-mode-from-image.png",
+    "width": 500,
+    "height": 350,
+    "changedPixels": 0,
+    "bounds": null
+  },
+  {
+    "file": "wizard--select-mode-from-piskel.png",
+    "width": 500,
+    "height": 350,
+    "changedPixels": 0,
+    "bounds": null
+  }
+]
