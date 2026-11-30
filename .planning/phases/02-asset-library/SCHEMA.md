@@ -30,3 +30,11 @@ Limites do primeiro contrato: nomes/categorias até 120 caracteres, 1000 assets,
 10000 revisões por backup; dimensões até 4096, máximo 64 milhões de pixels somados
 por documento. PNGs são data URLs locais, nunca URLs remotas. Biblioteca é local à
 origem do navegador; backup portátil é necessário para mover ou recuperar projetos.
+
+Novos objetos usam UUID; IDs de backups antigos são tokens alfanuméricos/hífen
+com até 80 caracteres, preservados na restauração. Arquivos .piskel v0/v1/v2 são
+lidos pelos decodificadores existentes e salvos no formato atual, sem modificar
+o arquivo de entrada. O vínculo do asset pertence à sessão da aba: undo/redo e
+resize não o removem. Salvar revisão exige selecionar o projeto ao qual pertence.
+Entrada de .piskel/PNG tem limite de 100 MB; backup JSON, 150 MB. Esses limites
+são do restaurador atual, não promessa de capacidade ilimitada de armazenamento.

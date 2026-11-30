@@ -1,0 +1,188 @@
+
+> piskel@0.15.2-SNAPSHOT build
+> npm run build:icons && npm run build:vendors && npm run build:sprites && npm run check:sprites && node scripts/build-studio-gradients.js --check && vite build && node scripts/partials.js && npm run check:original-ui
+
+
+> piskel@0.15.2-SNAPSHOT build:icons
+> node scripts/build-original-icons.js
+
+PASS: 37 original raster roles (74 PNGs), 18 original glyphs; 132 generated files.
+
+> piskel@0.15.2-SNAPSHOT build:vendors
+> node scripts/vendor-jquery.js
+
+Vendored jquery@3.7.1 and jquery-ui@1.14.2 modules: version.js, disable-selection.js, unique-id.js, keycode.js, widget.js, widgets/mouse.js, data.js, scroll-parent.js, widgets/sortable.js
+
+> piskel@0.15.2-SNAPSHOT build:sprites
+> node scripts/sprite.js
+
+Generating sprites...
+  Created src/img/icons.png (37 icons)
+  Created src/img/icons@2x.png (37 icons)
+  Created src/css/icons.css
+Sprites generated successfully.
+
+> piskel@0.15.2-SNAPSHOT check:sprites
+> node scripts/check-sprites.js
+
+PASS: 74 icons, all RGBA pixels and CSS coordinates, normal and retina.
+vite v8.4.0 building client environment for production...
+transforming...
+✓ 203 modules transformed.
+rendering chunks...
+computing gzip size...
+dest/prod/img/cursors/color-palette.png                                   0.20 kB
+dest/prod/img/icons/frame/frame-plus-white.png                            0.21 kB
+dest/prod/img/icons/minimap/minimap-popup-preview-arrow-white.png         0.25 kB
+dest/prod/img/icons/frame/frame-plus-white@2x.png                         0.26 kB
+dest/prod/img/icons/tools/tool-rectangle.png                              0.26 kB
+dest/prod/img/icons/minimap/minimap-popup-preview-arrow-gold.png          0.28 kB
+dest/prod/img/icons/frame/frame-duplicate-white.png                       0.28 kB
+dest/prod/img/icons/minimap/minimap-grid-white.png                        0.31 kB
+dest/prod/img/icons/common/common-swapcolors-arrow-grey.png               0.31 kB
+dest/prod/img/icons/settings/settings-save-white.png                      0.31 kB
+dest/prod/img/icons/transform/tool-crop.png                               0.32 kB
+dest/prod/img/icons/minimap/minimap-grid-gold.png                         0.33 kB
+dest/prod/img/icons/transform/tool-clone.png                              0.35 kB
+dest/prod/img/icons/minimap/minimap-grid-white@2x.png                     0.35 kB
+dest/prod/img/icons/frame/frame-recyclebin-white.png                      0.36 kB
+dest/prod/licenses/noun-project-undo-kyle_levi_fox.txt                    0.36 kB │ gzip:  0.24 kB
+dest/prod/licenses/noun-project-sheep.txt                                 0.36 kB │ gzip:  0.24 kB
+dest/prod/img/icons/minimap/minimap-popup-preview-arrow-gold@2x.png       0.37 kB
+dest/prod/img/icons/common/common-warning-red.png                         0.38 kB
+dest/prod/img/icons/minimap/minimap-grid-gold@2x.png                      0.38 kB
+dest/prod/img/icons/tools/tool-stroke.png                                 0.38 kB
+dest/prod/img/icons/minimap/minimap-popup-preview-arrow-white@2x.png      0.38 kB
+dest/prod/img/icons/common/common-keyboard-gold.png                       0.39 kB
+dest/prod/img/icons/settings/settings-resize-white.png                    0.40 kB
+dest/prod/img/icons/transform/tool-center.png                             0.40 kB
+dest/prod/img/icons/frame/frame-dragndrop-white.png                       0.40 kB
+dest/prod/logo.png                                                        0.41 kB
+dest/prod/img/icons/tools/tool-dithering.png                              0.41 kB
+dest/prod/img/cursors/pen.png                                             0.45 kB
+dest/prod/img/icons/tools/tool-pen.png                                    0.45 kB
+dest/prod/img/icons/settings/settings-export-white.png                    0.45 kB
+dest/prod/img/icons/frame/frame-duplicate-white@2x.png                    0.46 kB
+dest/prod/img/icons/settings/settings-open-folder-white.png               0.47 kB
+dest/prod/img/icons/tools/tool-rectangle@2x.png                           0.47 kB
+dest/prod/img/icons/tools/tool-colorpicker.png                            0.49 kB
+dest/prod/img/icons/tools/tool-colorswap.png                              0.49 kB
+dest/prod/img/icons/common/common-swapcolors-arrow-grey@2x.png            0.50 kB
+dest/prod/img/icons/tools/tool-move.png                                   0.50 kB
+dest/prod/img/icons/tools/tool-rectangle-select.png                       0.51 kB
+dest/prod/img/icons/frame/frame-recyclebin-white@2x.png                   0.51 kB
+dest/prod/img/icons/tools/tool-lighten.png                                0.52 kB
+dest/prod/img/icons/tools/tool-eraser.png                                 0.52 kB
+dest/prod/img/cursors/dropper.png                                         0.54 kB
+dest/prod/img/cursors/mirror-pen.png                                      0.55 kB
+dest/prod/img/icons/transform/tool-crop@2x.png                            0.56 kB
+dest/prod/img/icons/tools/tool-paint-bucket.png                           0.56 kB
+dest/prod/img/cursors/wand.png                                            0.57 kB
+dest/prod/img/icons/common/common-warning-red@2x.png                      0.58 kB
+dest/prod/img/icons/common/common-keyboard-gold@2x.png                    0.60 kB
+dest/prod/img/cursors/vertical-mirror-pen.png                             0.60 kB
+dest/prod/img/icons/transform/tool-center@2x.png                          0.60 kB
+dest/prod/img/cursors/lighten.png                                         0.60 kB
+dest/prod/img/icons/frame/frame-dragndrop-white@2x.png                    0.60 kB
+dest/prod/img/icons/transform/tool-flip.png                               0.61 kB
+dest/prod/img/cursors/stroke.png                                          0.61 kB
+dest/prod/img/icons/settings/settings-save-white@2x.png                   0.62 kB
+dest/prod/img/icons/tools/tool-vertical-mirror-pen.png                    0.63 kB
+dest/prod/img/icons/transform/tool-rotate.png                             0.65 kB
+dest/prod/img/cursors/eraser.png                                          0.65 kB
+dest/prod/img/cursors/rectangle.png                                       0.66 kB
+dest/prod/img/cursors/hand.png                                            0.67 kB
+dest/prod/img/icons/transform/tool-clone@2x.png                           0.69 kB
+dest/prod/img/cursors/dither.png                                          0.70 kB
+dest/prod/img/cursors/paint-bucket.png                                    0.70 kB
+dest/prod/img/icons/tools/tool-circle.png                                 0.70 kB
+dest/prod/img/icons/settings/settings-resize-white@2x.png                 0.72 kB
+dest/prod/img/icons/settings/settings-gear-white.png                      0.73 kB
+dest/prod/img/icons/settings/settings-export-white@2x.png                 0.74 kB
+dest/prod/img/icons/tools/tool-stroke@2x.png                              0.74 kB
+dest/prod/img/cursors/circle.png                                          0.76 kB
+dest/prod/img/icons/tools/tool-shape-select.png                           0.77 kB
+dest/prod/img/icons/tools/tool-dithering@2x.png                           0.77 kB
+dest/prod/img/icons/tools/tool-lasso-select.png                           0.79 kB
+dest/prod/img/icons/tools/tool-rectangle-select@2x.png                    0.83 kB
+dest/prod/img/icons/tools/tool-pen@2x.png                                 0.85 kB
+dest/prod/img/icons/tools/tool-move@2x.png                                0.87 kB
+dest/prod/img/icons/tools/tool-colorswap@2x.png                           0.88 kB
+dest/prod/img/icons/tools/tool-colorpicker@2x.png                         0.93 kB
+dest/prod/img/icons/settings/settings-open-folder-white@2x.png            0.95 kB
+dest/prod/img/icons/tools/tool-eraser@2x.png                              1.02 kB
+dest/prod/img/icons/tools/tool-lighten@2x.png                             1.03 kB
+dest/prod/licenses/libgif-MIT.txt                                         1.06 kB │ gzip:  0.64 kB
+dest/prod/img/icons/tools/tool-paint-bucket@2x.png                        1.07 kB
+dest/prod/licenses/gif.js-MIT.txt                                         1.08 kB │ gzip:  0.66 kB
+dest/prod/licenses/jquery-MIT.txt                                         1.09 kB │ gzip:  0.66 kB
+dest/prod/img/cursors/select.png                                          1.14 kB
+dest/prod/img/icons/transform/tool-flip@2x.png                            1.17 kB
+dest/prod/img/icons/transform/tool-rotate@2x.png                          1.23 kB
+dest/prod/img/icons/tools/tool-shape-select@2x.png                        1.29 kB
+dest/prod/img/icons/tools/tool-vertical-mirror-pen@2x.png                 1.31 kB
+dest/prod/img/icons/settings/settings-gear-white@2x.png                   1.45 kB
+dest/prod/img/icons/tools/tool-circle@2x.png                              1.46 kB
+dest/prod/img/icons/tools/tool-lasso-select@2x.png                        1.56 kB
+dest/prod/img/icons/common/common-backup-white.png                        1.78 kB
+dest/prod/licenses/jquery-ui-MIT.txt                                      1.81 kB │ gzip:  1.04 kB
+dest/prod/css/fonts/orvalis-ui.woff                                       2.02 kB
+dest/prod/licenses/gif.js-embedded-notices.txt                            2.11 kB │ gzip:  1.04 kB
+dest/prod/css/fonts/orvalis-ui.ttf                                        3.42 kB
+dest/prod/img/icons/common/common-backup-white@2x.png                     3.59 kB
+dest/prod/THIRD_PARTY_NOTICES.md                                          4.93 kB
+dest/prod/LICENSE                                                        11.35 kB
+dest/prod/img/icons.png                                                  12.73 kB
+dest/prod/img/icons@2x.png                                               23.79 kB
+dest/prod/index.html                                                     64.25 kB │ gzip: 12.61 kB
+dest/prod/js/piskel-packaged-min-2026-11-30-01-46.js                    548.47 kB
+dest/prod/js/piskel-packaged-2026-11-30-01-46.js                      1,080.53 kB
+dest/prod/css/piskel-style-packaged-2026-11-30-01-46.css                102.66 kB │ gzip: 21.12 kB
+
+[EMPTY_IMPORT_META] `import.meta` may not be a valid syntax with the `iife` output format.
+   ╭─[ src/js/studio/library/EditorBridge.ts:1:1 ]
+   │
+ 1 │ import { LayerUtils } from "@/utils/LayerUtils";
+   │ │ 
+   │ ╰─ This `import.meta` will be replaced with an empty object (`{}`) automatically. If this is desired, you can suppress this warning by adding `transform.define: { 'import.meta': {} }`. If `import.meta` needs to be kept as-is, you need to set the output format to `esm`.
+   │ 
+   │ Help: If you want to polyfill `import.meta.url` like Rollup does, check out the Document: https://rolldown.rs/in-depth/non-esm-output-formats#well-known-import-meta-properties
+───╯
+
+[EMPTY_IMPORT_META] `import.meta` may not be a valid syntax with the `iife` output format.
+    ╭─[ \0vite/preload-helper.js:34:8 ]
+    │
+ 34 │          if (import.meta.resolve) return new URL(import.meta.resolve(specifier));
+    │              ─────┬─────  
+    │                   ╰─────── This `import.meta` will be replaced with an empty object (`{}`) automatically. If this is desired, you can suppress this warning by adding `transform.define: { 'import.meta': {} }`. If `import.meta` needs to be kept as-is, you need to set the output format to `esm`.
+────╯
+
+[EMPTY_IMPORT_META] `import.meta` may not be a valid syntax with the `iife` output format.
+    ╭─[ \0vite/preload-helper.js:34:44 ]
+    │
+ 34 │          if (import.meta.resolve) return new URL(import.meta.resolve(specifier));
+    │                                                  ─────┬─────  
+    │                                                       ╰─────── This `import.meta` will be replaced with an empty object (`{}`) automatically. If this is desired, you can suppress this warning by adding `transform.define: { 'import.meta': {} }`. If `import.meta` needs to be kept as-is, you need to set the output format to `esm`.
+────╯
+
+[EMPTY_IMPORT_META] `import.meta` may not be a valid syntax with the `iife` output format.
+    ╭─[ \0vite/preload-helper.js:38:5 ]
+    │
+ 38 │           import.meta.url
+    │           ─────┬─────  
+    │                ╰─────── This `import.meta` will be replaced with an empty object (`{}`) automatically. If this is desired, you can suppress this warning by adding `transform.define: { 'import.meta': {} }`. If `import.meta` needs to be kept as-is, you need to set the output format to `esm`.
+    │ 
+    │ Help: If you want to polyfill `import.meta.url` like Rollup does, check out the Document: https://rolldown.rs/in-depth/non-esm-output-formats#well-known-import-meta-properties
+────╯
+
+✓ built in 1.65s
+Generating Website partials...
+  Created main-partial.html
+  Created piskel-web-partial.html
+  Created piskel-web-partial-kids.html
+Partials generated successfully.
+
+> piskel@0.15.2-SNAPSHOT check:original-ui
+> node scripts/check-original-ui.js
+
+PASS: product contains original UI font and no retired raster/font file hashes. Historical reference files are outside the build.

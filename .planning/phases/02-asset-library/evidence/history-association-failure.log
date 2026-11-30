@@ -1,0 +1,37 @@
+
+Running 1 test using 1 worker
+
+(node:70347) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 [integration] › tests/e2e/playwright/integration/library/test-library.spec.ts:13:5 › library preserves layered animation, metadata and pixels across reload, approval and historical reopening (8.4s)
+
+
+  1) [integration] › tests/e2e/playwright/integration/library/test-library.spec.ts:13:5 › library preserves layered animation, metadata and pixels across reload, approval and historical reopening 
+
+    Error: expect(locator).toBeEnabled() failed
+
+    Locator:  locator('#library-save')
+    Expected: enabled
+    Received: disabled
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeEnabled" with timeout 5000ms
+      - waiting for locator('#library-save')
+        14 × locator resolved to <button disabled type="button" id="library-save" class="studio-button" data-i18n="Save opened asset revision">Save opened asset revision</button>
+           - unexpected value "disabled"
+
+
+      18 |  await page.reload();await library(page);await select(page);await page.locator('#library-open-asset').click();await expect(page.locator('#studio-library')).not.toBeVisible();expect(await contents(page)).toEqual(before);
+      19 |  // Create a real edit through the editor without replacing its asset association.
+    > 20 |  await setPrimaryColor(page,'#0000ff');await drawAtPixel(page,1,0);await undo(page);await wait(100);await redo(page);await resizeSprite(page,3,3);await library(page);await expect(page.locator('#library-save')).toBeEnabled();await page.locator('#library-name').fill('River');await page.locator('#library-category').fill('rivers');await page.locator('#library-save').click();await ready(page);await expect(page.locator('#library-history li')).toHaveCount(2);
+         |                                                                                                                                                                                                                   ^
+      21 |  const data=await records(page);expect(data.assets[0].name).toBe("River");expect(data.assets[0].category).toBe("rivers");
+      22 |  // Order stores by UUID is unrelated to revision number.
+      23 |  const sorted=data.revisions.sort((a:any,b:any)=>a.number-b.number);expect(sorted.map((r:any)=>r.status)).toEqual(['approved','draft']);expect(data.assets[0].approvedRevisionId).toBe(sorted[0].id);
+        at <repo>/tests/e2e/playwright/integration/library/test-library.spec.ts:20:211
+
+    Error Context: tests/e2e/playwright/tmp/library-test-library-libra-4abaa-al-and-historical-reopening-integration/error-context.md
+
+  1 failed
+    [integration] › tests/e2e/playwright/integration/library/test-library.spec.ts:13:5 › library preserves layered animation, metadata and pixels across reload, approval and historical reopening 

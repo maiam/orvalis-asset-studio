@@ -1,0 +1,23 @@
+
+> piskel@0.15.2-SNAPSHOT unit-tests
+> vitest run
+
+
+ RUN  v5.1.0 <repo>
+
+3:17:14 PM [vite] (client) Failed to load source map for <repo>/src/js/lib/gif/gif.js.
+Error: An error occurred while trying to read the map file at gif.js.map
+Error: ENOENT: no such file or directory, open '<repo>/src/js/lib/gif/gif.js.map'
+    at Object.readFileSync (node:fs:440:20)
+    at file://<repo>/node_modules/vite/dist/node/chunks/node.js:19133:15
+    at readFromFileMap (file://<repo>/node_modules/vite/dist/node/chunks/node.js:18833:13)
+    at exports.fromMapFileComment (file://<repo>/node_modules/vite/dist/node/chunks/node.js:18928:12)
+    at exports.fromMapFileSource (file://<repo>/node_modules/vite/dist/node/chunks/node.js:18939:22)
+    at extractSourcemapFromFile (file://<repo>/node_modules/vite/dist/node/chunks/node.js:19119:87)
+    at loadAndTransform (file://<repo>/node_modules/vite/dist/node/chunks/node.js:19269:22)
+
+ Test Files  35 passed (35)
+      Tests  144 passed (144)
+   Start at  15:17:12
+   Duration  2.06s (worker 56%, setup 30%, import 11%, tests 3%)
+

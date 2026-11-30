@@ -1,0 +1,289 @@
+﻿2026-11-30T18:29:58.4745956Z Current runner version: '2.338.2'
+2026-11-30T18:29:58.4770199Z ##[group]Runner Image Provisioner
+2026-11-30T18:29:58.4771016Z Hosted Compute Agent
+2026-11-30T18:29:58.4771700Z Version: 20261111.635
+2026-11-30T18:29:58.4772276Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-30T18:29:58.4772960Z Build Date: 2026-11-11T01:49:01Z
+2026-11-30T18:29:58.4773571Z Worker ID: {2b650092-17dd-4365-b706-3ce3fcfe2650}
+2026-11-30T18:29:58.4774215Z Region: westus3
+2026-11-30T18:29:58.4775076Z Cloud: Azure
+2026-11-30T18:29:58.4775569Z ##[endgroup]
+2026-11-30T18:29:58.4777026Z ##[group]Operating System
+2026-11-30T18:29:58.4777604Z Ubuntu
+2026-11-30T18:29:58.4778098Z 26.04.1
+2026-11-30T18:29:58.4778618Z LTS
+2026-11-30T18:29:58.4779082Z ##[endgroup]
+2026-11-30T18:29:58.4779580Z ##[group]Runner Image
+2026-11-30T18:29:58.4780131Z Image: ubuntu-26.04
+2026-11-30T18:29:58.4780659Z Version: 20261122.9.1
+2026-11-30T18:29:58.4781853Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+2026-11-30T18:29:58.4783199Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+2026-11-30T18:29:58.4784055Z ##[endgroup]
+2026-11-30T18:29:58.4785220Z ##[group]GITHUB_TOKEN Permissions
+2026-11-30T18:29:58.4787041Z Contents: read
+2026-11-30T18:29:58.4787565Z Metadata: read
+2026-11-30T18:29:58.4788119Z ##[endgroup]
+2026-11-30T18:29:58.4790514Z Secret source: Actions
+2026-11-30T18:29:58.4791378Z Cache mode: write
+2026-11-30T18:29:58.4792036Z Prepare workflow directory
+2026-11-30T18:29:58.5224021Z Prepare all required actions
+2026-11-30T18:29:58.5271571Z Getting action download info
+2026-11-30T18:29:58.8522194Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-11-30T18:29:59.1060494Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-11-30T18:29:59.3021934Z Complete job name: visual
+2026-11-30T18:29:59.3591994Z ##[group]Checking docker version
+2026-11-30T18:29:59.3605079Z ##[command]/usr/bin/docker version --format '{{.Server.APIVersion}}'
+2026-11-30T18:29:59.5973018Z '1.54'
+2026-11-30T18:29:59.5987975Z Docker daemon API version: '1.54'
+2026-11-30T18:29:59.5989214Z ##[command]/usr/bin/docker version --format '{{.Client.APIVersion}}'
+2026-11-30T18:29:59.6543238Z '1.54'
+2026-11-30T18:29:59.6554897Z Docker client API version: '1.54'
+2026-11-30T18:29:59.6560574Z ##[endgroup]
+2026-11-30T18:29:59.6563641Z ##[group]Clean up resources from previous jobs
+2026-11-30T18:29:59.6569576Z ##[command]/usr/bin/docker ps --all --quiet --no-trunc --filter "label=5aeca6"
+2026-11-30T18:29:59.6719994Z ##[command]/usr/bin/docker network prune --force --filter "label=5aeca6"
+2026-11-30T18:29:59.6990689Z ##[endgroup]
+2026-11-30T18:29:59.6991349Z ##[group]Create local container network
+2026-11-30T18:29:59.7002369Z ##[command]/usr/bin/docker network create --label 5aeca6 github_network_b66ad0c679a74554955489af2085542f
+2026-11-30T18:29:59.7462346Z 5e75866a875d0ba6c7cf950581b2feba3cc67eb78a7f25b65def984f507938aa
+2026-11-30T18:29:59.7481720Z ##[endgroup]
+2026-11-30T18:29:59.7505907Z ##[group]Starting job container
+2026-11-30T18:29:59.7528439Z ##[command]/usr/bin/docker pull mcr.microsoft.com/playwright:v1.61.1-noble
+2026-11-30T18:30:00.0550931Z v1.61.1-noble: Pulling from playwright
+2026-11-30T18:30:00.2041097Z 0b569fd65eaf: Pulling fs layer
+2026-11-30T18:30:00.2043136Z dfbf326447c4: Pulling fs layer
+2026-11-30T18:30:00.2045022Z 11a52a28a3f8: Pulling fs layer
+2026-11-30T18:30:00.2046684Z 0e5f8475f38b: Pulling fs layer
+2026-11-30T18:30:00.4948584Z 11a52a28a3f8: Download complete
+2026-11-30T18:30:00.6026283Z 0e5f8475f38b: Download complete
+2026-11-30T18:30:00.9936672Z dfbf326447c4: Download complete
+2026-11-30T18:30:01.2975892Z 0e5f8475f38b: Pull complete
+2026-11-30T18:30:03.3947688Z 11a52a28a3f8: Pull complete
+2026-11-30T18:30:03.3973101Z dfbf326447c4: Pull complete
+2026-11-30T18:30:13.0941699Z 0b569fd65eaf: Download complete
+2026-11-30T18:30:22.3379863Z 0b569fd65eaf: Pull complete
+2026-11-30T18:30:22.3381537Z Digest: sha256:5b8f294aff9041b7191c34a4bab3ac270157a28774d4b0660e9743297b697e48
+2026-11-30T18:30:22.3382601Z Status: Downloaded newer image for mcr.microsoft.com/playwright:v1.61.1-noble
+2026-11-30T18:30:22.3383411Z mcr.microsoft.com/playwright:v1.61.1-noble
+2026-11-30T18:30:22.3496275Z ##[command]/usr/bin/docker create --name 03870368099e40a2a0bad302b711a9c8_mcrmicrosoftcomplaywrightv1611noble_55cb8a --label 5aeca6 --workdir /__w/orvalis-asset-studio/orvalis-asset-studio --network github_network_b66ad0c679a74554955489af2085542f  -e "HOME=/github/home" -e GITHUB_ACTIONS=true -e CI=true -v "/var/run/docker.sock":"/var/run/docker.sock" -v "/home/runner/work":"/__w" -v "/home/runner/actions-runner/cached/2.338.2/externals":"/__e":ro -v "/home/runner/work/_temp":"/__w/_temp" -v "/home/runner/work/_actions":"/__w/_actions" -v "/opt/hostedtoolcache":"/__t" -v "/home/runner/work/_temp/_github_home":"/github/home" -v "/home/runner/work/_temp/_github_workflow":"/github/workflow" --entrypoint "tail" mcr.microsoft.com/playwright:v1.61.1-noble "-f" "/dev/null"
+2026-11-30T18:30:24.6520324Z 08a2d889429aeb79ea57d7e0e8c6b2db8f5bea0167404e638909c6eb595dedb7
+2026-11-30T18:30:24.6542660Z ##[command]/usr/bin/docker start 08a2d889429aeb79ea57d7e0e8c6b2db8f5bea0167404e638909c6eb595dedb7
+2026-11-30T18:30:24.8146383Z 08a2d889429aeb79ea57d7e0e8c6b2db8f5bea0167404e638909c6eb595dedb7
+2026-11-30T18:30:24.8162521Z ##[command]/usr/bin/docker ps --all --filter id=08a2d889429aeb79ea57d7e0e8c6b2db8f5bea0167404e638909c6eb595dedb7 --filter status=running --no-trunc --format "{{.ID}} {{.Status}}"
+2026-11-30T18:30:24.8332964Z 08a2d889429aeb79ea57d7e0e8c6b2db8f5bea0167404e638909c6eb595dedb7 Up Less than a second
+2026-11-30T18:30:24.8349706Z ##[command]/usr/bin/docker inspect --format "{{range .Config.Env}}{{println .}}{{end}}" 08a2d889429aeb79ea57d7e0e8c6b2db8f5bea0167404e638909c6eb595dedb7
+2026-11-30T18:30:24.8474064Z HOME=/github/home
+2026-11-30T18:30:24.8476490Z GITHUB_ACTIONS=true
+2026-11-30T18:30:24.8482335Z CI=true
+2026-11-30T18:30:24.8483158Z PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+2026-11-30T18:30:24.8483794Z LANG=C.UTF-8
+2026-11-30T18:30:24.8484152Z LC_ALL=C.UTF-8
+2026-11-30T18:30:24.8484732Z PLAYWRIGHT_BROWSERS_PATH=/ms-playwright
+2026-11-30T18:30:24.8491864Z ##[endgroup]
+2026-11-30T18:30:24.8501175Z ##[group]Waiting for all services to be ready
+2026-11-30T18:30:24.8502850Z ##[endgroup]
+2026-11-30T18:30:24.8787000Z ##[group]Run actions/checkout@v4
+2026-11-30T18:30:24.8787534Z with:
+2026-11-30T18:30:24.8787788Z   repository: maiam/orvalis-asset-studio
+2026-11-30T18:30:24.8790863Z   token: ***
+2026-11-30T18:30:24.8791093Z   ssh-strict: true
+2026-11-30T18:30:24.8791328Z   ssh-user: git
+2026-11-30T18:30:24.8791586Z   persist-credentials: true
+2026-11-30T18:30:24.8791820Z   clean: true
+2026-11-30T18:30:24.8792044Z   sparse-checkout-cone-mode: true
+2026-11-30T18:30:24.8792306Z   fetch-depth: 1
+2026-11-30T18:30:24.8792511Z   fetch-tags: false
+2026-11-30T18:30:24.8792723Z   show-progress: true
+2026-11-30T18:30:24.8792961Z   lfs: false
+2026-11-30T18:30:24.8793159Z   submodules: false
+2026-11-30T18:30:24.8793377Z   set-safe-directory: true
+2026-11-30T18:30:24.8793635Z   allow-unsafe-pr-checkout: false
+2026-11-30T18:30:24.8794063Z ##[endgroup]
+2026-11-30T18:30:24.8853725Z ##[command]/usr/bin/docker exec  08a2d889429aeb79ea57d7e0e8c6b2db8f5bea0167404e638909c6eb595dedb7 sh -c "cat /etc/*release | grep ^ID"
+2026-11-30T18:30:25.2038607Z Syncing repository: maiam/orvalis-asset-studio
+2026-11-30T18:30:25.2041192Z ##[group]Getting Git version info
+2026-11-30T18:30:25.2041977Z Working directory is '/__w/orvalis-asset-studio/orvalis-asset-studio'
+2026-11-30T18:30:25.2043078Z [command]/usr/bin/git version
+2026-11-30T18:30:25.2043470Z git version 2.43.0
+2026-11-30T18:30:25.2045189Z ##[endgroup]
+2026-11-30T18:30:25.2062193Z Temporarily overriding HOME='/__w/_temp/fe969c21-5d2d-44a8-a943-bfdd840fdb7e' before making global git config changes
+2026-11-30T18:30:25.2063471Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T18:30:25.2067813Z [command]/usr/bin/git config --global --add safe.directory /__w/orvalis-asset-studio/orvalis-asset-studio
+2026-11-30T18:30:25.2101354Z Deleting the contents of '/__w/orvalis-asset-studio/orvalis-asset-studio'
+2026-11-30T18:30:25.2105562Z ##[group]Initializing the repository
+2026-11-30T18:30:25.2109657Z [command]/usr/bin/git init /__w/orvalis-asset-studio/orvalis-asset-studio
+2026-11-30T18:30:25.2137120Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-30T18:30:25.2137840Z hint: is subject to change. To configure the initial branch name to use in all
+2026-11-30T18:30:25.2138552Z hint: of your new repositories, which will suppress this warning, call:
+2026-11-30T18:30:25.2138989Z hint: 
+2026-11-30T18:30:25.2139323Z hint: 	git config --global init.defaultBranch <name>
+2026-11-30T18:30:25.2139642Z hint: 
+2026-11-30T18:30:25.2140030Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-30T18:30:25.2140606Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-30T18:30:25.2141053Z hint: 
+2026-11-30T18:30:25.2141326Z hint: 	git branch -m <name>
+2026-11-30T18:30:25.2150439Z Initialized empty Git repository in /__w/orvalis-asset-studio/orvalis-asset-studio/.git/
+2026-11-30T18:30:25.2160643Z [command]/usr/bin/git remote add origin https://github.com/maiam/orvalis-asset-studio
+2026-11-30T18:30:25.2187057Z ##[endgroup]
+2026-11-30T18:30:25.2187792Z ##[group]Disabling automatic garbage collection
+2026-11-30T18:30:25.2195702Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-30T18:30:25.2221061Z ##[endgroup]
+2026-11-30T18:30:25.2221825Z ##[group]Setting up auth
+2026-11-30T18:30:25.2227206Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T18:30:25.2255129Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T18:30:25.2490628Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T18:30:25.2521985Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T18:30:25.2749253Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T18:30:25.2776696Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T18:30:25.2996059Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-30T18:30:25.3034675Z ##[endgroup]
+2026-11-30T18:30:25.3035464Z ##[group]Fetching the repository
+2026-11-30T18:30:25.3048028Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +2b2689a8810746c4930b6f2920906cd4b4b124d9:refs/remotes/origin/gsd/02-asset-library
+2026-11-30T18:30:26.5156822Z From https://github.com/maiam/orvalis-asset-studio
+2026-11-30T18:30:26.5157589Z  * [new ref]         2b2689a8810746c4930b6f2920906cd4b4b124d9 -> origin/gsd/02-asset-library
+2026-11-30T18:30:26.5175126Z ##[endgroup]
+2026-11-30T18:30:26.5175545Z ##[group]Determining the checkout info
+2026-11-30T18:30:26.5179294Z ##[endgroup]
+2026-11-30T18:30:26.5184722Z [command]/usr/bin/git sparse-checkout disable
+2026-11-30T18:30:26.5219058Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-30T18:30:26.5243518Z ##[group]Checking out the ref
+2026-11-30T18:30:26.5247854Z [command]/usr/bin/git checkout --progress --force -B gsd/02-asset-library refs/remotes/origin/gsd/02-asset-library
+2026-11-30T18:30:26.6003543Z Switched to a new branch 'gsd/02-asset-library'
+2026-11-30T18:30:26.6011318Z branch 'gsd/02-asset-library' set up to track 'origin/gsd/02-asset-library'.
+2026-11-30T18:30:26.6012965Z ##[endgroup]
+2026-11-30T18:30:26.6049345Z [command]/usr/bin/git log -1 --format=%H
+2026-11-30T18:30:26.6071663Z 2b2689a8810746c4930b6f2920906cd4b4b124d9
+2026-11-30T18:30:26.6279373Z ##[group]Run npm ci
+2026-11-30T18:30:26.6279688Z npm ci
+2026-11-30T18:30:26.6282749Z shell: sh -e {0}
+2026-11-30T18:30:26.6282984Z ##[endgroup]
+2026-11-30T18:30:30.4396628Z 
+2026-11-30T18:30:30.4397240Z > piskel@0.15.2-SNAPSHOT prepare
+2026-11-30T18:30:30.4397968Z > husky
+2026-11-30T18:30:30.4398250Z 
+2026-11-30T18:30:30.4794859Z fatal: not in a git directory
+2026-11-30T18:30:30.4879587Z 
+2026-11-30T18:30:30.4880031Z added 166 packages, and audited 167 packages in 4s
+2026-11-30T18:30:30.4880421Z 
+2026-11-30T18:30:30.4882285Z 38 packages are looking for funding
+2026-11-30T18:30:30.4882975Z   run `npm fund` for details
+2026-11-30T18:30:30.4893929Z 
+2026-11-30T18:30:30.4894296Z found 0 vulnerabilities
+2026-11-30T18:30:30.5122408Z ##[group]Run npm run visual -- --repeat-each=3
+2026-11-30T18:30:30.5122801Z npm run visual -- --repeat-each=3
+2026-11-30T18:30:30.5123169Z shell: sh -e {0}
+2026-11-30T18:30:30.5123384Z ##[endgroup]
+2026-11-30T18:30:30.6393382Z 
+2026-11-30T18:30:30.6394156Z > piskel@0.15.2-SNAPSHOT visual
+2026-11-30T18:30:30.6394773Z > npx playwright test --project=visual --workers=2 --repeat-each=3
+2026-11-30T18:30:30.6395065Z 
+2026-11-30T18:30:37.8263411Z [WebServer] [EMPTY_IMPORT_META] `import.meta` may not be a valid syntax with the `iife` output format.
+2026-11-30T18:30:37.8265519Z [WebServer]    ╭─[ src/js/studio/library/EditorBridge.ts:1:1 ]
+2026-11-30T18:30:37.8266473Z [WebServer]    │
+2026-11-30T18:30:37.8267363Z [WebServer]  1 │ import { LayerUtils } from "@/utils/LayerUtils";
+2026-11-30T18:30:37.8268227Z [WebServer]    │ │ 
+2026-11-30T18:30:37.8270701Z [WebServer]    │ ╰─ This `import.meta` will be replaced with an empty object (`{}`) automatically. If this is desired, you can suppress this warning by adding `transform.define: { 'import.meta': {} }`. If `import.meta` needs to be kept as-is, you need to set the output format to `esm`.
+2026-11-30T18:30:37.8275186Z [WebServer]    │ 
+2026-11-30T18:30:37.8277012Z [WebServer]    │ Help: If you want to polyfill `import.meta.url` like Rollup does, check out the Document: https://rolldown.rs/in-depth/non-esm-output-formats#well-known-import-meta-properties
+2026-11-30T18:30:37.8280532Z [WebServer] ───╯
+2026-11-30T18:30:37.8281083Z [WebServer] 
+2026-11-30T18:30:37.8287008Z [WebServer] [EMPTY_IMPORT_META] `import.meta` may not be a valid syntax with the `iife` output format.
+2026-11-30T18:30:37.8288174Z [WebServer]     ╭─[ \0vite/preload-helper.js:34:8 ]
+2026-11-30T18:30:37.8288906Z [WebServer]     │
+2026-11-30T18:30:37.8289826Z [WebServer]  34 │          if (import.meta.resolve) return new URL(import.meta.resolve(specifier));
+2026-11-30T18:30:37.8290692Z [WebServer]     │              ─────┬─────  
+2026-11-30T18:30:37.8292701Z [WebServer]     │                   ╰─────── This `import.meta` will be replaced with an empty object (`{}`) automatically. If this is desired, you can suppress this warning by adding `transform.define: { 'import.meta': {} }`. If `import.meta` needs to be kept as-is, you need to set the output format to `esm`.
+2026-11-30T18:30:37.8295832Z [WebServer] ────╯
+2026-11-30T18:30:37.8296332Z [WebServer] 
+2026-11-30T18:30:37.8297181Z [WebServer] [EMPTY_IMPORT_META] `import.meta` may not be a valid syntax with the `iife` output format.
+2026-11-30T18:30:37.8298827Z [WebServer]     ╭─[ \0vite/preload-helper.js:34:44 ]
+2026-11-30T18:30:37.8299707Z [WebServer]     │
+2026-11-30T18:30:37.8300486Z [WebServer]  34 │          if (import.meta.resolve) return new URL(import.meta.resolve(specifier));
+2026-11-30T18:30:37.8301461Z [WebServer]     │                                                  ─────┬─────  
+2026-11-30T18:30:37.8303506Z [WebServer]     │                                                       ╰─────── This `import.meta` will be replaced with an empty object (`{}`) automatically. If this is desired, you can suppress this warning by adding `transform.define: { 'import.meta': {} }`. If `import.meta` needs to be kept as-is, you need to set the output format to `esm`.
+2026-11-30T18:30:37.8305827Z [WebServer] ────╯
+2026-11-30T18:30:37.8306156Z [WebServer] 
+2026-11-30T18:30:37.8306740Z [WebServer] [EMPTY_IMPORT_META] `import.meta` may not be a valid syntax with the `iife` output format.
+2026-11-30T18:30:37.8307541Z [WebServer]     ╭─[ \0vite/preload-helper.js:38:5 ]
+2026-11-30T18:30:37.8307995Z [WebServer]     │
+2026-11-30T18:30:37.8308401Z [WebServer]  38 │           import.meta.url
+2026-11-30T18:30:37.8308888Z [WebServer]     │           ─────┬─────  
+2026-11-30T18:30:37.8315021Z [WebServer]     │                ╰─────── This `import.meta` will be replaced with an empty object (`{}`) automatically. If this is desired, you can suppress this warning by adding `transform.define: { 'import.meta': {} }`. If `import.meta` needs to be kept as-is, you need to set the output format to `esm`.
+2026-11-30T18:30:37.8316272Z [WebServer]     │ 
+2026-11-30T18:30:37.8317311Z [WebServer]     │ Help: If you want to polyfill `import.meta.url` like Rollup does, check out the Document: https://rolldown.rs/in-depth/non-esm-output-formats#well-known-import-meta-properties
+2026-11-30T18:30:37.8318092Z [WebServer] ────╯
+2026-11-30T18:30:37.8318302Z [WebServer] 
+2026-11-30T18:30:37.8318651Z [WebServer] [PLUGIN_TIMINGS] JavaScript callbacks ran for 3.0s of the 3.1s build (98%).
+2026-11-30T18:30:37.8319062Z [WebServer] 
+2026-11-30T18:30:37.8319366Z [WebServer]   total  %build  calls   avg   max  callback
+2026-11-30T18:30:37.8319906Z [WebServer]    2.8s     91%      1  2.8s  2.8s  plugin piskel-bundle-classic · generateBundle
+2026-11-30T18:30:37.8320442Z [WebServer]       -       -      2     -     -  plugin vite:worker · load
+2026-11-30T18:30:37.8320782Z [WebServer] 
+2026-11-30T18:30:37.8321137Z [WebServer] A "-" means calls of that hook overlapped, so their times include other work.
+2026-11-30T18:30:37.8321681Z [WebServer] To see how much CPU time that hook uses, run the build with `node --cpu-prof`.
+2026-11-30T18:30:37.8322091Z [WebServer] 
+2026-11-30T18:30:37.8322455Z [WebServer] Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+2026-11-30T18:30:37.8322869Z [WebServer] 
+2026-11-30T18:30:40.1612129Z 
+2026-11-30T18:30:40.1612700Z Running 252 tests using 2 workers
+2026-11-30T18:31:41.8915045Z ················································································
+2026-11-30T18:32:43.6271309Z ················································································
+2026-11-30T18:33:45.2196175Z ················································································
+2026-11-30T18:33:54.2172671Z ············
+2026-11-30T18:33:54.2181260Z   252 passed (3.4m)
+2026-11-30T18:33:54.2461455Z ##[group]Run npm run visual:storyboard
+2026-11-30T18:33:54.2461781Z npm run visual:storyboard
+2026-11-30T18:33:54.2462200Z shell: sh -e {0}
+2026-11-30T18:33:54.2462410Z ##[endgroup]
+2026-11-30T18:33:54.3790509Z 
+2026-11-30T18:33:54.3791131Z > piskel@0.15.2-SNAPSHOT visual:storyboard
+2026-11-30T18:33:54.3791738Z > node scripts/visual-storyboard.js
+2026-11-30T18:33:54.3792059Z 
+2026-11-30T18:33:54.4194113Z 96 screenshots in 16 areas: tests/e2e/playwright/tmp-visual-storyboard/index.html
+2026-11-30T18:33:54.4352848Z ##[group]Run actions/upload-artifact@v4
+2026-11-30T18:33:54.4353153Z with:
+2026-11-30T18:33:54.4353365Z   name: visual-storyboard
+2026-11-30T18:33:54.4353651Z   path: tests/e2e/playwright/tmp-visual-storyboard
+2026-11-30T18:33:54.4353955Z   if-no-files-found: warn
+2026-11-30T18:33:54.4354187Z   compression-level: 6
+2026-11-30T18:33:54.4354401Z   overwrite: false
+2026-11-30T18:33:54.4354852Z   include-hidden-files: false
+2026-11-30T18:33:54.4355092Z ##[endgroup]
+2026-11-30T18:33:54.4358757Z ##[command]/usr/bin/docker exec  08a2d889429aeb79ea57d7e0e8c6b2db8f5bea0167404e638909c6eb595dedb7 sh -c "cat /etc/*release | grep ^ID"
+2026-11-30T18:33:54.6994053Z (node:3636) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-11-30T18:33:54.6995452Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-11-30T18:33:54.7049840Z With the provided path, there will be 1 file uploaded
+2026-11-30T18:33:54.7051193Z Artifact name is valid!
+2026-11-30T18:33:54.7052445Z Root directory input is valid!
+2026-11-30T18:33:55.0699303Z Beginning upload of artifact content to blob storage
+2026-11-30T18:33:55.1732110Z (node:3636) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-11-30T18:33:55.7159736Z Uploaded bytes 1757649
+2026-11-30T18:33:55.7777921Z Finished uploading artifact content to blob storage!
+2026-11-30T18:33:55.7780515Z SHA256 digest of uploaded artifact zip is 6322c5ef18228412a7b18241fa76e0a9c8f9b4bbd3f93ea0cc9c31dfe5673593
+2026-11-30T18:33:55.7781430Z Finalizing artifact upload
+2026-11-30T18:33:56.1845346Z Artifact visual-storyboard.zip successfully finalized. Artifact ID 15410730030
+2026-11-30T18:33:56.1847211Z Artifact visual-storyboard has been successfully uploaded! Final size is 1757649 bytes. Artifact ID is 15410730030
+2026-11-30T18:33:56.1853521Z Artifact download URL: https://github.com/maiam/orvalis-asset-studio/actions/runs/46484869154/artifacts/15410730030
+2026-11-30T18:33:56.2070033Z Post job cleanup.
+2026-11-30T18:33:56.2078011Z ##[command]/usr/bin/docker exec  08a2d889429aeb79ea57d7e0e8c6b2db8f5bea0167404e638909c6eb595dedb7 sh -c "cat /etc/*release | grep ^ID"
+2026-11-30T18:33:56.3824710Z [command]/usr/bin/git version
+2026-11-30T18:33:56.3876709Z git version 2.43.0
+2026-11-30T18:33:56.3926561Z Temporarily overriding HOME='/__w/_temp/ad046167-302b-4b09-80f2-7b1ed23c1c39' before making global git config changes
+2026-11-30T18:33:56.3927806Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-30T18:33:56.3928886Z [command]/usr/bin/git config --global --add safe.directory /__w/orvalis-asset-studio/orvalis-asset-studio
+2026-11-30T18:33:56.3966772Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-30T18:33:56.3998184Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-30T18:33:56.4237117Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-30T18:33:56.4276235Z http.https://github.com/.extraheader
+2026-11-30T18:33:56.4335794Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-11-30T18:33:56.4344429Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-30T18:33:56.4673425Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-30T18:33:56.4709888Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-30T18:33:56.5093526Z Stop and remove container: 03870368099e40a2a0bad302b711a9c8_mcrmicrosoftcomplaywrightv1611noble_55cb8a
+2026-11-30T18:33:56.5098643Z ##[command]/usr/bin/docker rm --force 08a2d889429aeb79ea57d7e0e8c6b2db8f5bea0167404e638909c6eb595dedb7
+2026-11-30T18:33:56.6016948Z 08a2d889429aeb79ea57d7e0e8c6b2db8f5bea0167404e638909c6eb595dedb7
+2026-11-30T18:33:56.6045282Z Remove container network: github_network_b66ad0c679a74554955489af2085542f
+2026-11-30T18:33:56.6050224Z ##[command]/usr/bin/docker network rm github_network_b66ad0c679a74554955489af2085542f
+2026-11-30T18:33:56.6628497Z github_network_b66ad0c679a74554955489af2085542f
+2026-11-30T18:33:56.6700802Z Cleaning up orphan processes
+2026-11-30T18:33:56.7029187Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

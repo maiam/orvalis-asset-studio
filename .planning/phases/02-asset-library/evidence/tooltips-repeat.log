@@ -1,0 +1,109 @@
+
+> piskel@0.15.2-SNAPSHOT visual
+> npx playwright test --project=visual --workers=2 tests/e2e/playwright/visual/feedback.spec.ts -g Tooltips --repeat-each=20
+
+
+Running 60 tests using 2 workers
+
+(node:72550) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:72551) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   2 [visual] › tests/e2e/playwright/visual/feedback.spec.ts:108:7 › Tooltips › shows the shortcut of a tool, on the right @drawing-tools.tooltips (919ms)
+  ✓   1 [visual] › tests/e2e/playwright/visual/feedback.spec.ts:108:7 › Tooltips › shows the shortcut of a tool, on the right @drawing-tools.tooltips (920ms)
+  ✓   3 [visual] › tests/e2e/playwright/visual/feedback.spec.ts:119:7 › Tooltips › shows formatted text on a drawer icon, on the left @settings.drawers (849ms)
+  ✓   4 [visual] › tests/e2e/playwright/visual/feedback.spec.ts:119:7 › Tooltips › shows formatted text on a drawer icon, on the left @settings.drawers (847ms)
+  ✓   5 [visual] › tests/e2e/playwright/visual/feedback.spec.ts:130:7 › Tooltips › shows a simple tooltip on top of a button @layers.add (824ms)
+  ✓   6 [visual] › tests/e2e/playwright/visual/feedback.spec.ts:130:7 › Tooltips › shows a simple tooltip on top of a button @layers.add (822ms)
+(node:72567) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:72568) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   7 [visual] › tests/e2e/playwright/visual/feedback.spec.ts:108:7 › Tooltips › shows the shortcut of a tool, on the right @drawing-tools.tooltips (877ms)
+  ✓   8 [visual] › tests/e2e/playwright/visual/feedback.spec.ts:108:7 › Tooltips › shows the shortcut of a tool, on the right @drawing-tools.tooltips (877ms)
+  ✓   9 [visual] › tests/e2e/playwright/visual/feedback.spec.ts:119:7 › Tooltips › shows formatted text on a drawer icon, on the left @settings.drawers (821ms)
+  ✓  10 [visual] › tests/e2e/playwright/visual/feedback.spec.ts:119:7 › Tooltips › shows formatted text on a drawer icon, on the left @settings.drawers (821ms)
+  ✓  12 [visual] › tests/e2e/playwright/visual/feedback.spec.ts:130:7 › Tooltips › shows a simple tooltip on top of a button @layers.add (836ms)
+  ✓  11 [visual] › tests/e2e/playwright/visual/feedback.spec.ts:130:7 › Tooltips › shows a simple tooltip on top of a button @layers.add (837ms)
+(node:72582) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:72581) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  13 [visual] › tests/e2e/playwright/visual/feedback.spec.ts:108:7 › Tooltips › shows the shortcut of a tool, on the right @drawing-tools.tooltips (878ms)
+  ✓  14 [visual] › tests/e2e/playwright/visual/feedback.spec.ts:108:7 › Tooltips › shows the shortcut of a tool, on the right @drawing-tools.tooltips (879ms)
+  ✓  16 [visual] › tests/e2e/playwright/visual/feedback.spec.ts:119:7 › Tooltips › shows formatted text on a drawer icon, on the left @settings.drawers (835ms)
+  ✓  15 [visual] › tests/e2e/playwright/visual/feedback.spec.ts:119:7 › Tooltips › shows formatted text on a drawer icon, on the left @settings.drawers (835ms)
+  ✓  18 [visual] › tests/e2e/playwright/visual/feedback.spec.ts:130:7 › Tooltips › shows a simple tooltip on top of a button @layers.add (856ms)
+  ✓  17 [visual] › tests/e2e/playwright/visual/feedback.spec.ts:130:7 › Tooltips › shows a simple tooltip on top of a button @layers.add (856ms)
+(node:72595) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:72596) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  20 [visual] › tests/e2e/playwright/visual/feedback.spec.ts:108:7 › Tooltips › shows the shortcut of a tool, on the right @drawing-tools.tooltips (871ms)
+  ✓  19 [visual] › tests/e2e/playwright/visual/feedback.spec.ts:108:7 › Tooltips › shows the shortcut of a tool, on the right @drawing-tools.tooltips (871ms)
+  ✓  21 [visual] › tests/e2e/playwright/visual/feedback.spec.ts:119:7 › Tooltips › shows formatted text on a drawer icon, on the left @settings.drawers (837ms)
+  ✓  22 [visual] › tests/e2e/playwright/visual/feedback.spec.ts:119:7 › Tooltips › shows formatted text on a drawer icon, on the left @settings.drawers (836ms)
+  ✓  24 [visual] › tests/e2e/playwright/visual/feedback.spec.ts:130:7 › Tooltips › shows a simple tooltip on top of a button @layers.add (836ms)
+  ✓  23 [visual] › tests/e2e/playwright/visual/feedback.spec.ts:130:7 › Tooltips › shows a simple tooltip on top of a button @layers.add (836ms)
+(node:72612) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:72611) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  25 [visual] › tests/e2e/playwright/visual/feedback.spec.ts:108:7 › Tooltips › shows the shortcut of a tool, on the right @drawing-tools.tooltips (866ms)
+  ✓  26 [visual] › tests/e2e/playwright/visual/feedback.spec.ts:108:7 › Tooltips › shows the shortcut of a tool, on the right @drawing-tools.tooltips (866ms)
+  ✓  27 [visual] › tests/e2e/playwright/visual/feedback.spec.ts:119:7 › Tooltips › shows formatted text on a drawer icon, on the left @settings.drawers (852ms)
+  ✓  28 [visual] › tests/e2e/playwright/visual/feedback.spec.ts:119:7 › Tooltips › shows formatted text on a drawer icon, on the left @settings.drawers (852ms)
+  ✓  29 [visual] › tests/e2e/playwright/visual/feedback.spec.ts:130:7 › Tooltips › shows a simple tooltip on top of a button @layers.add (855ms)
+  ✓  30 [visual] › tests/e2e/playwright/visual/feedback.spec.ts:130:7 › Tooltips › shows a simple tooltip on top of a button @layers.add (854ms)
+(node:72628) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:72629) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  32 [visual] › tests/e2e/playwright/visual/feedback.spec.ts:108:7 › Tooltips › shows the shortcut of a tool, on the right @drawing-tools.tooltips (874ms)
+  ✓  31 [visual] › tests/e2e/playwright/visual/feedback.spec.ts:108:7 › Tooltips › shows the shortcut of a tool, on the right @drawing-tools.tooltips (873ms)
+  ✓  33 [visual] › tests/e2e/playwright/visual/feedback.spec.ts:119:7 › Tooltips › shows formatted text on a drawer icon, on the left @settings.drawers (836ms)
+  ✓  34 [visual] › tests/e2e/playwright/visual/feedback.spec.ts:119:7 › Tooltips › shows formatted text on a drawer icon, on the left @settings.drawers (836ms)
+  ✓  35 [visual] › tests/e2e/playwright/visual/feedback.spec.ts:130:7 › Tooltips › shows a simple tooltip on top of a button @layers.add (839ms)
+  ✓  36 [visual] › tests/e2e/playwright/visual/feedback.spec.ts:130:7 › Tooltips › shows a simple tooltip on top of a button @layers.add (838ms)
+(node:72658) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:72659) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  37 [visual] › tests/e2e/playwright/visual/feedback.spec.ts:108:7 › Tooltips › shows the shortcut of a tool, on the right @drawing-tools.tooltips (871ms)
+  ✓  38 [visual] › tests/e2e/playwright/visual/feedback.spec.ts:108:7 › Tooltips › shows the shortcut of a tool, on the right @drawing-tools.tooltips (873ms)
+  ✓  39 [visual] › tests/e2e/playwright/visual/feedback.spec.ts:119:7 › Tooltips › shows formatted text on a drawer icon, on the left @settings.drawers (851ms)
+  ✓  40 [visual] › tests/e2e/playwright/visual/feedback.spec.ts:119:7 › Tooltips › shows formatted text on a drawer icon, on the left @settings.drawers (851ms)
+  ✓  41 [visual] › tests/e2e/playwright/visual/feedback.spec.ts:130:7 › Tooltips › shows a simple tooltip on top of a button @layers.add (840ms)
+  ✓  42 [visual] › tests/e2e/playwright/visual/feedback.spec.ts:130:7 › Tooltips › shows a simple tooltip on top of a button @layers.add (842ms)
+(node:72673) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:72672) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  44 [visual] › tests/e2e/playwright/visual/feedback.spec.ts:108:7 › Tooltips › shows the shortcut of a tool, on the right @drawing-tools.tooltips (870ms)
+  ✓  43 [visual] › tests/e2e/playwright/visual/feedback.spec.ts:108:7 › Tooltips › shows the shortcut of a tool, on the right @drawing-tools.tooltips (872ms)
+  ✓  46 [visual] › tests/e2e/playwright/visual/feedback.spec.ts:119:7 › Tooltips › shows formatted text on a drawer icon, on the left @settings.drawers (820ms)
+  ✓  45 [visual] › tests/e2e/playwright/visual/feedback.spec.ts:119:7 › Tooltips › shows formatted text on a drawer icon, on the left @settings.drawers (820ms)
+  ✓  47 [visual] › tests/e2e/playwright/visual/feedback.spec.ts:130:7 › Tooltips › shows a simple tooltip on top of a button @layers.add (837ms)
+  ✓  48 [visual] › tests/e2e/playwright/visual/feedback.spec.ts:130:7 › Tooltips › shows a simple tooltip on top of a button @layers.add (838ms)
+(node:72686) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:72687) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  50 [visual] › tests/e2e/playwright/visual/feedback.spec.ts:108:7 › Tooltips › shows the shortcut of a tool, on the right @drawing-tools.tooltips (877ms)
+  ✓  49 [visual] › tests/e2e/playwright/visual/feedback.spec.ts:108:7 › Tooltips › shows the shortcut of a tool, on the right @drawing-tools.tooltips (880ms)
+  ✓  52 [visual] › tests/e2e/playwright/visual/feedback.spec.ts:119:7 › Tooltips › shows formatted text on a drawer icon, on the left @settings.drawers (833ms)
+  ✓  51 [visual] › tests/e2e/playwright/visual/feedback.spec.ts:119:7 › Tooltips › shows formatted text on a drawer icon, on the left @settings.drawers (835ms)
+  ✓  54 [visual] › tests/e2e/playwright/visual/feedback.spec.ts:130:7 › Tooltips › shows a simple tooltip on top of a button @layers.add (858ms)
+  ✓  53 [visual] › tests/e2e/playwright/visual/feedback.spec.ts:130:7 › Tooltips › shows a simple tooltip on top of a button @layers.add (857ms)
+(node:72700) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:72701) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  55 [visual] › tests/e2e/playwright/visual/feedback.spec.ts:108:7 › Tooltips › shows the shortcut of a tool, on the right @drawing-tools.tooltips (902ms)
+  ✓  56 [visual] › tests/e2e/playwright/visual/feedback.spec.ts:108:7 › Tooltips › shows the shortcut of a tool, on the right @drawing-tools.tooltips (903ms)
+  ✓  57 [visual] › tests/e2e/playwright/visual/feedback.spec.ts:119:7 › Tooltips › shows formatted text on a drawer icon, on the left @settings.drawers (852ms)
+  ✓  58 [visual] › tests/e2e/playwright/visual/feedback.spec.ts:119:7 › Tooltips › shows formatted text on a drawer icon, on the left @settings.drawers (852ms)
+  ✓  60 [visual] › tests/e2e/playwright/visual/feedback.spec.ts:130:7 › Tooltips › shows a simple tooltip on top of a button @layers.add (838ms)
+  ✓  59 [visual] › tests/e2e/playwright/visual/feedback.spec.ts:130:7 › Tooltips › shows a simple tooltip on top of a button @layers.add (841ms)
+
+  60 passed (29.5s)

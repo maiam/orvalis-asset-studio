@@ -13,9 +13,22 @@ direita e quadros na parte inferior. “Arquivos locais” usa os salvamentos do
 navegador; “Abrir .piskel” e “Importar imagem” usam os importadores existentes.
 Salvar como `.piskel` gera um arquivo portátil do desenho.
 
+A **Biblioteca de assets**, na lateral de arquivos, organiza projetos Orvalis,
+MundoBlocos e projetos livres neste navegador. Crie um projeto e salve o desenho
+como novo asset ou importe PNG/`.piskel` (incluindo formatos antigos). Busque por
+nome/categoria, abra um asset para editar e use “Salvar revisão do asset aberto”.
+Nome, categoria e documento são gravados juntos. Renomear mantém a identidade;
+duplicar cria outro asset em rascunho. Aprovar uma revisão não aprova edições
+posteriores. O histórico permite reabrir versões anteriores.
+
+“Exportar backup do projeto” gera `.orvalis.json` com todo o histórico e os arquivos.
+“Restaurar backup” preserva IDs; se o projeto já existir, escolha restaurar como
+projeto separado para manter ambos. Os dados pertencem à origem deste navegador;
+o backup portátil permite movê-los. Salvamentos antigos e exportação `.piskel`
+continuam disponíveis pelos controles existentes.
+
 O [estado GSD](.planning/STATE.md) registra o que foi verificado e os próximos
-passos. Biblioteca de projetos e demais entregas futuras estão nos planos das
-fases seguintes. Nenhuma versão de lançamento foi aprovada ou publicada.
+passos. As demais entregas futuras estão nos planos das fases seguintes. Nenhuma versão de lançamento foi aprovada ou publicada.
 A licença e os créditos originais são preservados; ícones e rampas da interface
 Orvalis têm fontes reproduzíveis no repositório.
 

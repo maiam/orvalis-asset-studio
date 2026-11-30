@@ -1,0 +1,128 @@
+[
+  {
+    "name": "color-picker--short-window.png",
+    "width": 1280,
+    "height": 580,
+    "oldWidth": 1280,
+    "oldHeight": 580,
+    "changed": 828,
+    "bbox": [
+      252,
+      351,
+      274,
+      386
+    ]
+  },
+  {
+    "name": "layout--high-density.png",
+    "width": 1280,
+    "height": 720,
+    "oldWidth": 1280,
+    "oldHeight": 720,
+    "changed": 5436,
+    "bbox": [
+      124,
+      351,
+      274,
+      386
+    ]
+  },
+  {
+    "name": "layout--performance-warning.png",
+    "width": 1280,
+    "height": 720,
+    "oldWidth": 1280,
+    "oldHeight": 720,
+    "changed": 5436,
+    "bbox": [
+      124,
+      351,
+      274,
+      386
+    ]
+  },
+  {
+    "name": "layout--sprite-tall.png",
+    "width": 1280,
+    "height": 720,
+    "oldWidth": 1280,
+    "oldHeight": 720,
+    "changed": 5436,
+    "bbox": [
+      124,
+      351,
+      274,
+      386
+    ]
+  },
+  {
+    "name": "layout--sprite-wide.png",
+    "width": 1280,
+    "height": 720,
+    "oldWidth": 1280,
+    "oldHeight": 720,
+    "changed": 5436,
+    "bbox": [
+      124,
+      351,
+      274,
+      386
+    ]
+  },
+  {
+    "name": "layout--window-1280x720.png",
+    "width": 1280,
+    "height": 720,
+    "oldWidth": 1280,
+    "oldHeight": 720,
+    "changed": 5436,
+    "bbox": [
+      124,
+      351,
+      274,
+      386
+    ]
+  },
+  {
+    "name": "layout--window-1920x1080.png",
+    "width": 1920,
+    "height": 1080,
+    "oldWidth": 1920,
+    "oldHeight": 1080,
+    "changed": 5436,
+    "bbox": [
+      124,
+      351,
+      274,
+      386
+    ]
+  },
+  {
+    "name": "settings--drawer-open-page.png",
+    "width": 1280,
+    "height": 720,
+    "oldWidth": 1280,
+    "oldHeight": 720,
+    "changed": 5436,
+    "bbox": [
+      124,
+      351,
+      274,
+      386
+    ]
+  },
+  {
+    "name": "studio--portuguese.png",
+    "width": 1280,
+    "height": 720,
+    "oldWidth": 1280,
+    "oldHeight": 720,
+    "changed": 5436,
+    "bbox": [
+      124,
+      351,
+      274,
+      386
+    ]
+  }
+]

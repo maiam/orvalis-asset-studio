@@ -4,7 +4,7 @@ Fase 00: remediação técnica e substituição autorizada dos ícones herdados 
 geometria original v01 verificadas. CI final concluída com sucesso. Fechamento técnico em
 phases/00-foundation/CLOSURE.md.
 Plano completo das fases 01–11 detalhado a pedido do usuário.
-Fase 01 verificada tecnicamente: interface, timeline e idiomas.
+Fases 01 e 02 verificadas tecnicamente: interface, timeline, idiomas e biblioteca local.
 Nenhuma versão de lançamento aprovada ou publicada.
 Ver PLAN.md, ROADMAP.md, REQUIREMENTS.md, TRACEABILITY.md e VALIDATION.md.
 
@@ -81,13 +81,29 @@ Não houve alteração de código, schema, dependência ou configuração de pub
 - VERIFICATION.md e evidências em phases/01-identity-interface/.
 - Histórico, licença, lockfile, visibilidade pública e publicação desativada mantidos.
 
-Próxima ação do roteiro: incremento 02.01 de phases/02-asset-library/PLAN.md.
-A Fase 02 e posteriores continuam planejadas, sem implementação. Não há arte,
+A Fase 02 foi autorizada e implementada posteriormente; fechamento abaixo. Não há arte,
 tag, pacote ou release aprovado/publicado. O fechamento técnico não presume
 aprovação artística do usuário.
 
-## Fase 02 iniciada
+## Fechamento da Fase 02
 
-Autorizada pelo usuário em 2026-11-30. Branch gsd/02-asset-library.
-Contrato em phases/02-asset-library/SCHEMA.md; início de 02.01, armazenamento
-isolado e fixtures antes da interface e dos dados reais. Não iniciada a Fase 03.
+- Código verificado: 2b2689a8810746c4930b6f2920906cd4b4b124d9.
+- CI final: https://github.com/maiam/orvalis-asset-studio/actions/runs/46484869154
+- Linux/macOS: 144 unitários e 808 integrações por sistema, todos PASS.
+- Visual: 252 execuções (84 × 3), todas PASS; zero retries e tolerância extra.
+- Nenhum flaky reportado. Instalação, lint (8 avisos herdados), TypeScript,
+  spec-check (324 claims), audit (0), 132 derivados e build/gates: PASS.
+- Biblioteca com projetos, importação PNG/.piskel v0/v1/v2, busca, filtro,
+  edição/rename/clone, revisões, aprovação por revisão e backup portátil.
+- IndexedDB próprio; transações, conflitos em duas abas e fechamento durante
+  gravação testados. RGBA exato preservado por complemento versionado do documento.
+- 96 capturas revistas: 83 idênticas, 9 alteradas apenas no botão e 4 novas.
+- Falhas intermediárias e correções registradas na verificação da fase.
+- Banco legado preservado; histórico, licença, dependências e visibilidade pública
+  mantidos; publicação automática continua desativada.
+
+Ver phases/02-asset-library/VERIFICATION.md, SCHEMA.md e evidence/.
+Próxima ação do roteiro: incremento 03.01 de phases/03-precision-editor/PLAN.md.
+Fases 03–11 continuam planejadas, sem implementação. Não há arte, tag, pacote ou
+release aprovado/publicado. Aprovação local de asset é estado da revisão, não
+aprovação de lançamento do produto.

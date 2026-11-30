@@ -1,6 +1,7 @@
 # Fase 02 — Biblioteca local de assets
 
-Versão alvo: 0.3.0. Implementação autorizada e em verificação; ver SCHEMA.md e VERIFICATION.md.
+Versão alvo: 0.3.0 (não publicada). Incrementos 02.01–02.06 implementados e
+verificados em 2026-11-30; ver SCHEMA.md e VERIFICATION.md.
 Entrada: Fase 01 tecnicamente verificada. Saída: todos os critérios abaixo com evidência real.
 
 ## Objetivo e entrega
@@ -33,7 +34,8 @@ arquivo editável, PNG derivado e estado de aprovação.
 - `src/js/utils/serialization/Deserializer.ts`
 - `src/js/service/BackupService.ts`
 
-Os contratos adicionais descritos no plano são propostas, não módulos já implementados.
+Contratos implementados em src/js/studio/library: Schema, Repository, EditorBridge
+e LibraryPanel; armazenamento legado preservado e formatos de documento reutilizados.
 
 ## Critérios observáveis
 

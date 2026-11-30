@@ -1,0 +1,34 @@
+
+> piskel@0.15.2-SNAPSHOT visual
+> npx playwright test --project=visual --workers=2 tests/e2e/playwright/visual/library.spec.ts --repeat-each=5
+
+
+Running 15 tests using 2 workers
+
+(node:70767) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:70766) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   2 [visual] › tests/e2e/playwright/visual/library.spec.ts:4:5 › shows the empty local library and portable backup controls (1.5s)
+  ✓   1 [visual] › tests/e2e/playwright/visual/library.spec.ts:4:5 › shows the empty local library and portable backup controls (1.5s)
+  ✓   4 [visual] › tests/e2e/playwright/visual/library.spec.ts:10:5 › shows a project asset, approval and revision history (1.4s)
+  ✓   3 [visual] › tests/e2e/playwright/visual/library.spec.ts:10:5 › shows a project asset, approval and revision history (1.4s)
+  ✓   5 [visual] › tests/e2e/playwright/visual/library.spec.ts:17:5 › shows Portuguese library in a small window (1.3s)
+  ✓   6 [visual] › tests/e2e/playwright/visual/library.spec.ts:17:5 › shows Portuguese library in a small window (1.3s)
+(node:70794) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:70793) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   7 [visual] › tests/e2e/playwright/visual/library.spec.ts:4:5 › shows the empty local library and portable backup controls (1.4s)
+  ✓   8 [visual] › tests/e2e/playwright/visual/library.spec.ts:4:5 › shows the empty local library and portable backup controls (1.4s)
+  ✓  10 [visual] › tests/e2e/playwright/visual/library.spec.ts:10:5 › shows a project asset, approval and revision history (1.4s)
+  ✓   9 [visual] › tests/e2e/playwright/visual/library.spec.ts:10:5 › shows a project asset, approval and revision history (1.4s)
+  ✓  12 [visual] › tests/e2e/playwright/visual/library.spec.ts:17:5 › shows Portuguese library in a small window (1.2s)
+  ✓  11 [visual] › tests/e2e/playwright/visual/library.spec.ts:17:5 › shows Portuguese library in a small window (1.2s)
+(node:70807) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  13 [visual] › tests/e2e/playwright/visual/library.spec.ts:4:5 › shows the empty local library and portable backup controls (1.4s)
+  ✓  14 [visual] › tests/e2e/playwright/visual/library.spec.ts:10:5 › shows a project asset, approval and revision history (1.4s)
+  ✓  15 [visual] › tests/e2e/playwright/visual/library.spec.ts:17:5 › shows Portuguese library in a small window (1.2s)
+
+  15 passed (13.4s)

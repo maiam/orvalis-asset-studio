@@ -123,6 +123,6 @@ ordem de frames, armazenamento ou exportação para fazer testes passarem.
 
 ## Próxima ação concreta
 
-Fase 01 implementada e verificada; ver phases/01-identity-interface/VERIFICATION.md
-e CI 46456845541. Próxima ação do roteiro: incremento 02.01 do plano da biblioteca
-local. Fases 02–11 continuam planejadas, sem implementação.
+Fases 01 e 02 implementadas e verificadas; ver os respectivos VERIFICATION.md
+e CIs 46456845541 e 46484869154. Próxima ação do roteiro: incremento 03.01 de
+phases/03-precision-editor/PLAN.md. Fases 03–11 continuam planejadas, sem implementação.

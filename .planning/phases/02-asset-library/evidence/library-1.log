@@ -1,0 +1,66 @@
+
+Running 6 tests using 1 worker
+
+(node:65674) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✘  1 [integration] › tests/e2e/playwright/integration/library/test-library.spec.ts:13:5 › library preserves layered animation, metadata and pixels across reload, approval and historical reopening (2.9s)
+(node:65687) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  2 [integration] › tests/e2e/playwright/integration/library/test-library.spec.ts:27:5 › search, rename and duplicate preserve identity and isolate projects (1.6s)
+  ✘  3 [integration] › tests/e2e/playwright/integration/library/test-library.spec.ts:35:5 › imports actual PNG and piskel files and round-trips a project backup (137ms)
+(node:65696) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  4 [integration] › tests/e2e/playwright/integration/library/test-library.spec.ts:47:5 › two tabs detect a stale save and preserve the winning revision (3.3s)
+  ✓  5 [integration] › tests/e2e/playwright/integration/library/test-library.spec.ts:54:5 › quota failure leaves previous document readable and displays a storage error (1.4s)
+  ✓  6 [integration] › tests/e2e/playwright/integration/library/test-library.spec.ts:60:5 › native modal is usable in Portuguese in a small window with focus restoration (1.2s)
+
+
+  1) [integration] › tests/e2e/playwright/integration/library/test-library.spec.ts:13:5 › library preserves layered animation, metadata and pixels across reload, approval and historical reopening 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+    @@ -6,11 +6,11 @@
+        ],
+        "layers": Array [
+          Object {
+            "frames": Array [
+              Array [
+    -           2147483903,
+    +           4278190335,
+                0,
+                0,
+                0,
+              ],
+              Array [
+
+      16 |  const before=await contents(page);await library(page);await create(page);await saveNew(page);
+      17 |  await page.locator('#library-details button').filter({hasText:/^approved$/}).click();await ready(page);await expect(page.locator('#library-details')).toContainText('approved');
+    > 18 |  await page.reload();await library(page);await select(page);await page.locator('#library-open-asset').click();await expect(page.locator('#studio-library')).not.toBeVisible();expect(await contents(page)).toEqual(before);
+         |                                                                                                                                                                                                            ^
+      19 |  // Create a real edit through the editor without replacing its asset association.
+      20 |  await setPrimaryColor(page,'#0000ff');await drawAtPixel(page,1,0);await library(page);await page.locator('#library-save').click();await ready(page);await expect(page.locator('#library-history li')).toHaveCount(2);
+      21 |  const data=await records(page);expect(data.assets[0].approvedRevisionId).toBe(data.revisions[0].id);
+        at <repo>/tests/e2e/playwright/integration/library/test-library.spec.ts:18:204
+
+    Error Context: tests/e2e/playwright/tmp/library-test-library-libra-4abaa-al-and-historical-reopening-integration/error-context.md
+
+  2) [integration] › tests/e2e/playwright/integration/library/test-library.spec.ts:35:5 › imports actual PNG and piskel files and round-trips a project backup 
+
+    Error: page.evaluate: TypeError: Cannot read properties of undefined (reading 'Serializer')
+        at eval (eval at evaluate (:303:30), <anonymous>:3:45)
+        at UtilityScript.evaluate (<anonymous>:305:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:44)
+        at eval (eval at evaluate (:303:30), <anonymous>:3:45)
+        at UtilityScript.evaluate (<anonymous>:305:16)
+        at UtilityScript.<anonymous> (<anonymous>:1:44)
+        at <repo>/tests/e2e/playwright/integration/library/test-library.spec.ts:37:25
+
+    Error Context: tests/e2e/playwright/tmp/library-test-library-impor-76c9a-ound-trips-a-project-backup-integration/error-context.md
+
+  2 failed
+    [integration] › tests/e2e/playwright/integration/library/test-library.spec.ts:13:5 › library preserves layered animation, metadata and pixels across reload, approval and historical reopening 
+    [integration] › tests/e2e/playwright/integration/library/test-library.spec.ts:35:5 › imports actual PNG and piskel files and round-trips a project backup 
+  4 passed (12.1s)

@@ -76,3 +76,24 @@ e eventos, com sortable/scroll horizontal. Diálogos encerram DOM antigo ao fech
 contêm navegação de foco e devolvem foco ao elemento que os abriu.
 A lateral usa salvamentos locais/importadores existentes. Biblioteca de projetos,
 novo schema e persistência adicional não foram implementados nesta fase.
+
+## Fase 02 — biblioteca local
+
+LibraryRepository usa banco IndexedDB orvalis.asset-library separado. Projects,
+assets e revisions têm UUIDs estáveis; asset.version é comparado dentro da mesma
+transação que grava head e revisão. Promise só resolve no commit. Revisões de
+conteúdo são imutáveis; aprovação é vinculada à revisão, sem promover edições
+posteriores. Clone cria novo asset/revisão, e restauração histórica cria nova head
+por salvamento normal. O banco Piskel e seus controladores seguem independentes.
+
+EditorBridge conserva .piskel e usa Serializer/Deserializer, Frame/Layer/Piskel e
+renderização existentes. Snapshot agrega PNG/thumbnail e bytes RGBA exatos, pois o
+canvas quantiza cores de alpha baixo; hash cobre o documento e seus complementos.
+Captura é consistente antes de qualquer await; um salvamento só limpa o indicador
+de alterações se o desenho ainda corresponder ao snapshot confirmado.
+
+Backup portátil JSON v1 leva todo o projeto e histórico; validação e migração por
+cópia precedem a transação. Colisão é erro ou cópia com remapeamento explícito.
+Schema futuro não é rebaixado. LibraryPanel oferece projeto, busca, importação,
+revisões e backup em diálogo nativo acessível, com strings pt-BR/en. A biblioteca
+pertence à origem do navegador, sem sincronização, pasta do Mac ou serviço remoto.

@@ -1,0 +1,175 @@
+update	Check that the new baselines are stable	﻿2026-11-30T16:54:54.8063484Z ##[group]Run npm run visual -- --repeat-each=3
+update	Check that the new baselines are stable	2026-11-30T16:54:54.8063912Z ^[[36;1mnpm run visual -- --repeat-each=3^[[0m
+update	Check that the new baselines are stable	2026-11-30T16:54:54.8064304Z shell: sh -e {0}
+update	Check that the new baselines are stable	2026-11-30T16:54:54.8064520Z ##[endgroup]
+update	Check that the new baselines are stable	2026-11-30T16:54:54.9593495Z 
+update	Check that the new baselines are stable	2026-11-30T16:54:54.9594112Z > piskel@0.15.2-SNAPSHOT visual
+update	Check that the new baselines are stable	2026-11-30T16:54:54.9594716Z > npx playwright test --project=visual --workers=2 --repeat-each=3
+update	Check that the new baselines are stable	2026-11-30T16:54:54.9595159Z 
+update	Check that the new baselines are stable	2026-11-30T16:55:02.1335751Z [WebServer] [EMPTY_IMPORT_META] `import.meta` may not be a valid syntax with the `iife` output format.
+update	Check that the new baselines are stable	2026-11-30T16:55:02.1337986Z [WebServer]    ╭─[ src/js/studio/library/EditorBridge.ts:1:1 ]
+update	Check that the new baselines are stable	2026-11-30T16:55:02.1339403Z [WebServer]    │
+update	Check that the new baselines are stable	2026-11-30T16:55:02.1340582Z [WebServer]  1 │ import { LayerUtils } from "@/utils/LayerUtils";
+update	Check that the new baselines are stable	2026-11-30T16:55:02.1341670Z [WebServer]    │ │ 
+update	Check that the new baselines are stable	2026-11-30T16:55:02.1344085Z [WebServer]    │ ╰─ This `import.meta` will be replaced with an empty object (`{}`) automatically. If this is desired, you can suppress this warning by adding `transform.define: { 'import.meta': {} }`. If `import.meta` needs to be kept as-is, you need to set the output format to `esm`.
+update	Check that the new baselines are stable	2026-11-30T16:55:02.1346162Z [WebServer]    │ 
+update	Check that the new baselines are stable	2026-11-30T16:55:02.1348331Z [WebServer]    │ Help: If you want to polyfill `import.meta.url` like Rollup does, check out the Document: https://rolldown.rs/in-depth/non-esm-output-formats#well-known-import-meta-properties
+update	Check that the new baselines are stable	2026-11-30T16:55:02.1350166Z [WebServer] ───╯
+update	Check that the new baselines are stable	2026-11-30T16:55:02.1350705Z [WebServer] 
+update	Check that the new baselines are stable	2026-11-30T16:55:02.1351694Z [WebServer] [EMPTY_IMPORT_META] `import.meta` may not be a valid syntax with the `iife` output format.
+update	Check that the new baselines are stable	2026-11-30T16:55:02.1352784Z [WebServer]     ╭─[ \0vite/preload-helper.js:34:8 ]
+update	Check that the new baselines are stable	2026-11-30T16:55:02.1353330Z [WebServer]     │
+update	Check that the new baselines are stable	2026-11-30T16:55:02.1354124Z [WebServer]  34 │          if (import.meta.resolve) return new URL(import.meta.resolve(specifier));
+update	Check that the new baselines are stable	2026-11-30T16:55:02.1355014Z [WebServer]     │              ─────┬─────  
+update	Check that the new baselines are stable	2026-11-30T16:55:02.1357313Z [WebServer]     │                   ╰─────── This `import.meta` will be replaced with an empty object (`{}`) automatically. If this is desired, you can suppress this warning by adding `transform.define: { 'import.meta': {} }`. If `import.meta` needs to be kept as-is, you need to set the output format to `esm`.
+update	Check that the new baselines are stable	2026-11-30T16:55:02.1361236Z [WebServer] ────╯
+update	Check that the new baselines are stable	2026-11-30T16:55:02.1361542Z [WebServer] 
+update	Check that the new baselines are stable	2026-11-30T16:55:02.1362105Z [WebServer] [EMPTY_IMPORT_META] `import.meta` may not be a valid syntax with the `iife` output format.
+update	Check that the new baselines are stable	2026-11-30T16:55:02.1362901Z [WebServer]     ╭─[ \0vite/preload-helper.js:34:44 ]
+update	Check that the new baselines are stable	2026-11-30T16:55:02.1363340Z [WebServer]     │
+update	Check that the new baselines are stable	2026-11-30T16:55:02.1363975Z [WebServer]  34 │          if (import.meta.resolve) return new URL(import.meta.resolve(specifier));
+update	Check that the new baselines are stable	2026-11-30T16:55:02.1364972Z [WebServer]     │                                                  ─────┬─────  
+update	Check that the new baselines are stable	2026-11-30T16:55:02.1366447Z [WebServer]     │                                                       ╰─────── This `import.meta` will be replaced with an empty object (`{}`) automatically. If this is desired, you can suppress this warning by adding `transform.define: { 'import.meta': {} }`. If `import.meta` needs to be kept as-is, you need to set the output format to `esm`.
+update	Check that the new baselines are stable	2026-11-30T16:55:02.1368214Z [WebServer] ────╯
+update	Check that the new baselines are stable	2026-11-30T16:55:02.1368427Z [WebServer] 
+update	Check that the new baselines are stable	2026-11-30T16:55:02.1368834Z [WebServer] [EMPTY_IMPORT_META] `import.meta` may not be a valid syntax with the `iife` output format.
+update	Check that the new baselines are stable	2026-11-30T16:55:02.1369395Z [WebServer]     ╭─[ \0vite/preload-helper.js:38:5 ]
+update	Check that the new baselines are stable	2026-11-30T16:55:02.1369707Z [WebServer]     │
+update	Check that the new baselines are stable	2026-11-30T16:55:02.1369962Z [WebServer]  38 │           import.meta.url
+update	Check that the new baselines are stable	2026-11-30T16:55:02.1370287Z [WebServer]     │           ─────┬─────  
+update	Check that the new baselines are stable	2026-11-30T16:55:02.1371566Z [WebServer]     │                ╰─────── This `import.meta` will be replaced with an empty object (`{}`) automatically. If this is desired, you can suppress this warning by adding `transform.define: { 'import.meta': {} }`. If `import.meta` needs to be kept as-is, you need to set the output format to `esm`.
+update	Check that the new baselines are stable	2026-11-30T16:55:02.1372914Z [WebServer]     │ 
+update	Check that the new baselines are stable	2026-11-30T16:55:02.1373779Z [WebServer]     │ Help: If you want to polyfill `import.meta.url` like Rollup does, check out the Document: https://rolldown.rs/in-depth/non-esm-output-formats#well-known-import-meta-properties
+update	Check that the new baselines are stable	2026-11-30T16:55:02.1374629Z [WebServer] ────╯
+update	Check that the new baselines are stable	2026-11-30T16:55:02.1401707Z [WebServer] 
+update	Check that the new baselines are stable	2026-11-30T16:55:02.1402324Z [WebServer] [PLUGIN_TIMINGS] JavaScript callbacks ran for 3.2s of the 3.3s build (98%).
+update	Check that the new baselines are stable	2026-11-30T16:55:02.1402976Z [WebServer] 
+update	Check that the new baselines are stable	2026-11-30T16:55:02.1403338Z [WebServer]   total  %build  calls   avg   max  callback
+update	Check that the new baselines are stable	2026-11-30T16:55:02.1404185Z [WebServer]    3.0s     91%      1  3.0s  3.0s  plugin piskel-bundle-classic · generateBundle
+update	Check that the new baselines are stable	2026-11-30T16:55:02.1404993Z [WebServer]       -       -      2     -     -  plugin vite:worker · load
+update	Check that the new baselines are stable	2026-11-30T16:55:02.1405605Z [WebServer] 
+update	Check that the new baselines are stable	2026-11-30T16:55:02.1406240Z [WebServer] A "-" means calls of that hook overlapped, so their times include other work.
+update	Check that the new baselines are stable	2026-11-30T16:55:02.1407432Z [WebServer] To see how much CPU time that hook uses, run the build with `node --cpu-prof`.
+update	Check that the new baselines are stable	2026-11-30T16:55:02.1408104Z [WebServer] 
+update	Check that the new baselines are stable	2026-11-30T16:55:02.1408690Z [WebServer] Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+update	Check that the new baselines are stable	2026-11-30T16:55:02.1409506Z [WebServer] 
+update	Check that the new baselines are stable	2026-11-30T16:55:03.9582900Z 
+update	Check that the new baselines are stable	2026-11-30T16:55:03.9583481Z Running 252 tests using 2 workers
+update	Check that the new baselines are stable	2026-11-30T16:56:09.0370833Z ·································F··············································
+update	Check that the new baselines are stable	2026-11-30T16:57:13.4960501Z ··········································F·····································
+update	Check that the new baselines are stable	2026-11-30T16:58:16.8458187Z ················································································
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1414761Z ············
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1442667Z 
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1444390Z   1) [visual] › tests/e2e/playwright/visual/feedback.spec.ts:103:7 › Tooltips › shows the shortcut of a tool, on the right @drawing-tools.tooltips 
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1445550Z 
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1445913Z     Error: expect(locator).toHaveScreenshot(expected) failed
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1446402Z 
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1446585Z     Locator: locator('.tooltip.in')
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1447469Z       143 pixels (ratio 0.05 of all image pixels) are different.
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1447980Z 
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1448225Z       Snapshot: feedback--tooltip-tool-right.png
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1448619Z 
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1448764Z     Call log:
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1449453Z       - Expect "soft toHaveScreenshot(feedback--tooltip-tool-right.png)" with timeout 5000ms
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1450350Z         - verifying given screenshot expectation
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1450904Z       - waiting for locator('.tooltip.in')
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1451705Z         - locator resolved to <div class="tooltip fade right in">…</div>
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1452109Z       - taking element screenshot
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1452389Z         - disabled all CSS animations
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1452666Z       - waiting for fonts to load...
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1452936Z       - fonts loaded
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1453177Z       - attempting scroll into view action
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1453471Z         - waiting for element to be stable
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1454294Z       - 143 pixels (ratio 0.05 of all image pixels) are different.
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1454669Z       - waiting 100ms before taking screenshot
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1454975Z       - waiting for locator('.tooltip.in')
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1455422Z         - locator resolved to <div class="tooltip fade right in">…</div>
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1455850Z       - taking element screenshot
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1456126Z         - disabled all CSS animations
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1456397Z       - waiting for fonts to load...
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1457134Z       - fonts loaded
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1457620Z       - attempting scroll into view action
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1458155Z         - waiting for element to be stable
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1458597Z       - captured a stable screenshot
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1459111Z       - 143 pixels (ratio 0.05 of all image pixels) are different.
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1459899Z 
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1459906Z 
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1460093Z        at tests/e2e/playwright/testutils.ts:3800
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1460451Z 
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1460623Z       3798 |   options?: { mask?: Locator[] }
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1461102Z       3799 | ): Promise<void> => {
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1461686Z     > 3800 |   await expect.soft(target).toHaveScreenshot(`${name}.png`, options);
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1462314Z            |                             ^
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1462709Z       3801 | };
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1462992Z       3802 |
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1463501Z       3803 | /** Wait for the debounced relayout of the canvas, after a load or a resize */
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1464609Z         at expectVisualState (/__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/testutils.ts:3800:29)
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1465901Z         at /__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/feedback.spec.ts:110:30
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1467741Z 
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1468528Z     attachment #1: feedback--tooltip-tool-right (image/png) ────────────────────────────────────────
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1469594Z     Expected: tests/e2e/playwright/visual/snapshots/feedback--tooltip-tool-right.png
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1471047Z     Received: tests/e2e/playwright/tmp/feedback-Tooltips-shows-the-shortcut-of-a-tool-on-the-right-visual/feedback--tooltip-tool-right-actual.png
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1472966Z     Diff:     tests/e2e/playwright/tmp/feedback-Tooltips-shows-the-shortcut-of-a-tool-on-the-right-visual/feedback--tooltip-tool-right-diff.png
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1474494Z     ────────────────────────────────────────────────────────────────────────────────────────────────
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1474960Z 
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1475728Z     Error Context: tests/e2e/playwright/tmp/feedback-Tooltips-shows-the-shortcut-of-a-tool-on-the-right-visual/error-context.md
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1476800Z 
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1477666Z   2) [visual] › tests/e2e/playwright/visual/feedback.spec.ts:125:7 › Tooltips › shows a simple tooltip on top of a button @layers.add 
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1478467Z 
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1478724Z     Error: expect(locator).toHaveScreenshot(expected) failed
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1479478Z 
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1479633Z     Locator: locator('.tooltip.in')
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1480154Z       1045 pixels (ratio 0.23 of all image pixels) are different.
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1480562Z 
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1480742Z       Snapshot: feedback--tooltip-top.png
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1481058Z 
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1481179Z     Call log:
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1481750Z       - Expect "soft toHaveScreenshot(feedback--tooltip-top.png)" with timeout 5000ms
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1482496Z         - verifying given screenshot expectation
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1482981Z       - waiting for locator('.tooltip.in')
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1483665Z         - locator resolved to <div class="tooltip fade top in">…</div>
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1484243Z       - taking element screenshot
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1484688Z         - disabled all CSS animations
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1485114Z       - waiting for fonts to load...
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1485511Z       - fonts loaded
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1485892Z       - attempting scroll into view action
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1486365Z         - waiting for element to be stable
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1487112Z       - 1045 pixels (ratio 0.23 of all image pixels) are different.
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1487691Z       - waiting 100ms before taking screenshot
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1488164Z       - waiting for locator('.tooltip.in')
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1488832Z         - locator resolved to <div class="tooltip fade top in">…</div>
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1489541Z       - taking element screenshot
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1489957Z         - disabled all CSS animations
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1490343Z       - waiting for fonts to load...
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1490709Z       - fonts loaded
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1491041Z       - attempting scroll into view action
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1491764Z         - waiting for element to be stable
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1492220Z       - captured a stable screenshot
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1492744Z       - 1045 pixels (ratio 0.23 of all image pixels) are different.
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1493173Z 
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1493180Z 
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1493359Z        at tests/e2e/playwright/testutils.ts:3800
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1493709Z 
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1493865Z       3798 |   options?: { mask?: Locator[] }
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1494316Z       3799 | ): Promise<void> => {
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1494908Z     > 3800 |   await expect.soft(target).toHaveScreenshot(`${name}.png`, options);
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1495533Z            |                             ^
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1495915Z       3801 | };
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1496202Z       3802 |
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1497199Z       3803 | /** Wait for the debounced relayout of the canvas, after a load or a resize */
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1498394Z         at expectVisualState (/__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/testutils.ts:3800:29)
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1499711Z         at /__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/feedback.spec.ts:132:30
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1500436Z 
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1501080Z     attachment #1: feedback--tooltip-top (image/png) ───────────────────────────────────────────────
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1502074Z     Expected: tests/e2e/playwright/visual/snapshots/feedback--tooltip-top.png
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1503529Z     Received: tests/e2e/playwright/tmp/feedback-Tooltips-shows-a-simple-tooltip-on-top-of-a-button-visual-repeat1/feedback--tooltip-top-actual.png
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1505546Z     Diff:     tests/e2e/playwright/tmp/feedback-Tooltips-shows-a-simple-tooltip-on-top-of-a-button-visual-repeat1/feedback--tooltip-top-diff.png
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1507327Z     ────────────────────────────────────────────────────────────────────────────────────────────────
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1507830Z 
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1508695Z     Error Context: tests/e2e/playwright/tmp/feedback-Tooltips-shows-a-simple-tooltip-on-top-of-a-button-visual-repeat1/error-context.md
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1509762Z 
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1509872Z   2 failed
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1510943Z     [visual] › tests/e2e/playwright/visual/feedback.spec.ts:103:7 › Tooltips › shows the shortcut of a tool, on the right @drawing-tools.tooltips 
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1512928Z     [visual] › tests/e2e/playwright/visual/feedback.spec.ts:125:7 › Tooltips › shows a simple tooltip on top of a button @layers.add 
+update	Check that the new baselines are stable	2026-11-30T16:58:26.1513896Z   250 passed (3.5m)
+update	Check that the new baselines are stable	2026-11-30T16:58:26.2281370Z ##[error]Process completed with exit code 1.

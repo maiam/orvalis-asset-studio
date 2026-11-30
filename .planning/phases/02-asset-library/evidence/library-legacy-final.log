@@ -1,0 +1,45 @@
+
+Running 8 tests using 1 worker
+
+(node:73247) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [integration] › tests/e2e/playwright/integration/library/test-library.spec.ts:13:5 › library preserves layered animation, metadata and pixels across reload, approval and historical reopening (3.5s)
+  ✓  2 [integration] › tests/e2e/playwright/integration/library/test-library.spec.ts:27:5 › search, rename and duplicate preserve identity and isolate projects (1.5s)
+  ✓  3 [integration] › tests/e2e/playwright/integration/library/test-library.spec.ts:35:5 › imports actual PNG and piskel files and round-trips a project backup (2.6s)
+  ✓  4 [integration] › tests/e2e/playwright/integration/library/test-library.spec.ts:48:5 › two tabs detect a stale save and preserve the winning revision (3.3s)
+  ✓  5 [integration] › tests/e2e/playwright/integration/library/test-library.spec.ts:55:5 › quota failure leaves previous document readable and displays a storage error (1.3s)
+  ✓  6 [integration] › tests/e2e/playwright/integration/library/test-library.spec.ts:61:5 › native modal is usable in Portuguese in a small window with focus restoration (1.2s)
+  ✓  7 [integration] › tests/e2e/playwright/integration/library/test-library.spec.ts:65:5 › closing a tab during a real pending write cannot publish a partial revision (2.6s)
+  ✘  8 [integration] › tests/e2e/playwright/integration/library/test-library.spec.ts:74:5 › library imports legacy piskel v0 and v1 through the existing decoders (6.2s)
+
+
+  1) [integration] › tests/e2e/playwright/integration/library/test-library.spec.ts:74:5 › library imports legacy piskel v0 and v1 through the existing decoders 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('.library-asset')
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" with timeout 5000ms
+      - waiting for locator('.library-asset')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      80 |    await page.locator('#library-name').fill('Legacy '+index);
+      81 |    await page.locator('#library-import').setInputFiles({name:'legacy-v'+index+'.piskel',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(files[index]))});
+    > 82 |    await expect(page.locator('.library-asset')).toHaveCount(index+1);await ready(page);
+         |                                                 ^
+      83 |    await page.locator('#library-open-asset').click();await expect(page.locator('#studio-library')).not.toBeVisible();
+      84 |    expect(await getPixelColor(page,0,0)).toBe(0x800000ff);expect(await getPixelColor(page,1,1)).toBe(0xff00ff00);
+      85 |  }
+        at <repo>/tests/e2e/playwright/integration/library/test-library.spec.ts:82:49
+
+    Error Context: tests/e2e/playwright/tmp/library-test-library-libra-bf767-rough-the-existing-decoders-integration/error-context.md
+
+  1 failed
+    [integration] › tests/e2e/playwright/integration/library/test-library.spec.ts:74:5 › library imports legacy piskel v0 and v1 through the existing decoders 
+  7 passed (23.3s)

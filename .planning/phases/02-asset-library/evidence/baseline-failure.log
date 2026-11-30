@@ -1,0 +1,120 @@
+update	Check that the new baselines are stable	﻿2026-11-30T16:45:59.5193393Z ##[group]Run npm run visual -- --repeat-each=3
+update	Check that the new baselines are stable	2026-11-30T16:45:59.5193833Z ^[[36;1mnpm run visual -- --repeat-each=3^[[0m
+update	Check that the new baselines are stable	2026-11-30T16:45:59.5194233Z shell: sh -e {0}
+update	Check that the new baselines are stable	2026-11-30T16:45:59.5194461Z ##[endgroup]
+update	Check that the new baselines are stable	2026-11-30T16:45:59.6663111Z 
+update	Check that the new baselines are stable	2026-11-30T16:45:59.6663621Z > piskel@0.15.2-SNAPSHOT visual
+update	Check that the new baselines are stable	2026-11-30T16:45:59.6664432Z > npx playwright test --project=visual --workers=2 --repeat-each=3
+update	Check that the new baselines are stable	2026-11-30T16:45:59.6664859Z 
+update	Check that the new baselines are stable	2026-11-30T16:46:06.4378657Z [WebServer] [EMPTY_IMPORT_META] `import.meta` may not be a valid syntax with the `iife` output format.
+update	Check that the new baselines are stable	2026-11-30T16:46:06.4379940Z [WebServer]    ╭─[ src/js/studio/library/EditorBridge.ts:1:1 ]
+update	Check that the new baselines are stable	2026-11-30T16:46:06.4380502Z [WebServer]    │
+update	Check that the new baselines are stable	2026-11-30T16:46:06.4381043Z [WebServer]  1 │ import { LayerUtils } from "@/utils/LayerUtils";
+update	Check that the new baselines are stable	2026-11-30T16:46:06.4381638Z [WebServer]    │ │ 
+update	Check that the new baselines are stable	2026-11-30T16:46:06.4383283Z [WebServer]    │ ╰─ This `import.meta` will be replaced with an empty object (`{}`) automatically. If this is desired, you can suppress this warning by adding `transform.define: { 'import.meta': {} }`. If `import.meta` needs to be kept as-is, you need to set the output format to `esm`.
+update	Check that the new baselines are stable	2026-11-30T16:46:06.4387427Z [WebServer]    │ 
+update	Check that the new baselines are stable	2026-11-30T16:46:06.4388975Z [WebServer]    │ Help: If you want to polyfill `import.meta.url` like Rollup does, check out the Document: https://rolldown.rs/in-depth/non-esm-output-formats#well-known-import-meta-properties
+update	Check that the new baselines are stable	2026-11-30T16:46:06.4390341Z [WebServer] ───╯
+update	Check that the new baselines are stable	2026-11-30T16:46:06.4390699Z [WebServer] 
+update	Check that the new baselines are stable	2026-11-30T16:46:06.4391369Z [WebServer] [EMPTY_IMPORT_META] `import.meta` may not be a valid syntax with the `iife` output format.
+update	Check that the new baselines are stable	2026-11-30T16:46:06.4392187Z [WebServer]     ╭─[ \0vite/preload-helper.js:34:8 ]
+update	Check that the new baselines are stable	2026-11-30T16:46:06.4392640Z [WebServer]     │
+update	Check that the new baselines are stable	2026-11-30T16:46:06.4393258Z [WebServer]  34 │          if (import.meta.resolve) return new URL(import.meta.resolve(specifier));
+update	Check that the new baselines are stable	2026-11-30T16:46:06.4393959Z [WebServer]     │              ─────┬─────  
+update	Check that the new baselines are stable	2026-11-30T16:46:06.4395659Z [WebServer]     │                   ╰─────── This `import.meta` will be replaced with an empty object (`{}`) automatically. If this is desired, you can suppress this warning by adding `transform.define: { 'import.meta': {} }`. If `import.meta` needs to be kept as-is, you need to set the output format to `esm`.
+update	Check that the new baselines are stable	2026-11-30T16:46:06.4397592Z [WebServer] ────╯
+update	Check that the new baselines are stable	2026-11-30T16:46:06.4397845Z [WebServer] 
+update	Check that the new baselines are stable	2026-11-30T16:46:06.4398264Z [WebServer] [EMPTY_IMPORT_META] `import.meta` may not be a valid syntax with the `iife` output format.
+update	Check that the new baselines are stable	2026-11-30T16:46:06.4398846Z [WebServer]     ╭─[ \0vite/preload-helper.js:34:44 ]
+update	Check that the new baselines are stable	2026-11-30T16:46:06.4399163Z [WebServer]     │
+update	Check that the new baselines are stable	2026-11-30T16:46:06.4399608Z [WebServer]  34 │          if (import.meta.resolve) return new URL(import.meta.resolve(specifier));
+update	Check that the new baselines are stable	2026-11-30T16:46:06.4400250Z [WebServer]     │                                                  ─────┬─────  
+update	Check that the new baselines are stable	2026-11-30T16:46:06.4401923Z [WebServer]     │                                                       ╰─────── This `import.meta` will be replaced with an empty object (`{}`) automatically. If this is desired, you can suppress this warning by adding `transform.define: { 'import.meta': {} }`. If `import.meta` needs to be kept as-is, you need to set the output format to `esm`.
+update	Check that the new baselines are stable	2026-11-30T16:46:06.4403363Z [WebServer] ────╯
+update	Check that the new baselines are stable	2026-11-30T16:46:06.4403573Z [WebServer] 
+update	Check that the new baselines are stable	2026-11-30T16:46:06.4403975Z [WebServer] [EMPTY_IMPORT_META] `import.meta` may not be a valid syntax with the `iife` output format.
+update	Check that the new baselines are stable	2026-11-30T16:46:06.4404539Z [WebServer]     ╭─[ \0vite/preload-helper.js:38:5 ]
+update	Check that the new baselines are stable	2026-11-30T16:46:06.4404851Z [WebServer]     │
+update	Check that the new baselines are stable	2026-11-30T16:46:06.4405235Z [WebServer]  38 │           import.meta.url
+update	Check that the new baselines are stable	2026-11-30T16:46:06.4405792Z [WebServer]     │           ─────┬─────  
+update	Check that the new baselines are stable	2026-11-30T16:46:06.4408042Z [WebServer]     │                ╰─────── This `import.meta` will be replaced with an empty object (`{}`) automatically. If this is desired, you can suppress this warning by adding `transform.define: { 'import.meta': {} }`. If `import.meta` needs to be kept as-is, you need to set the output format to `esm`.
+update	Check that the new baselines are stable	2026-11-30T16:46:06.4410081Z [WebServer]     │ 
+update	Check that the new baselines are stable	2026-11-30T16:46:06.4411451Z [WebServer]     │ Help: If you want to polyfill `import.meta.url` like Rollup does, check out the Document: https://rolldown.rs/in-depth/non-esm-output-formats#well-known-import-meta-properties
+update	Check that the new baselines are stable	2026-11-30T16:46:06.4412801Z [WebServer] ────╯
+update	Check that the new baselines are stable	2026-11-30T16:46:06.4413119Z [WebServer] 
+update	Check that the new baselines are stable	2026-11-30T16:46:06.4413655Z [WebServer] [PLUGIN_TIMINGS] JavaScript callbacks ran for 3.1s of the 3.1s build (98%).
+update	Check that the new baselines are stable	2026-11-30T16:46:06.4414345Z [WebServer] 
+update	Check that the new baselines are stable	2026-11-30T16:46:06.4414791Z [WebServer]   total  %build  calls   avg   max  callback
+update	Check that the new baselines are stable	2026-11-30T16:46:06.4415667Z [WebServer]    2.8s     91%      1  2.8s  2.8s  plugin piskel-bundle-classic · generateBundle
+update	Check that the new baselines are stable	2026-11-30T16:46:06.4443603Z [WebServer]       -       -      2     -     -  plugin vite:worker · load
+update	Check that the new baselines are stable	2026-11-30T16:46:06.4444292Z [WebServer] 
+update	Check that the new baselines are stable	2026-11-30T16:46:06.4444931Z [WebServer] A "-" means calls of that hook overlapped, so their times include other work.
+update	Check that the new baselines are stable	2026-11-30T16:46:06.4445990Z [WebServer] To see how much CPU time that hook uses, run the build with `node --cpu-prof`.
+update	Check that the new baselines are stable	2026-11-30T16:46:06.4446885Z [WebServer] 
+update	Check that the new baselines are stable	2026-11-30T16:46:06.4447534Z [WebServer] Learn more at https://rolldown.rs/reference/InputOptions.checks#bundlertimings
+update	Check that the new baselines are stable	2026-11-30T16:46:06.4448354Z [WebServer] 
+update	Check that the new baselines are stable	2026-11-30T16:46:07.0222970Z 
+update	Check that the new baselines are stable	2026-11-30T16:46:07.0223593Z Running 252 tests using 2 workers
+update	Check that the new baselines are stable	2026-11-30T16:47:10.9085480Z ················································································
+update	Check that the new baselines are stable	2026-11-30T16:48:14.2787281Z ·························································F······················
+update	Check that the new baselines are stable	2026-11-30T16:49:18.2764478Z ················································································
+update	Check that the new baselines are stable	2026-11-30T16:49:27.2228926Z ············
+update	Check that the new baselines are stable	2026-11-30T16:49:27.2250764Z 
+update	Check that the new baselines are stable	2026-11-30T16:49:27.2252391Z   1) [visual] › tests/e2e/playwright/visual/library.spec.ts:10:5 › shows a project asset, approval and revision history 
+update	Check that the new baselines are stable	2026-11-30T16:49:27.2259749Z 
+update	Check that the new baselines are stable	2026-11-30T16:49:27.2260372Z     Error: expect(locator).toHaveScreenshot(expected) failed
+update	Check that the new baselines are stable	2026-11-30T16:49:27.2260942Z 
+update	Check that the new baselines are stable	2026-11-30T16:49:27.2261142Z     Locator: locator('#studio-library')
+update	Check that the new baselines are stable	2026-11-30T16:49:27.2261889Z       51 pixels (ratio 0.01 of all image pixels) are different.
+update	Check that the new baselines are stable	2026-11-30T16:49:27.2262490Z 
+update	Check that the new baselines are stable	2026-11-30T16:49:27.2262736Z       Snapshot: library--project.png
+update	Check that the new baselines are stable	2026-11-30T16:49:27.2263143Z 
+update	Check that the new baselines are stable	2026-11-30T16:49:27.2263337Z     Call log:
+update	Check that the new baselines are stable	2026-11-30T16:49:27.2264100Z       - Expect "soft toHaveScreenshot(library--project.png)" with timeout 5000ms
+update	Check that the new baselines are stable	2026-11-30T16:49:27.2264971Z         - verifying given screenshot expectation
+update	Check that the new baselines are stable	2026-11-30T16:49:27.2265633Z       - waiting for locator('#studio-library')
+update	Check that the new baselines are stable	2026-11-30T16:49:27.2268107Z         - locator resolved to <dialog open="" id="studio-library" class="studio-library" aria-labelledby="library-title">…</dialog>
+update	Check that the new baselines are stable	2026-11-30T16:49:27.2269201Z       - taking element screenshot
+update	Check that the new baselines are stable	2026-11-30T16:49:27.2269602Z         - disabled all CSS animations
+update	Check that the new baselines are stable	2026-11-30T16:49:27.2269892Z       - waiting for fonts to load...
+update	Check that the new baselines are stable	2026-11-30T16:49:27.2270182Z       - fonts loaded
+update	Check that the new baselines are stable	2026-11-30T16:49:27.2270423Z       - attempting scroll into view action
+update	Check that the new baselines are stable	2026-11-30T16:49:27.2270727Z         - waiting for element to be stable
+update	Check that the new baselines are stable	2026-11-30T16:49:27.2271403Z       - 51 pixels (ratio 0.01 of all image pixels) are different.
+update	Check that the new baselines are stable	2026-11-30T16:49:27.2271779Z       - waiting 100ms before taking screenshot
+update	Check that the new baselines are stable	2026-11-30T16:49:27.2272094Z       - waiting for locator('#studio-library')
+update	Check that the new baselines are stable	2026-11-30T16:49:27.2272812Z         - locator resolved to <dialog open="" id="studio-library" class="studio-library" aria-labelledby="library-title">…</dialog>
+update	Check that the new baselines are stable	2026-11-30T16:49:27.2273398Z       - taking element screenshot
+update	Check that the new baselines are stable	2026-11-30T16:49:27.2273666Z         - disabled all CSS animations
+update	Check that the new baselines are stable	2026-11-30T16:49:27.2273936Z       - waiting for fonts to load...
+update	Check that the new baselines are stable	2026-11-30T16:49:27.2274204Z       - fonts loaded
+update	Check that the new baselines are stable	2026-11-30T16:49:27.2274435Z       - attempting scroll into view action
+update	Check that the new baselines are stable	2026-11-30T16:49:27.2274719Z         - waiting for element to be stable
+update	Check that the new baselines are stable	2026-11-30T16:49:27.2275188Z       - captured a stable screenshot
+update	Check that the new baselines are stable	2026-11-30T16:49:27.2275513Z       - 51 pixels (ratio 0.01 of all image pixels) are different.
+update	Check that the new baselines are stable	2026-11-30T16:49:27.2275782Z 
+update	Check that the new baselines are stable	2026-11-30T16:49:27.2275788Z 
+update	Check that the new baselines are stable	2026-11-30T16:49:27.2275919Z        at tests/e2e/playwright/testutils.ts:3800
+update	Check that the new baselines are stable	2026-11-30T16:49:27.2276131Z 
+update	Check that the new baselines are stable	2026-11-30T16:49:27.2277073Z       3798 |   options?: { mask?: Locator[] }
+update	Check that the new baselines are stable	2026-11-30T16:49:27.2277690Z       3799 | ): Promise<void> => {
+update	Check that the new baselines are stable	2026-11-30T16:49:27.2278296Z     > 3800 |   await expect.soft(target).toHaveScreenshot(`${name}.png`, options);
+update	Check that the new baselines are stable	2026-11-30T16:49:27.2278924Z            |                             ^
+update	Check that the new baselines are stable	2026-11-30T16:49:27.2279320Z       3801 | };
+update	Check that the new baselines are stable	2026-11-30T16:49:27.2279611Z       3802 |
+update	Check that the new baselines are stable	2026-11-30T16:49:27.2280136Z       3803 | /** Wait for the debounced relayout of the canvas, after a load or a resize */
+update	Check that the new baselines are stable	2026-11-30T16:49:27.2281246Z         at expectVisualState (/__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/testutils.ts:3800:29)
+update	Check that the new baselines are stable	2026-11-30T16:49:27.2282496Z         at /__w/orvalis-asset-studio/orvalis-asset-studio/tests/e2e/playwright/visual/library.spec.ts:14:89
+update	Check that the new baselines are stable	2026-11-30T16:49:27.2283184Z 
+update	Check that the new baselines are stable	2026-11-30T16:49:27.2283822Z     attachment #1: library--project (image/png) ────────────────────────────────────────────────────
+update	Check that the new baselines are stable	2026-11-30T16:49:27.2284740Z     Expected: tests/e2e/playwright/visual/snapshots/library--project.png
+update	Check that the new baselines are stable	2026-11-30T16:49:27.2286097Z     Received: tests/e2e/playwright/tmp/library-shows-a-project-asset-approval-and-revision-history-visual-repeat1/library--project-actual.png
+update	Check that the new baselines are stable	2026-11-30T16:49:27.2288264Z     Diff:     tests/e2e/playwright/tmp/library-shows-a-project-asset-approval-and-revision-history-visual-repeat1/library--project-diff.png
+update	Check that the new baselines are stable	2026-11-30T16:49:27.2289821Z     ────────────────────────────────────────────────────────────────────────────────────────────────
+update	Check that the new baselines are stable	2026-11-30T16:49:27.2290314Z 
+update	Check that the new baselines are stable	2026-11-30T16:49:27.2291095Z     Error Context: tests/e2e/playwright/tmp/library-shows-a-project-asset-approval-and-revision-history-visual-repeat1/error-context.md
+update	Check that the new baselines are stable	2026-11-30T16:49:27.2292059Z 
+update	Check that the new baselines are stable	2026-11-30T16:49:27.2292182Z   1 failed
+update	Check that the new baselines are stable	2026-11-30T16:49:27.2293061Z     [visual] › tests/e2e/playwright/visual/library.spec.ts:10:5 › shows a project asset, approval and revision history 
+update	Check that the new baselines are stable	2026-11-30T16:49:27.2294173Z   251 passed (3.4m)
+update	Check that the new baselines are stable	2026-11-30T16:49:27.2708011Z ##[error]Process completed with exit code 1.
