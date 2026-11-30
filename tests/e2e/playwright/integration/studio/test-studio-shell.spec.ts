@@ -15,8 +15,8 @@ test('Portuguese default, persistent English preference and credits', async ({ p
   await waitForEditorReady(page);
   await expect(page.locator('#studio-language')).toHaveValue('en');
   await page.getByRole('button', { name: 'Credits', exact: true }).click();
-  await expect(page.locator('dialog')).toBeVisible();
-  await expect(page.locator('dialog')).toContainText('Piskel');
+  await expect(page.locator('.studio-credits-dialog')).toBeVisible();
+  await expect(page.locator('.studio-credits-dialog')).toContainText('Piskel');
   await page.keyboard.press('Escape');
   await expect(page.locator('#studio-credits')).toBeFocused();
 });
