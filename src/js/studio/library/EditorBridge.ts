@@ -145,12 +145,112 @@ export async function decodeDocument(
   );
   return piskel;
 }
+function legacyCheck(condition: unknown): asserts condition {
+  if (!condition) {
+    throw new LibraryError("invalid");
+  }
+}
+async function decodeLegacy(data: unknown): Promise<Piskel> {
+  // Older formats contain literal pixel grids, not image URLs. Validate bounds
+  // before passing them to the existing backwards-compatible decoder.
+  let groups: unknown[][];
+  let width = 0,
+    height = 0;
+  if (Array.isArray(data)) {
+    groups = [data];
+  } else {
+    const input = data as {
+      modelVersion: number;
+      piskel: { width: number; height: number; layers: string[] };
+    };
+    legacyCheck(
+      input?.modelVersion === 1 &&
+        input.piskel &&
+        Array.isArray(input.piskel.layers) &&
+        input.piskel.layers.length > 0 &&
+        input.piskel.layers.length <= 256
+    );
+    width = input.piskel.width;
+    height = input.piskel.height;
+    legacyCheck(
+      Number.isInteger(width) &&
+        Number.isInteger(height) &&
+        width > 0 &&
+        height > 0 &&
+        width <= 4096 &&
+        height <= 4096
+    );
+    groups = input.piskel.layers.map((raw) => {
+      legacyCheck(typeof raw === "string");
+      const layer = JSON.parse(raw);
+      legacyCheck(
+        typeof layer.name === "string" && Array.isArray(layer.frames)
+      );
+      return layer.frames.map((frame: unknown) => {
+        legacyCheck(typeof frame === "string");
+        return JSON.parse(frame);
+      });
+    });
+  }
+  let frameCount = 0,
+    pixels = 0;
+  for (const frames of groups) {
+    legacyCheck(frames.length > 0 && frames.length <= 4096);
+    if (!frameCount) {
+      frameCount = frames.length;
+    }
+    legacyCheck(frames.length === frameCount);
+    for (const grid of frames) {
+      legacyCheck(
+        Array.isArray(grid) &&
+          grid.length > 0 &&
+          grid.length <= 4096 &&
+          Array.isArray(grid[0])
+      );
+      if (!width) {
+        width = grid.length;
+        height = grid[0].length;
+      }
+      legacyCheck(grid.length === width && height > 0 && height <= 4096);
+      pixels += width * height;
+      legacyCheck(pixels <= 64_000_000);
+      for (const column of grid) {
+        legacyCheck(Array.isArray(column) && column.length === height);
+        for (const color of column) {
+          legacyCheck(
+            (typeof color === "number" &&
+              Number.isInteger(color) &&
+              color >= -2147483648 &&
+              color <= 0xffffffff) ||
+              (typeof color === "string" &&
+                color.length <= 80 &&
+                (color === "TRANSPARENT" ||
+                  /^#(?:[0-9a-f]{4}|[0-9a-f]{8})$/i.test(color) ||
+                  window.tinycolor(color).ok))
+          );
+        }
+      }
+    }
+  }
+  return new Promise((resolve, reject) =>
+    Deserializer.deserialize(data as SerializedData, resolve, reject)
+  );
+}
 export async function importDocument(file: File): Promise<Piskel> {
   if (file.size > 100_000_000) {
     throw new LibraryError("invalid");
   }
   if (file.name.toLowerCase().endsWith(".piskel")) {
-    return decodeDocument(await file.text());
+    const source = await file.text(),
+      data = JSON.parse(source);
+    if (Array.isArray(data) || data?.modelVersion === 1) {
+      const piskel = await decodeLegacy(data);
+      piskel.setDescriptor(
+        new Descriptor(file.name.replace(/\.piskel$/i, ""), "")
+      );
+      return piskel;
+    }
+    return decodeDocument(source);
   }
   if (file.type !== "image/png") {
     throw new LibraryError("invalid");

@@ -70,3 +70,17 @@ test('closing a tab during a real pending write cannot publish a partial revisio
  await page.locator('#library-save').click();await expect.poll(()=>page.evaluate(()=>(window as any).libraryWritePending)).toBe(true);await page.close();
  const reopened=await context.newPage();await openEditor(reopened);await library(reopened);const after=await records(reopened);expect(after).toEqual(before);await select(reopened);await reopened.locator('#library-open-asset').click();await expect(reopened.locator('#studio-library')).not.toBeVisible();expect(await getPixelColor(reopened,0,0)).toBe(0xff0000ff);
 });
+
+test('library imports legacy piskel v0 and v1 through the existing decoders',async({page})=>{
+ await openEditor(page);await library(page);await create(page,'Archive');
+ const grid=[['#ff000080','TRANSPARENT'],['TRANSPARENT','#00ff00']];
+ const files=[ [grid], {modelVersion:1,piskel:{width:2,height:2,layers:[JSON.stringify({name:'Legacy layer',frames:[JSON.stringify(grid)]})]}} ];
+ for(let index=0;index<files.length;index++){
+   if(index)await library(page);
+   await page.locator('#library-name').fill('Legacy '+index);
+   await page.locator('#library-import').setInputFiles({name:'legacy-v'+index+'.piskel',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(files[index]))});
+   await expect(page.locator('.library-asset')).toHaveCount(index+1);await ready(page);
+   await page.locator('#library-open-asset').click();await expect(page.locator('#studio-library')).not.toBeVisible();
+   expect(await getPixelColor(page,0,0)).toBe(0x800000ff);expect(await getPixelColor(page,1,1)).toBe(0xff00ff00);
+ }
+});

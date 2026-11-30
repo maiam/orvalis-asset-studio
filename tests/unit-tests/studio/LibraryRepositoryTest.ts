@@ -254,3 +254,30 @@ it("refuses ragged chunk layouts before storing an unreadable document", async (
   });
   expect(await repo.projects()).toEqual([]);
 });
+
+it("reads both legacy piskel file formats before normalization", async () => {
+  const { importDocument } = await import("@/studio/library/EditorBridge");
+  const grid = [
+    ["#ff000080", "TRANSPARENT"],
+    ["TRANSPARENT", "#00ff00"]
+  ];
+  const values = [
+    [grid],
+    {
+      modelVersion: 1,
+      piskel: {
+        width: 2,
+        height: 2,
+        layers: [
+          JSON.stringify({ name: "Legacy", frames: [JSON.stringify(grid)] })
+        ]
+      }
+    }
+  ];
+  for (const value of values) {
+    const piskel = await importDocument(
+      new File([JSON.stringify(value)], "legacy.piskel")
+    );
+    expect(piskel.getLayerAt(0).getFrameAt(0).getPixel(0, 0)).toBe(0x800000ff);
+  }
+});
