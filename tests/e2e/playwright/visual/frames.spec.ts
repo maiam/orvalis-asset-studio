@@ -20,6 +20,10 @@ const addFrames = async (page: Page, frameCount: number) => {
     await getAddFrameButton(page).click();
   }
   await assertFrameCount(page, frameCount);
+  // Model updates precede the render loop. Wait for its final selection before
+  // manually positioning the scroller, otherwise auto-follow can override it.
+  await expect(getFrameTiles(page)).toHaveCount(frameCount);
+  await expect(getFrameTiles(page).last()).toHaveClass(/selected/);
 };
 
 test.describe("Frames column", () => {
