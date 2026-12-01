@@ -233,6 +233,9 @@ describe("Real WebGL voxel proof", () => {
     expect(gl.getTexParameter(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER)).toBe(
       gl.NEAREST
     );
+    expect(gl.getTexParameter(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER)).toBe(
+      gl.NEAREST
+    );
     const changed = pixels.rgba.slice();
     changed[0] = 0;
     r.setFace("front", { ...pixels, rgba: changed });
@@ -247,4 +250,48 @@ describe("Real WebGL voxel proof", () => {
     expect(gl.getParameter(gl.ARRAY_BUFFER_BINDING)).toBeNull();
     expect(gl.getParameter(gl.TEXTURE_BINDING_2D)).toBeNull();
   });
+});
+
+it("renders a larger distinct three-block composition in the actual framebuffer", () => {
+  const canvas = document.createElement("canvas");
+  canvas.width = 100;
+  canvas.height = 100;
+  const r = new VoxelRenderer(canvas),
+    gl = r.gl;
+  for (const face of FACES) {
+    r.setFace(face, {
+      width: 1,
+      height: 1,
+      rgba: new Uint8Array([255, 255, 255, 255])
+    });
+  }
+  const bounds = () => {
+    const rgba = new Uint8Array(100 * 100 * 4);
+    gl.readPixels(0, 0, 100, 100, gl.RGBA, gl.UNSIGNED_BYTE, rgba);
+    let count = 0,
+      x0 = 100,
+      y0 = 100,
+      x1 = 0,
+      y1 = 0;
+    for (let i = 0; i < 10000; i++) {
+      if (rgba[i * 4]) {
+        count++;
+        const x = i % 100,
+          y = Math.floor(i / 100);
+        x0 = Math.min(x0, x);
+        x1 = Math.max(x1, x);
+        y0 = Math.min(y0, y);
+        y1 = Math.max(y1, y);
+      }
+    }
+    return { count, width: x1 - x0, height: y1 - y0 };
+  };
+  r.draw(0.6, 0.4, 0.2, false, "#000000", false);
+  const one = bounds();
+  r.draw(0.6, 0.4, 0.2, true, "#000000", false);
+  const three = bounds();
+  expect(three.count).toBeGreaterThan(one.count);
+  expect(three.width).toBeGreaterThan(one.width);
+  expect(three.height).toBeGreaterThan(one.height);
+  r.dispose();
 });

@@ -377,8 +377,27 @@ export class VoxelPanel {
       this.document = current;
       this.mapping = readMapping(current.voxelPreview) || defaultMapping();
       for (const face of FACES) {
-        assertInitialized(this.selectors.get(face), "face selector").value =
-          JSON.stringify(this.mapping.faces[face]);
+        const select = assertInitialized(
+            this.selectors.get(face),
+            "face selector"
+          ),
+          source = this.mapping.faces[face],
+          value = JSON.stringify(source);
+        if (![...select.options].some((option) => option.value === value)) {
+          select.add(
+            new Option(
+              t(
+                source.kind === "document"
+                  ? "Active document"
+                  : source.kind === "empty"
+                    ? "Empty face"
+                    : "Saved revision"
+              ),
+              value
+            )
+          );
+        }
+        select.value = value;
         void this.resolveFace(face);
       }
     }

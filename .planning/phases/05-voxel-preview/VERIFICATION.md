@@ -83,3 +83,14 @@ persistente também após salvar. A CI completa no novo HEAD da PR #4 é exigida
 antes do merge. A execução inicial da PR usa referências anteriores e por isso
 o job visual falha nas oito alterações e três novos estados antes desta adoção;
 não foi usado como evidência de sucesso.
+
+Na revisão final, a troca de documento enquanto o preview já estava aberto
+revelou que uma referência fora do catálogo poderia ficar sem rótulo no seletor.
+Agora o ID continua selecionado com rótulo de revisão salva; a fonte ausente
+permanece vazia e avisada. Teste com documento recebido durante preview aberto,
+reinício e exportação PNG: 1/1 PASS, zero retry. Foi acrescentada ainda medição
+de área/extensão do framebuffer de três blocos contra um, para verificar que
+a composição é renderizada de fato, não apenas que o controle existe.
+
+Suite local após revisão final: 203/203 unitários PASS (19 novos voxel).
+Composição GPU e filtros MIN/MAG verificados; arquivo nativo e 2D preservados.
