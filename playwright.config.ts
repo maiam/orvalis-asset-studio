@@ -35,7 +35,8 @@ export default defineConfig({
         browserName: 'chromium',
         // Keep CSS gradients/border rasterization deterministic in pixel baselines.
         // Product rendering and integration browser coverage remain unchanged.
-        launchOptions: { args: ['--disable-gpu'] },
+        // Keep the same Skia baseline path across runner CPU instruction sets.
+        launchOptions: { args: ['--disable-gpu', '--disable-skia-runtime-opts'] },
         viewport: { width: 1280, height: 720 },
         timezoneId: 'UTC',
         locale: 'en-US',

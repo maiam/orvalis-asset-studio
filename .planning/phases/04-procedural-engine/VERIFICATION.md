@@ -71,3 +71,20 @@ integrações externas e desktop não foram declarados como implementados.
 F04-01 a F04-05 verificados tecnicamente. Fase 05 não iniciada e requer autorização.
 Histórico upstream/documental, LICENSE, dependências/lockfile, visibilidade pública
 e proteção de main preservados. Sem tag, pacote ou release publicado/aprovado.
+
+## Verificação do fechamento e portabilidade visual
+
+A execução 46551895936 no fechamento documental encontrou três falhas visuais
+no mesmo cenário herdado precision--profile: 16, 14 e 6 pixels, restritos aos
+cantos arredondados. Os demais 285 cenários passaram. Os PNGs decodificados
+revelam diferenças de arredondamento de canais nos cantos, sem alteração de
+conteúdo, dimensão, layout, fonte ou produto entre os commits. Auto-merge foi
+desabilitado para diagnóstico.
+
+Foi fixado o caminho básico de rasterização Skia apenas no projeto visual com
+--disable-skia-runtime-opts, mantendo GPU desabilitada, tolerância zero e zero
+retries. A [definição oficial Chromium](https://chromium.googlesource.com/chromium/src/+/refs/heads/main/content/public/common/content_switches.cc)
+explica que a opção evita otimizações de CPU detectadas em runtime para web tests.
+Hipótese a verificar em novas execuções: diferenças entre instruções dos runners
+causam o arredondamento divergente. Não há mascaramento ou redução da área
+comparada. Novas referências só serão adotadas após revisão e repetição.
