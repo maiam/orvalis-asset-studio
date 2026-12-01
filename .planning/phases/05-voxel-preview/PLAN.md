@@ -1,6 +1,6 @@
 # Fase 05 — Visualização voxel
 
-Versão alvo: 0.6.0. Autorizada em 2026-12-01; implementação e verificação em andamento.
+Versão alvo: 0.6.0. Implementada e verificada tecnicamente na CI 46643669852.
 Entrada: Fase 04 tecnicamente verificada. Saída: todos os critérios abaixo com evidência real.
 
 ## Objetivo e entrega
@@ -59,6 +59,6 @@ Após cada incremento, atualizar STATE.md com a próxima ação concreta.
 
 ## Progresso atual
 
-05.01–05.05 implementados inicialmente; prova WebGL e integrações locais PASS.
-Ver CONTRACT.md, USAGE.md e VERIFICATION.md. Próxima ação: revisão das
-referências oficiais e CI Linux/macOS/visual via PR. Sem iniciar Fase 06.
+05.01–05.05 verificados tecnicamente; ver CONTRACT.md, USAGE.md e VERIFICATION.md.
+Próxima ação: quatro checks do fechamento documental e merge da PR #4.
+Sem iniciar Fase 06 ou aprovar release.

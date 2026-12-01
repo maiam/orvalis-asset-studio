@@ -126,6 +126,6 @@ ordem de frames, armazenamento ou exportação para fazer testes passarem.
 Fases 01, 02 e 03 implementadas e verificadas; ver os respectivos VERIFICATION.md
 e CIs 46456845541, 46484869154 e 46497605766.
 Fase 04 implementada e verificada na CI 46549053739; ver o VERIFICATION.md da fase.
-Fase 05 autorizada em 2026-12-01, implementada inicialmente e em verificação.
-Próxima ação: revisão visual oficial e CI completa via PR. Fases 06–11 continuam
-planejadas, sem implementação.
+Fase 05 verificada tecnicamente na CI 46643669852; ver VERIFICATION.md da fase.
+Próxima ação: checks do fechamento documental e merge da PR #4. Fases 06–11
+continuam planejadas, sem implementação; exigem autorização própria.
