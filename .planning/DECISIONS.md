@@ -111,3 +111,8 @@
 - ADR-037: proveniência opcional em .piskel/histórico/revisões/backups guarda receita,
   hash do RGBA e destino original. Versão desconhecida é metadata inerte preservada,
   com regeneração recusada; regenerar conhecido abre preview sem desfazer edições.
+
+- ADR-038–040 (Fase 05): renderizador WebGL nativo limitado e isolado, seis faces
+  com UV orientado por vista externa, nearest e revisão imutável por IDs; metadata
+  opcional persistida com undo e remapeada em cópia de projeto. Ver contrato em
+  phases/05-voxel-preview/CONTRACT.md e limitações de fontes/transparência.

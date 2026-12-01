@@ -1,3 +1,4 @@
+import { readMapping } from "@/studio/voxel/Mapping";
 import { readProceduralRecords } from "@/studio/procedural/Recipe";
 import { Constants } from "@/Constants";
 import type { Frame } from "@/model/Frame";
@@ -38,6 +39,7 @@ export type SerializedPiskel = {
     layers: string[];
     hiddenFrames?: number[];
     proceduralRecipes?: unknown;
+    voxelPreview?: unknown;
   };
 };
 
@@ -110,6 +112,7 @@ export class Deserializer {
       descriptor
     );
     this.hiddenFrames = piskelData.hiddenFrames || [];
+    this.piskel_.voxelPreview = readMapping(piskelData.voxelPreview);
     this.piskel_.proceduralRecipes = readProceduralRecords(
       piskelData.proceduralRecipes
     );

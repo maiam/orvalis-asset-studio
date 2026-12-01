@@ -165,3 +165,18 @@ executar jornada offline do MVP e revisão visual/CI por PR. Fase 05 não inicia
   Próxima fase planejada: 05, ainda não iniciada nem autorizada.
 - Sem nova dependência, force push, alteração da visibilidade pública ou release.
   Aprovação técnica do MVP não presume aprovação artística ou de publicação.
+
+## Fase 05 autorizada e em implementação
+
+Usuário autorizou em 2026-12-01. Base main 1482add4, Fase 04 integrada pela PR #3;
+CI final 46558759166 com quatro checks SUCCESS. Ressalva posterior: um teste
+herdado de dithering foi flaky no Linux (passou no retry), com 10/10 repetições
+locais sem retry; não se declara estabilidade absoluta. Nenhum release aprovado.
+
+Branch feat/phase-05-voxel-preview. Contrato/ADRs em phases/05-voxel-preview/CONTRACT.md.
+Renderizador WebGL nativo com seis fontes, revisão fixa ou documento ativo,
+nearest, câmera orbital, composição de três blocos e recursos descartáveis.
+Prova local inicial: 15 testes unitários novos PASS, incluindo leitura real das
+quatro amostras assimétricas nas seis faces. Próxima ação: integrações reais de
+persistência/undo/backup, atualização seletiva e perda/ausência de WebGL;
+revisão visual e CI completa. Fase ainda não verificada. Fase 06 não iniciada.
