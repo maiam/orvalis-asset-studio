@@ -658,7 +658,8 @@ body .color-picker-slider input[type="range"] {
   color: var(--studio-text, #e8e4db);
   background: var(--studio-panel, #20252c);
   border: 1px solid #657077;
-  border-radius: 10px;
+  /* A square pixel-aligned border avoids fractional corner blending. */
+  border-radius: 0;
 }
 .studio-precision::backdrop {
   background: #0009;

@@ -102,3 +102,16 @@ cancelada para diagnóstico; nenhum resultado foi aprovado. O meta-modo também
 habilita controle externo de begin-frame, incompatível com esse caminho headless.
 Em seu lugar, usam-se somente estágios de composição completos antes da captura
 e animação/rolagem sem threads, sem ativar controle externo de frames.
+
+A proposta 46555317495 teve 96+288 PASS, mas a CI independente 46555324318
+revelou seis pixels de canto em uma captura de precision--profile. Portanto
+a configuração de composição isolada não comprovou estabilidade suficiente.
+A comparação decodificada da proposta preserva 108/109 imagens; a única
+alteração é frames--overflow-both, 48 pixels com delta máximo 1 no fade à direita.
+A referência dessa proposta não foi adotada isoladamente como solução.
+
+Foi simplificada a borda real do painel de precisão para cantos retos, alinhados
+aos pixels. Isso altera explicitamente o produto e suas referências, preservando
+conteúdo, tamanho, padding e área de captura. Não há CSS exclusivo para teste,
+máscara, corte, tolerância ou retry. A proposta seguinte deve revisar todos os
+quatro estados do painel e a referência de fade com rasterização fixa.
