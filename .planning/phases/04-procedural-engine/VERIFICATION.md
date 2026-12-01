@@ -54,3 +54,20 @@ PR com os quatro checks obrigatórios. Fase 05 não iniciada. Nenhum pacote/rele
 - Modelo preserva receitas em histórico, resize, .piskel, snapshot e backup. O
   PNG nativo e complemento de bytes da biblioteca mantêm alpha parcial; não se
   ampliou a garantia de precisão para outros pipelines legados de arquivo.
+
+Clone remoto independente em `/tmp/orvalis-phase04-verify-20261130`, código
+0bed0da0, Node 22.22.2: `npm ci` PASS (163 pacotes, audit 0) e `npm run build` PASS.
+Tentativa anterior de worktree falhou com `mmap failed: Operation canceled` ao
+ler o armazenamento local; clone remoto superou a falha sem alterar o repositório
+ou arquivos do usuário. Clone permanece sem alterações rastreadas.
+
+Regressão local final dirigida: 30/30 PASS, sem retry (45,9 s incluindo build):
+todos os 16 cenários procedurais e 14 cenários herdados de undo/redo, incluindo
+capacidade de histórico, resize, abertura/restauração e recarregamento.
+Proposta visual do código 0bed0da0:
+https://github.com/maiam/orvalis-asset-studio/actions/runs/46547573476
+
+Proposta visual concluída com sucesso: 96 cenários e 288 comparações, zero
+retries/tolerância extra. Revisadas 109 imagens: 92 idênticas, oito só com novo
+botão lateral e nove novas; sem remoção/resize de referências antigas. Evidências
+em evidence/VISUAL-REVIEW.md e visual-comparison.json. Matriz da PR ainda pendente.
