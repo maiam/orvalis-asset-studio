@@ -1,0 +1,1044 @@
+[
+  {
+    "name": "chrome--cheatsheet-link-hover.png",
+    "width": 36,
+    "height": 21,
+    "rgbaHash": "7f93a7022810728122c9fb3243c23327b5e5e72fdc54aae2ebce158cc487b3b0",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "chrome--cursor-coordinates.png",
+    "width": 219,
+    "height": 65,
+    "rgbaHash": "cb12c1325ce913a8cb7d35462cd92c3a79c37a34c39f36a3ea7b0bf1090716a4",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "chrome--header-long-title-dirty.png",
+    "width": 1280,
+    "height": 62,
+    "rgbaHash": "0e30dc95ad7eef2e7eeb06cccd09ff7ea3c03335a463d10191599de480482915",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "chrome--header-new.png",
+    "width": 1280,
+    "height": 62,
+    "rgbaHash": "992ef66d58c30200742dae0e800716b365fbda28dc033a8cccb2208bd12877ed",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "chrome--header-saving.png",
+    "width": 1280,
+    "height": 62,
+    "rgbaHash": "5bd358475ff937cbaf3e64cdaf8f97ae9564ce08ad649d484ba3efcb9649755d",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "chrome--loading.png",
+    "width": 1280,
+    "height": 720,
+    "rgbaHash": "aeb54d5d4db5b30bb4a5ffb550a6895f40cbab7358ccbcdd75b8923745ec655b",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "color-picker--primary-hex.png",
+    "width": 272,
+    "height": 198,
+    "rgbaHash": "670b5dc08528329be2e17ae904541b898fe5384beac626ff0e2fca83aab982ff",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "color-picker--primary-rgb.png",
+    "width": 272,
+    "height": 198,
+    "rgbaHash": "312d408b545cdd824368ff581a4d6791cf721eec17489e533f4bef18e7b0b7f8",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "color-picker--secondary-transparent.png",
+    "width": 241,
+    "height": 198,
+    "rgbaHash": "2b8eafcab610ba00fa3f3fd44a18bb7d4cc0d1e9e00c66d35238232aae8b981d",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "color-picker--short-window.png",
+    "width": 1280,
+    "height": 580,
+    "rgbaHash": "8d4c3af5e6222ee931f38bfeb077b3165bee193fd9b4c73e78d8689e5d97bb48",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "dialogs--backups-empty.png",
+    "width": 700,
+    "height": 500,
+    "rgbaHash": "3596f64493eee9a2458cb155ebc6682253500cc59fd544d3699a24301ef2aa81",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "dialogs--backups-sessions.png",
+    "width": 700,
+    "height": 500,
+    "rgbaHash": "e42be6e6ef9d87d0684eb838ebbf3ad6acce08d77e2bd9ab42eb369ccf693f78",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "dialogs--backups-snapshots.png",
+    "width": 700,
+    "height": 500,
+    "rgbaHash": "b09db8fe5a6dd15becd6d2834850ed319ee468cb8c367bddd107bbdceb8b1417",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "dialogs--cheatsheet-narrow.png",
+    "width": 1024,
+    "height": 616,
+    "rgbaHash": "d63e158478ab5d75fc25c38df00809bb897a57e1510c4973080a971cf488d8de",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "dialogs--cheatsheet-remapped.png",
+    "width": 1024,
+    "height": 616,
+    "rgbaHash": "21f99fe62c5eca614ade5928753db026185d5f2f52db00fc95f13c68a52029d3",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "dialogs--cheatsheet-wide.png",
+    "width": 1120,
+    "height": 696,
+    "rgbaHash": "c7ec7f420c04e5a3d7127445b3d91edd75e0a3c0687ec94eb3e633f333c3aa56",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "dialogs--local-saves-empty.png",
+    "width": 700,
+    "height": 500,
+    "rgbaHash": "695a29c75aa841ee96079768e7e0e4bc50ed42b603643d75e9d576156d47e01e",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "dialogs--local-saves-list.png",
+    "width": 700,
+    "height": 500,
+    "rgbaHash": "4d9db8cde0920c04056eb4f08061e8c9408fb18cc8214a4b0e58f256d25c62ed",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "dialogs--palette-create.png",
+    "width": 500,
+    "height": 600,
+    "rgbaHash": "e44da1ddcd56361bd2aed6e9707a2347f0f7793c9043c19f2e84eee18d3e8454",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "dialogs--palette-edit.png",
+    "width": 500,
+    "height": 600,
+    "rgbaHash": "28afd4f833e4ebf30d35a3388f6cb684df74381f74d1985287ebb44cee51499d",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "dialogs--palette-scrolling.png",
+    "width": 500,
+    "height": 600,
+    "rgbaHash": "4e463cbd1c37c2adbd978db0a261d00cbede8f86d19d00e043adcaf4eba35ca8",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "dialogs--performance.png",
+    "width": 500,
+    "height": 525,
+    "rgbaHash": "c5fdcac18698964dd47aa23ed98bf4a27f2d100e367120cf3deb263198d02814",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "dialogs--unsupported-browser.png",
+    "width": 600,
+    "height": 260,
+    "rgbaHash": "c9b15bae4818828d0023907029a3038c6fde8004e083c1aa4ccceb1bfa39c7a4",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "drawers--export-data-uri-popup.png",
+    "width": 1280,
+    "height": 720,
+    "rgbaHash": "9e5eb80967234847106ef1fc3dae73a9e858a73caa58e73138bea8dce812b545",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "drawers--export-gif-warning.png",
+    "width": 280,
+    "height": 484,
+    "rgbaHash": "fd6237df24efde4b103c2c1def7ece957c560f01e0584a6b4112331e53587b26",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "drawers--export-gif.png",
+    "width": 280,
+    "height": 484,
+    "rgbaHash": "225c1afbf6770e44980265112cb71f8ac86b1bccd60af2714a374cf50c1cea02",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "drawers--export-others.png",
+    "width": 280,
+    "height": 484,
+    "rgbaHash": "ebc00652d8a5f7529fcb7d7ebd20e5717e31623d0b88a150f2963134387c4150",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "drawers--export-png-several-frames.png",
+    "width": 280,
+    "height": 484,
+    "rgbaHash": "c7869f4f6aeca325065fd9d88a440b8586e40f09e7d94fc818aa04cb8e10a952",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "drawers--export-png-single-frame.png",
+    "width": 280,
+    "height": 484,
+    "rgbaHash": "ee5654c3f79d5c6ee92cd443fdc58be4a30c5d443c074cab80d1ce1250335345",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "drawers--export-zip-split.png",
+    "width": 280,
+    "height": 484,
+    "rgbaHash": "22f4a89766c5fba96cb0a9e6324b9627224f70c7869420423cb5a5f81212a2de",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "drawers--import.png",
+    "width": 280,
+    "height": 484,
+    "rgbaHash": "8037db5c7c51b8db70b6dc0fc3c2b426e2058257d0825b1cfecb3fba0a7532f0",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "drawers--save-default.png",
+    "width": 280,
+    "height": 484,
+    "rgbaHash": "9de2194ba73853b56538f97c1bae6d8c85577ef5da3a8a92cdc88d5b53110ee6",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "drawers--save-in-progress.png",
+    "width": 280,
+    "height": 484,
+    "rgbaHash": "d29a99e2036072f963e5a328cb6f7378fb39c363c54b9d137ab6b44bcf01fb0e",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "feedback--notification-error.png",
+    "width": 326,
+    "height": 37,
+    "rgbaHash": "f431953d02ca2a6ab3a9f9ed3675e728c00028b21fb653aeedf625908317659b",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "feedback--notification-link.png",
+    "width": 370,
+    "height": 37,
+    "rgbaHash": "4317ac6edc25d905cb024e45b25f3cb153f8eafd6195f8a049ab026e2a697fbd",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "feedback--notification-success.png",
+    "width": 224,
+    "height": 37,
+    "rgbaHash": "72937c0cf4e83b8042742f832c2892e0db2d6ef70724e063ce7a7b1fcc154231",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "feedback--popup-preview.png",
+    "width": 320,
+    "height": 320,
+    "rgbaHash": "ff9f7c201d242c4096a5a2bd6712bb6ec0eedc7878c7f099113f1b49f029f7fa",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "feedback--progress-bar.png",
+    "width": 382,
+    "height": 58,
+    "rgbaHash": "1b1c17c35ccf12165d70470f46ac4e22daaa95f92acb4b7104cff2ff5724b74d",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "feedback--tooltip-html-left.png",
+    "width": 183,
+    "height": 76,
+    "rgbaHash": "e26e83648914fb1ed592e3920332c098faba0b02409297ea153e3f71115194f6",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "feedback--tooltip-tool-right.png",
+    "width": 85,
+    "height": 36,
+    "rgbaHash": "02f31cdef2d0ac571edaa534efe13316fa0ce5e61a608c6bc6ce6e578a88086f",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "feedback--tooltip-top.png",
+    "width": 130,
+    "height": 36,
+    "rgbaHash": "5d37d2109b160387ffad85e42acf4c7d979c02ab60214f0404e5eda444513a3e",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "frames--drag-placeholder.png",
+    "width": 1144,
+    "height": 121,
+    "rgbaHash": "52958f7feacb4cf9a1224eca9b63bd0dbeee857227e552e95458e94404705b28",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "frames--overflow-both.png",
+    "width": 1144,
+    "height": 121,
+    "rgbaHash": "19875425865ca82654198a8bd38e8ae0a83db284dc365368af35f3036f47bef8",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "frames--single-hover.png",
+    "width": 1144,
+    "height": 121,
+    "rgbaHash": "e06d8a31f9847d701a3d2d81603e1692b171d37d0646920b708f338961cfbe8a",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "frames--sprite-tall.png",
+    "width": 1144,
+    "height": 121,
+    "rgbaHash": "41638489a2458fd9d1619da3ccdf3e62aa208aaa91124ca16869ccf7f8c2c3b5",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "frames--sprite-wide.png",
+    "width": 1144,
+    "height": 121,
+    "rgbaHash": "eedf78957ca982b9d95c6ec50573e0694fa6f5ebdfcd21a5289083d76ac5f484",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "frames--tiles-packed.png",
+    "width": 1144,
+    "height": 121,
+    "rgbaHash": "ff291849f263e8caf184f8056ac8e9c0508cc81f14df86eaf32187611f5f9f8e",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "layers--items-packed.png",
+    "width": 219,
+    "height": 185,
+    "rgbaHash": "170f5f80e881b37c4caf522e29c0367e488ba2db6e5bbd5655656a6f21a5ab77",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "layers--renaming.png",
+    "width": 219,
+    "height": 87,
+    "rgbaHash": "7e4bcd7835b354459bc6301423181ab1a2d0765d245fb9b1b41096ae38ecad0f",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "layers--scrolling.png",
+    "width": 219,
+    "height": 360,
+    "rgbaHash": "888acf61e819aabf68b8ebd745ade7166fe6307a6773dffa01afcc47a9677758",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "layers--single-layer.png",
+    "width": 219,
+    "height": 87,
+    "rgbaHash": "81be56679ab651787523a7ad00fc43a8b0eae17191e3697de9909a7e52d9f76a",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "layout--canvas-grid-selection.png",
+    "width": 702,
+    "height": 504,
+    "rgbaHash": "6329612155fffa09864dac8f76b225e9c5b0d01310bc198033703dfdbbe5d373",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "layout--high-density.png",
+    "width": 1280,
+    "height": 720,
+    "rgbaHash": "0fb1fc014aff668d553da87a9b80812ad65b3170694708fae4293bab8f5b8d23",
+    "status": "changed",
+    "count": 5436,
+    "bbox": [
+      124,
+      483,
+      274,
+      518
+    ]
+  },
+  {
+    "name": "layout--performance-warning.png",
+    "width": 1280,
+    "height": 720,
+    "rgbaHash": "c8a888e3c726d7777977554c58113f293bc716029d5913260ded1f3bb7f941d7",
+    "status": "changed",
+    "count": 5436,
+    "bbox": [
+      124,
+      483,
+      274,
+      518
+    ]
+  },
+  {
+    "name": "layout--sprite-tall.png",
+    "width": 1280,
+    "height": 720,
+    "rgbaHash": "6480cc01ac45a443f043b2d42d7e6d9a88addedbd2d04ac9b31cc47aa6f78028",
+    "status": "changed",
+    "count": 5436,
+    "bbox": [
+      124,
+      483,
+      274,
+      518
+    ]
+  },
+  {
+    "name": "layout--sprite-wide.png",
+    "width": 1280,
+    "height": 720,
+    "rgbaHash": "c4699db84f5754837be8d58f71807ab6d7f2dfaf1d360e5d7961a14fe5020782",
+    "status": "changed",
+    "count": 5436,
+    "bbox": [
+      124,
+      483,
+      274,
+      518
+    ]
+  },
+  {
+    "name": "layout--window-1280x450.png",
+    "width": 1280,
+    "height": 450,
+    "rgbaHash": "e14ca885a4662ccd33c9cdb98b02764a6f05ced1322907a3cc210fb4e78cd000",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "layout--window-1280x720.png",
+    "width": 1280,
+    "height": 720,
+    "rgbaHash": "2d6a31fea184554925a2df373497dca654de74d3919e2e6abf234ab9e130cb90",
+    "status": "changed",
+    "count": 5436,
+    "bbox": [
+      124,
+      483,
+      274,
+      518
+    ]
+  },
+  {
+    "name": "layout--window-1920x1080.png",
+    "width": 1920,
+    "height": 1080,
+    "rgbaHash": "6d158374e435d6c6aa3e32e2bbbd9c660fc31d17d765e674a01b45132697168c",
+    "status": "changed",
+    "count": 5436,
+    "bbox": [
+      124,
+      483,
+      274,
+      518
+    ]
+  },
+  {
+    "name": "layout--window-800x600.png",
+    "width": 800,
+    "height": 600,
+    "rgbaHash": "d763e77320b694688daafc4fab08dacb2ac4d9432b4476552bb2839b937d63c0",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "library--backup.png",
+    "width": 1000,
+    "height": 672,
+    "rgbaHash": "d91c5ce045dd6083891b874e79ca2b37f423bfc013d2e7889274af7dd3b1211b",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "library--empty.png",
+    "width": 1000,
+    "height": 672,
+    "rgbaHash": "dc495d5e4313d6a876100ae056dd0070dc8117970a5389c10904b97ab691c94d",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "library--portuguese-small.png",
+    "width": 752,
+    "height": 552,
+    "rgbaHash": "a979809a1ebaa276176d049334569709605b47d5bc4d20083cf621d0c56dd23c",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "library--project.png",
+    "width": 1000,
+    "height": 672,
+    "rgbaHash": "f51b2ce3f8c7460c7e59944e51e7fe42696b63b8d7b9dd3719ccfb977c75f305",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "palettes--empty.png",
+    "width": 219,
+    "height": 102,
+    "rgbaHash": "4e9f40f2192c615ab1b0e4d45b487d744a6be3d363deec4c853d26731c7dbf50",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "palettes--large-swatches.png",
+    "width": 219,
+    "height": 102,
+    "rgbaHash": "c12aa3be2f4aa3add979e73f710f0032c5abacbb33ed0dd06bcbdfa4be2a1306",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "palettes--tiny-scrolling.png",
+    "width": 219,
+    "height": 225,
+    "rgbaHash": "5322fea65675b102da7f32259bf56a0e17272effcee80008b9e5cc62a9d02966",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "precision--diagnostics.png",
+    "width": 620,
+    "height": 634,
+    "rgbaHash": "d57c41e6846ef289701aafade0ee13260f4fd41d94a69b6fa8f427af8addc163",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "precision--grid-repeat.png",
+    "width": 702,
+    "height": 504,
+    "rgbaHash": "26d06d55052dd39f0ad3fd645817a5af37ae74ea69a435693fddfbb05fb28eb6",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "precision--portuguese-small.png",
+    "width": 620,
+    "height": 576,
+    "rgbaHash": "b4d839d75fb0d1533ecb5ff8fbeb064b44753064324cedccd8529ea96ea820d7",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "precision--profile.png",
+    "width": 620,
+    "height": 594,
+    "rgbaHash": "ce704a5c4e10ff7bd08aa814aa16ca2918c384e540eba723e24d87117e1c0c16",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "preview--actions-toggled.png",
+    "width": 219,
+    "height": 226,
+    "rgbaHash": "432f73d8fe681680e457d7cd2d642bed2c7d7682c2c26a4db8d091ba25b6442b",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "preview--default.png",
+    "width": 219,
+    "height": 226,
+    "rgbaHash": "16ef98d65c3dcbba847574218822687e20663c546d0acdb362406b326ac4ee97",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "preview--minimap.png",
+    "width": 219,
+    "height": 226,
+    "rgbaHash": "5ff4142dbfe4c04e1b731be0609079667bf864b56712efe3928287de7ccb2a9d",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "preview--size-menu-disabled.png",
+    "width": 219,
+    "height": 226,
+    "rgbaHash": "1ed67666eb7cdb57fe77e5ca8b11608248377e40d0d4066187b5940219c2f9ea",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "preview--size-menu-open.png",
+    "width": 219,
+    "height": 226,
+    "rgbaHash": "508dd7dde46643dfd3b903139df55c059b1743022bc81388c64f865fda73be3f",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "preview--tile-mode.png",
+    "width": 219,
+    "height": 226,
+    "rgbaHash": "ff5a14b71da5593a61c1becfc864027ea5bebf33c1afcfffabf99e36ccc4da06",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "procedural--controls.png",
+    "width": 850,
+    "height": 696,
+    "rgbaHash": "8274aaff69072f5461cae29a1da893bd5ac80e9ba094b28d10e2b5bf52b98f32",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "procedural--grass.png",
+    "width": 272,
+    "height": 321,
+    "rgbaHash": "a5058b8b88b70143b0608dde7f5259dbaaa119021aba91ba4ed1e6eaa16a7fab",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "procedural--leaves.png",
+    "width": 272,
+    "height": 321,
+    "rgbaHash": "18ca197dd081696dd3357abda4d99fe7b9db4124372c22bd9f0c0474e1c1c98c",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "procedural--portuguese-small.png",
+    "width": 772,
+    "height": 576,
+    "rgbaHash": "1ea54e49f0a3a3b337887b3f20017aa2a4363270d883515beae3782fa28dca8f",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "procedural--sand.png",
+    "width": 272,
+    "height": 321,
+    "rgbaHash": "989eb958ffd4cdc3b972832115e58ffb0be3a1ba189d1ff837b090471fbfae37",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "procedural--soil.png",
+    "width": 272,
+    "height": 321,
+    "rgbaHash": "6549032b7f6b7e02253d39be2f5307d0e38ac2617a6b751b3d75feb8fb490448",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "procedural--stone.png",
+    "width": 272,
+    "height": 321,
+    "rgbaHash": "2a8822558da25b01dd14d2c597041526c544a20156e4191890414aa69ed5e3ea",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "procedural--unsupported.png",
+    "width": 850,
+    "height": 696,
+    "rgbaHash": "cbbaaee0dc37b561bb94f74502190461013260d9948e362397c2a27264a76d36",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "procedural--wood.png",
+    "width": 272,
+    "height": 321,
+    "rgbaHash": "83f016933e4357187c82e246371b39ccc6db35f8ee52565d08105bdd7d0047b0",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "settings--drawer-open-page.png",
+    "width": 1280,
+    "height": 720,
+    "rgbaHash": "a4b1dc0af4148b70e2a0b5c95c4c5cb2550c65ffc461081d5a3699cc552a81c9",
+    "status": "changed",
+    "count": 5436,
+    "bbox": [
+      124,
+      483,
+      274,
+      518
+    ]
+  },
+  {
+    "name": "settings--preferences-grid.png",
+    "width": 280,
+    "height": 484,
+    "rgbaHash": "f01da966abeb06209dcba4d9082e1fe560d339cd6f29e006bb839d67dd6bc191",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "settings--preferences-misc.png",
+    "width": 280,
+    "height": 484,
+    "rgbaHash": "a59f45c46776b3899cae56ecf6c9b03b93b86a43dcb51432f8b99e5db2578556",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "settings--preferences-tile.png",
+    "width": 280,
+    "height": 484,
+    "rgbaHash": "3770406046f5bf7d9a2716a8f697cc059c43fa4f7ac5403f8f00d14fe928faeb",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "settings--resize-content.png",
+    "width": 280,
+    "height": 484,
+    "rgbaHash": "a7c005f8a91b371f33bcfd71dc92cee3f16cd50a8d31714d622835ca28d27edb",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "settings--resize-default.png",
+    "width": 280,
+    "height": 484,
+    "rgbaHash": "5099635eca32364178a53c605eb542c39f78124076d442351856056525bc3837",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "settings--resize-invalid.png",
+    "width": 280,
+    "height": 484,
+    "rgbaHash": "ac0b2ef5de54f7be4e27294017d9c5c0fa0b3d39737e565ada2ef851d01b086b",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "studio--panels-collapsed.png",
+    "width": 1280,
+    "height": 720,
+    "rgbaHash": "014cc2f0d352753d570c9dde71acc102d66f2de8cbb433b4c19801e277b8209c",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "studio--portuguese.png",
+    "width": 1280,
+    "height": 720,
+    "rgbaHash": "eab3d25245efd343a9de0da863f90faaebbc315f259b2ac7883f6ff16436cbe5",
+    "status": "changed",
+    "count": 5436,
+    "bbox": [
+      124,
+      483,
+      274,
+      518
+    ]
+  },
+  {
+    "name": "tools--colors-swapped.png",
+    "width": 75,
+    "height": 72,
+    "rgbaHash": "4a540689f3c47b23f3d7d5c031f6048e4f85d63f659d6f77797ad47fa5db7da3",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "tools--default.png",
+    "width": 111,
+    "height": 384,
+    "rgbaHash": "6ad791c61af347a3c352530a05ea01f26bc47c07e410d0653a2c3f8d1064ddf3",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "tools--pen-size-labeled.png",
+    "width": 111,
+    "height": 30,
+    "rgbaHash": "d497331ffdcd71fe22ce088ba7449c6163b135252e0b64593a7a0285c95b294b",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "tools--selected-and-hover.png",
+    "width": 111,
+    "height": 384,
+    "rgbaHash": "9f0f288d8583778d5dca237a00f1584ab3ca324bb2d7f31137e8a962c623a622",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "transformations--collapsed.png",
+    "width": 219,
+    "height": 80,
+    "rgbaHash": "bdd6af3592547b02a22c5a72bc4b88127441825a4d88f13ce2a076ee043f8276",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "transformations--expanded.png",
+    "width": 219,
+    "height": 131,
+    "rgbaHash": "2ccdd2dcea2e580781fe29c090044ad482eca35f22819ccfc3d8a73f9d23eda3",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "voxel--portuguese-small.png",
+    "width": 520,
+    "height": 516,
+    "rgbaHash": "ccc6734ee73154e56a05fc3db936c91ef769353a8a1e5ea9a2d55f428d59dadb",
+    "status": "new"
+  },
+  {
+    "name": "voxel--sources.png",
+    "width": 520,
+    "height": 636,
+    "rgbaHash": "4c53ba21b7e4ff8afc055353f85ce968f71192409663587d2aea34f16046f074",
+    "status": "new"
+  },
+  {
+    "name": "voxel--unavailable.png",
+    "width": 520,
+    "height": 636,
+    "rgbaHash": "cd30ffc40054c8fd7099ee904e7df68a7badbaac11b7200fd164c90da54bde43",
+    "status": "new"
+  },
+  {
+    "name": "wizard--adjust-bigger-expand.png",
+    "width": 500,
+    "height": 350,
+    "rgbaHash": "93d92af89ce8f7eacb28abc203d1377962db132314e9688d5bb9c117ef0eb997",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "wizard--adjust-bigger-keep-warning.png",
+    "width": 500,
+    "height": 350,
+    "rgbaHash": "3fa5187b1634dcabeab69f23e237b37d5a4fe3899b824114cf7b79a648430cb5",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "wizard--adjust-smaller.png",
+    "width": 500,
+    "height": 350,
+    "rgbaHash": "ecd221333257e6175c89abe8b6b9ec0c4c997604952d446a623e378035252429",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "wizard--image-empty-sprite-long-name.png",
+    "width": 500,
+    "height": 350,
+    "rgbaHash": "984d17d6098e5af085ade65892cb2f9c2e35ee81701d0a39eaef3d1778b5788b",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "wizard--image-spritesheet.png",
+    "width": 500,
+    "height": 350,
+    "rgbaHash": "8811ce73eeed9254aedf1d3ef8bd312fe2286780b1f694878c4ed13274e5b8b9",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "wizard--insert-location.png",
+    "width": 500,
+    "height": 350,
+    "rgbaHash": "d0fccc8e48f8b95ae42a6d863329eaee52f69275cd8c0aa7fe1901e7c94ba53b",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "wizard--select-mode-from-image.png",
+    "width": 500,
+    "height": 350,
+    "rgbaHash": "3cc2f7d548a47806f865fe10f060a681c5ddafe630c4cc1ee607561c7fb6ad78",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  },
+  {
+    "name": "wizard--select-mode-from-piskel.png",
+    "width": 500,
+    "height": 350,
+    "rgbaHash": "5b83a3c62564e9b699d9df54aa8914c2878ce45aab0349cc2a894893b9be5835",
+    "status": "identical",
+    "count": 0,
+    "bbox": null
+  }
+]

@@ -62,3 +62,24 @@ derivados por testes iniciados em paralelo e leu common-warning-red.svg durante
 a escrita. A execução visual sobreposta foi interrompida e a ordem passou a ser
 sequencial. Nenhuma alteração de ícones permanece no diff. A checagem normal é
 repetida isoladamente pelo hook antes de permitir o commit; não se dispensa check.
+
+## Revisão de código antes das referências
+
+Revisados limites, descarte, respostas obsoletas, leitura de revisões, remapeamento
+e ausência de efeitos em pixels 2D. Um erro de revisão ausente podia ter seu aviso
+apagado por Reiniciar prévia ou Salvar associação. Agora o estado de erro por face
+é preservado até resolver/trocar a fonte; o aviso continua após reinício/salvar.
+O erro de leitura da biblioteca também permanece visível após inicializar o renderer.
+Teste dirigido adicional de revisão ausente/reinício é exigido antes do commit.
+Sem agente/revisor humano adicional; revisão técnica não é aprovação artística.
+
+## Referências oficiais e revisão dirigida
+
+Proposta 46641700694, fonte 806a5513: 99 + 297 PASS; 112 capturas revisadas,
+101 idênticas, oito só no novo botão lateral e três novas. Sem remoção/resize
+antigo, retry ou tolerância extra. Ver evidence/VISUAL-REVIEW.md e JSON RGBA.
+Revisão ausente após reinício: teste dirigido 1/1 PASS, sem retry; aviso agora
+persistente também após salvar. A CI completa no novo HEAD da PR #4 é exigida
+antes do merge. A execução inicial da PR usa referências anteriores e por isso
+o job visual falha nas oito alterações e três novos estados antes desta adoção;
+não foi usado como evidência de sucesso.

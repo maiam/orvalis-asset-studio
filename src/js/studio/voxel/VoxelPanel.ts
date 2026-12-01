@@ -26,6 +26,7 @@ export class VoxelPanel {
   private mapping = defaultMapping();
   private activeKey = "";
   private activePixels: TexturePixels | undefined;
+  private sourceErrors = new Set<Face>();
   private requests = new Map<string, Promise<TexturePixels>>();
   private sources = new Map<Face, TexturePixels>();
   private selectors = new Map<Face, HTMLSelectElement>();
@@ -53,6 +54,7 @@ export class VoxelPanel {
     this.canvas.width = 600;
     this.canvas.height = 360;
     this.canvas.setAttribute("aria-label", t("Voxel preview"));
+    this.canvas.dataset.i18nAriaLabel = "Voxel preview";
     this.canvas.tabIndex = 0;
     this.dialog.append(this.canvas);
     this.message.id = "voxel-message";
@@ -251,10 +253,10 @@ export class VoxelPanel {
       await Promise.all(FACES.map((face) => this.resolveFace(face)));
     } catch {
       if (this.dialog.open && token === this.generation) {
+        this.start();
         this.message.textContent = t(
           "Could not load voxel texture. The 2D editor remains available."
         );
-        this.start();
       }
     } finally {
       if (token === this.generation) {
@@ -266,6 +268,7 @@ export class VoxelPanel {
     const token = this.generation,
       source = JSON.stringify(this.mapping.faces[face]);
     this.sources.delete(face);
+    this.sourceErrors.delete(face);
     this.renderer?.setFace(face, {
       width: 1,
       height: 1,
@@ -273,6 +276,7 @@ export class VoxelPanel {
     });
     const selected = this.mapping.faces[face];
     if (selected.kind !== "revision") {
+      this.readyMessage();
       return;
     }
     try {
@@ -309,6 +313,7 @@ export class VoxelPanel {
         source === JSON.stringify(this.mapping.faces[face])
       ) {
         this.sources.set(face, pixels);
+        this.readyMessage();
       }
     } catch {
       if (
@@ -316,11 +321,20 @@ export class VoxelPanel {
         token === this.generation &&
         source === JSON.stringify(this.mapping.faces[face])
       ) {
-        this.message.textContent = t(
-          "Saved revision unavailable. Its face is empty; the 2D editor remains available."
-        );
+        this.sourceErrors.add(face);
+        this.readyMessage();
       }
     }
+  }
+  private readyMessage(): void {
+    if (this.dialog.dataset.state !== "ready") {
+      return;
+    }
+    this.message.textContent = t(
+      this.sourceErrors.size
+        ? "Saved revision unavailable. Its face is empty; the 2D editor remains available."
+        : "Drag to orbit. Saved revisions stay pinned; active faces follow the current frame."
+    );
   }
   private start(): void {
     this.stopRenderer();
@@ -341,9 +355,7 @@ export class VoxelPanel {
       this.renderer = new VoxelRenderer(this.canvas);
       this.recovery = this.renderer.gl.getExtension("WEBGL_lose_context");
       this.dialog.dataset.state = "ready";
-      this.message.textContent = t(
-        "Drag to orbit. Saved revisions stay pinned; active faces follow the current frame."
-      );
+      this.readyMessage();
       this.tick();
     } catch {
       this.dialog.dataset.state = "unavailable";
@@ -444,6 +456,13 @@ export class VoxelPanel {
     this.message.textContent = t(
       "Face mapping saved. Pixels were not changed."
     );
+    if (this.sourceErrors.size) {
+      this.message.textContent +=
+        " " +
+        t(
+          "Saved revision unavailable. Its face is empty; the 2D editor remains available."
+        );
+    }
   }
   private stopRenderer(): void {
     cancelAnimationFrame(this.frameRequest);
@@ -455,6 +474,7 @@ export class VoxelPanel {
     this.generation++;
     this.stopRenderer();
     this.sources.clear();
+    this.sourceErrors.clear();
     this.requests.clear();
     void this.repository.close();
   }
