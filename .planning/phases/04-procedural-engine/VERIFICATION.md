@@ -88,3 +88,10 @@ explica que a opção evita otimizações de CPU detectadas em runtime para web 
 Hipótese a verificar em novas execuções: diferenças entre instruções dos runners
 causam o arredondamento divergente. Não há mascaramento ou redução da área
 comparada. Novas referências só serão adotadas após revisão e repetição.
+
+A primeira hipótese isolada não bastou: proposta 46553205471 gerou 96 referências,
+mas repetição teve 285/288 PASS, com seis pixels em precision--profile e quatro
+em preview--default em duas repetições. Nenhuma dessas referências foi adotada.
+Foi acrescentado --deterministic-mode, [modo oficial do headless Chromium para
+renderização determinística, incluindo border radius](https://github.com/GoogleChrome/chrome-launcher/blob/main/docs/chrome-flags-for-tools.md).
+Nova proposta/repetição obrigatória antes de aceitar referências.
