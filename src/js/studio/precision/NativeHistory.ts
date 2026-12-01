@@ -1,3 +1,4 @@
+import { readProceduralRecords } from "@/studio/procedural/Recipe";
 import { Frame } from "@/model/Frame";
 import { Layer } from "@/model/Layer";
 import { Piskel } from "@/model/Piskel";
@@ -15,6 +16,7 @@ export const NativeHistory = {
         descriptor: piskel.getDescriptor(),
         hiddenFrames: piskel.hiddenFrames,
         savePath: piskel.savePath,
+        proceduralRecipes: piskel.proceduralRecipes,
         layers: layers.map((layer) => ({
           name: layer.getName(),
           opacity: layer.getOpacity(),
@@ -53,6 +55,7 @@ export const NativeHistory = {
       descriptor: { name: string; description: string };
       hiddenFrames: number[];
       savePath: string | null;
+      proceduralRecipes?: unknown;
       layers: { name: string; opacity: number; frames: number }[];
     };
     let offset = 4 + length;
@@ -78,6 +81,7 @@ export const NativeHistory = {
     );
     piskel.hiddenFrames = meta.hiddenFrames;
     piskel.savePath = meta.savePath;
+    piskel.proceduralRecipes = readProceduralRecords(meta.proceduralRecipes);
     callback(piskel);
   }
 };

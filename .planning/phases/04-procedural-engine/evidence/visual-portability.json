@@ -1,0 +1,676 @@
+[
+  {
+    "name": "chrome--cheatsheet-link-hover.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "chrome--cursor-coordinates.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "chrome--header-long-title-dirty.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "chrome--header-new.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "chrome--header-saving.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "chrome--loading.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "color-picker--primary-hex.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "color-picker--primary-rgb.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "color-picker--secondary-transparent.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "color-picker--short-window.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "dialogs--backups-empty.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "dialogs--backups-sessions.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "dialogs--backups-snapshots.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "dialogs--cheatsheet-narrow.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "dialogs--cheatsheet-remapped.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "dialogs--cheatsheet-wide.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "dialogs--local-saves-empty.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "dialogs--local-saves-list.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "dialogs--palette-create.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "dialogs--palette-edit.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "dialogs--palette-scrolling.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "dialogs--performance.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "dialogs--unsupported-browser.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "drawers--export-data-uri-popup.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "drawers--export-gif-warning.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "drawers--export-gif.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "drawers--export-others.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "drawers--export-png-several-frames.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "drawers--export-png-single-frame.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "drawers--export-zip-split.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "drawers--import.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "drawers--save-default.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "drawers--save-in-progress.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "feedback--notification-error.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "feedback--notification-link.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "feedback--notification-success.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "feedback--popup-preview.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "feedback--progress-bar.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "feedback--tooltip-html-left.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "feedback--tooltip-tool-right.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "feedback--tooltip-top.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "frames--drag-placeholder.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "frames--overflow-both.png",
+    "count": 48,
+    "max": 1,
+    "bbox": [
+      1133,
+      11,
+      1133,
+      98
+    ]
+  },
+  {
+    "name": "frames--single-hover.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "frames--sprite-tall.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "frames--sprite-wide.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "frames--tiles-packed.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "layers--items-packed.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "layers--renaming.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "layers--scrolling.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "layers--single-layer.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "layout--canvas-grid-selection.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "layout--high-density.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "layout--performance-warning.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "layout--sprite-tall.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "layout--sprite-wide.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "layout--window-1280x450.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "layout--window-1280x720.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "layout--window-1920x1080.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "layout--window-800x600.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "library--backup.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "library--empty.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "library--portuguese-small.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "library--project.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "palettes--empty.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "palettes--large-swatches.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "palettes--tiny-scrolling.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "precision--diagnostics.png",
+    "count": 176,
+    "max": 106,
+    "bbox": [
+      0,
+      0,
+      619,
+      633
+    ]
+  },
+  {
+    "name": "precision--grid-repeat.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "precision--portuguese-small.png",
+    "count": 192,
+    "max": 102,
+    "bbox": [
+      0,
+      0,
+      619,
+      575
+    ]
+  },
+  {
+    "name": "precision--profile.png",
+    "count": 13792,
+    "max": 106,
+    "bbox": [
+      0,
+      0,
+      619,
+      593
+    ]
+  },
+  {
+    "name": "preview--actions-toggled.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "preview--default.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "preview--minimap.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "preview--size-menu-disabled.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "preview--size-menu-open.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "preview--tile-mode.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "procedural--controls.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "procedural--grass.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "procedural--leaves.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "procedural--portuguese-small.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "procedural--sand.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "procedural--soil.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "procedural--stone.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "procedural--unsupported.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "procedural--wood.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "settings--drawer-open-page.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "settings--preferences-grid.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "settings--preferences-misc.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "settings--preferences-tile.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "settings--resize-content.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "settings--resize-default.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "settings--resize-invalid.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "studio--panels-collapsed.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "studio--portuguese.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "tools--colors-swapped.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "tools--default.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "tools--pen-size-labeled.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "tools--selected-and-hover.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "transformations--collapsed.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "transformations--expanded.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "wizard--adjust-bigger-expand.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "wizard--adjust-bigger-keep-warning.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "wizard--adjust-smaller.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "wizard--image-empty-sprite-long-name.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "wizard--image-spritesheet.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "wizard--insert-location.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "wizard--select-mode-from-image.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  },
+  {
+    "name": "wizard--select-mode-from-piskel.png",
+    "count": 0,
+    "max": 0,
+    "bbox": null
+  }
+]

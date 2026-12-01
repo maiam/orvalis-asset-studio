@@ -1,3 +1,4 @@
+import { readProceduralRecords } from "@/studio/procedural/Recipe";
 import { parseProfile, type ProjectProfile } from "@/studio/precision/Profile";
 export type Status = "draft" | "review" | "approved";
 export type ProjectKind = "orvalis" | "mundoblocos" | "free";
@@ -152,6 +153,11 @@ export async function validateSnapshot(
   const document = record(JSON.parse(v.document));
   requireValue(document.modelVersion === 2 && document.piskel);
   const piskel = record(document.piskel);
+  try {
+    readProceduralRecords(piskel.proceduralRecipes);
+  } catch {
+    throw new LibraryError("invalid");
+  }
   requireValue(
     piskel.width === v.width &&
       piskel.height === v.height &&

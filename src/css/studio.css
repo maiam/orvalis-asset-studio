@@ -658,7 +658,8 @@ body .color-picker-slider input[type="range"] {
   color: var(--studio-text, #e8e4db);
   background: var(--studio-panel, #20252c);
   border: 1px solid #657077;
-  border-radius: 10px;
+  /* A square pixel-aligned border avoids fractional corner blending. */
+  border-radius: 0;
 }
 .studio-precision::backdrop {
   background: #0009;
@@ -688,4 +689,96 @@ body .color-picker-slider input[type="range"] {
   max-height: 240px;
   overflow: auto;
   font-size: 12px;
+}
+
+.studio-procedural {
+  box-sizing: border-box;
+  width: min(850px, calc(100vw - 24px));
+  max-height: calc(100vh - 24px);
+  overflow: auto;
+  padding: 20px;
+  color: #e8e4db;
+  background: #20252c;
+  border: 1px solid #657077;
+  border-radius: 10px;
+}
+.studio-procedural::backdrop {
+  background: #0009;
+}
+.procedural-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 272px;
+  gap: 18px;
+  align-items: start;
+}
+.studio-procedural fieldset {
+  border: 1px solid #4b5860;
+  padding: 12px;
+  margin: 8px 0;
+}
+.studio-procedural label {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin: 8px 0;
+}
+.studio-procedural label span {
+  flex: 1;
+}
+.studio-procedural select,
+.studio-procedural input {
+  box-sizing: border-box;
+  max-width: 60%;
+  color: #e8e4db;
+  background: #151b21;
+  padding: 5px;
+}
+.studio-procedural input {
+  width: 125px;
+}
+.studio-procedural select {
+  min-width: 120px;
+}
+.studio-procedural .studio-button {
+  margin: 4px;
+}
+.procedural-preview {
+  display: grid;
+  justify-items: center;
+  padding-top: 16px;
+}
+.procedural-preview canvas {
+  width: 256px;
+  height: 256px;
+  max-width: 100%;
+  image-rendering: pixelated;
+  background:
+    repeating-conic-gradient(#3d454b 0% 25%, #273039 0% 50%) 0 0 / 16px 16px;
+  border: 1px solid #657077;
+}
+.procedural-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  max-width: 256px;
+  gap: 4px;
+  margin: 12px 0;
+}
+.procedural-swatches span {
+  width: 20px;
+  height: 20px;
+  border: 1px solid #657077;
+}
+@media (max-width: 700px) {
+  .procedural-layout {
+    grid-template-columns: 1fr;
+  }
+  .procedural-preview {
+    padding-top: 0;
+  }
+}
+.studio-procedural button:disabled,
+.studio-procedural input:disabled,
+.studio-procedural select:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }

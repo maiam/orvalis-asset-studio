@@ -16,8 +16,7 @@
 |11|1.0.0|Estabilização|
 
 Nenhuma fase posterior começa antes da verificação técnica da anterior.
-Versões são alvos; não indicam releases publicados. Fases 00, 01, 02 e 03 verificadas
-tecnicamente; implementação das demais fases ainda não iniciada.
+Versões são alvos; não indicam releases publicados. Fases 00–04 verificadas tecnicamente. Fases 05–11 ainda não iniciadas.
 
 ## Planos de execução
 

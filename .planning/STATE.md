@@ -4,7 +4,7 @@ Fase 00: remediação técnica e substituição autorizada dos ícones herdados 
 geometria original v01 verificadas. CI final concluída com sucesso. Fechamento técnico em
 phases/00-foundation/CLOSURE.md.
 Plano completo das fases 01–11 detalhado a pedido do usuário.
-Fases 01, 02 e 03 verificadas tecnicamente: interface, biblioteca e editor de precisão.
+Fases 01–04 verificadas tecnicamente: interface, biblioteca, precisão e motor procedural/MVP.
 Nenhuma versão de lançamento aprovada ou publicada.
 Ver PLAN.md, ROADMAP.md, REQUIREMENTS.md, TRACEABILITY.md e VALIDATION.md.
 
@@ -139,3 +139,29 @@ fixado e entregar via PR com os quatro checks obrigatórios. Fase 04 não inicia
   da mesclagem. Próxima fase planejada: 04, ainda não iniciada nem autorizada.
 - Histórico, licença, lockfile, banco legado e visibilidade pública preservados.
   Nenhum pacote, tag ou release aprovado/publicado.
+
+## Fase 04 em implementação
+
+Usuário autorizou iniciar a Fase 04. Branch `feat/phase-04-procedural-engine`,
+base f23c1cd7 (PR #2 integrada). Contrato em phases/04-procedural-engine/CONTRACT.md.
+04.01–04.05 implementados inicialmente: receita estrita/versionada, seis campos
+inteiros determinísticos, worker cancelável, preview separado, aplicação em um
+snapshot e proveniência preservada no documento/biblioteca. Ainda não verificados.
+Próxima ação: vetores/hashes e testes de cancelamento/aplicação/persistência;
+executar jornada offline do MVP e revisão visual/CI por PR. Fase 05 não iniciada.
+
+## Fechamento da Fase 04
+
+- Código verificado: 25dc0e92dd5ac1d1b9da1e77ca1a70ba2faf80d5.
+- CI completa: https://github.com/maiam/orvalis-asset-studio/actions/runs/46549053739
+- Linux/macOS: 184 unitários e 837 integrações por sistema, todos PASS.
+- Visual: 288 execuções (96×3), PASS, zero retries/tolerância extra; nenhum flaky.
+- Seis materiais/35 vetores RGBA, PRNG uint32, paletas/alpha/máscara, worker real,
+  cancelamento/obsolescência, um undo, receitas/versões futuras e MVP offline verificados.
+- Instalação limpa, lint (8 avisos herdados), TypeScript, audit (0), 324 claims,
+  132 derivados e build/gates PASS. 109 capturas revisadas; medições/falhas preservadas.
+- Ver phases/04-procedural-engine/VERIFICATION.md, CONTRACT.md, USAGE.md e evidence/.
+- Fechamento documental aguarda os quatro checks atuais da PR #3 antes de mesclar.
+  Próxima fase planejada: 05, ainda não iniciada nem autorizada.
+- Sem nova dependência, force push, alteração da visibilidade pública ou release.
+  Aprovação técnica do MVP não presume aprovação artística ou de publicação.

@@ -1,0 +1,693 @@
+{
+  "version": 1,
+  "rng": [
+    {
+      "seed": 0,
+      "values": [
+        1013904223, 1196435762, 3519870697, 2868466484, 1649599747, 2670642822,
+        1476291629, 2748932008
+      ]
+    },
+    {
+      "seed": 1,
+      "values": [
+        1015568748, 1586005467, 2165703038, 3027450565, 217083232, 1587069247,
+        3327581586, 2388811721
+      ]
+    },
+    {
+      "seed": 4294967295,
+      "values": [
+        1012239698, 806866057, 579071060, 2709482403, 3082116262, 3754216397,
+        3919968968, 3109052295
+      ]
+    }
+  ],
+  "vectors": [
+    {
+      "recipe": {
+        "format": "orvalis-procedural",
+        "schemaVersion": 1,
+        "algorithm": "orvalis-texture",
+        "algorithmVersion": 1,
+        "material": "sand",
+        "size": 16,
+        "seed": 123456789,
+        "palette": ["#aa7944ff", "#c89d60ff", "#dfbd7eff", "#f3d99fff"],
+        "alpha": "rgba",
+        "intensity": 75,
+        "distribution": 30,
+        "featureSize": 4,
+        "geometry": "material",
+        "coverage": 100
+      },
+      "sha256": "054ce1bf23030a99f1aac6be5664b208e8cb4701870a923e891f514b0af24f2a"
+    },
+    {
+      "recipe": {
+        "format": "orvalis-procedural",
+        "schemaVersion": 1,
+        "algorithm": "orvalis-texture",
+        "algorithmVersion": 1,
+        "material": "sand",
+        "size": 32,
+        "seed": 123456789,
+        "palette": ["#aa7944ff", "#c89d60ff", "#dfbd7eff", "#f3d99fff"],
+        "alpha": "rgba",
+        "intensity": 75,
+        "distribution": 30,
+        "featureSize": 4,
+        "geometry": "material",
+        "coverage": 100
+      },
+      "sha256": "421463a71a807b8412bfcab79313252b1d7d41df7b05807227db78b1cacfd240"
+    },
+    {
+      "recipe": {
+        "format": "orvalis-procedural",
+        "schemaVersion": 1,
+        "algorithm": "orvalis-texture",
+        "algorithmVersion": 1,
+        "material": "sand",
+        "size": 64,
+        "seed": 123456789,
+        "palette": ["#aa7944ff", "#c89d60ff", "#dfbd7eff", "#f3d99fff"],
+        "alpha": "rgba",
+        "intensity": 75,
+        "distribution": 30,
+        "featureSize": 4,
+        "geometry": "material",
+        "coverage": 100
+      },
+      "sha256": "5bc7414d0525988276841de051703b17cc9bdddc8a7ddb383a690c262f505d9b"
+    },
+    {
+      "recipe": {
+        "format": "orvalis-procedural",
+        "schemaVersion": 1,
+        "algorithm": "orvalis-texture",
+        "algorithmVersion": 1,
+        "material": "sand",
+        "size": 128,
+        "seed": 123456789,
+        "palette": ["#aa7944ff", "#c89d60ff", "#dfbd7eff", "#f3d99fff"],
+        "alpha": "rgba",
+        "intensity": 75,
+        "distribution": 30,
+        "featureSize": 4,
+        "geometry": "material",
+        "coverage": 100
+      },
+      "sha256": "16e694875061b08a73d072d699971fa784e42ef3b7adeb137b01555ce6808321"
+    },
+    {
+      "recipe": {
+        "format": "orvalis-procedural",
+        "schemaVersion": 1,
+        "algorithm": "orvalis-texture",
+        "algorithmVersion": 1,
+        "material": "sand",
+        "size": 256,
+        "seed": 123456789,
+        "palette": ["#aa7944ff", "#c89d60ff", "#dfbd7eff", "#f3d99fff"],
+        "alpha": "rgba",
+        "intensity": 75,
+        "distribution": 30,
+        "featureSize": 4,
+        "geometry": "material",
+        "coverage": 100
+      },
+      "sha256": "2bdca314c85de301e7025e5cad0c138ab8e53bc2cd6636455fe88a8b5d2a3cca"
+    },
+    {
+      "recipe": {
+        "format": "orvalis-procedural",
+        "schemaVersion": 1,
+        "algorithm": "orvalis-texture",
+        "algorithmVersion": 1,
+        "material": "stone",
+        "size": 16,
+        "seed": 123456789,
+        "palette": ["#404753ff", "#606d79ff", "#88969dff", "#bdc6c7ff"],
+        "alpha": "rgba",
+        "intensity": 75,
+        "distribution": 30,
+        "featureSize": 4,
+        "geometry": "material",
+        "coverage": 100
+      },
+      "sha256": "fdc24554b3ad017f73c6a27e0ddc16b6ffbbffee64d080f5ef6be98ca708524a"
+    },
+    {
+      "recipe": {
+        "format": "orvalis-procedural",
+        "schemaVersion": 1,
+        "algorithm": "orvalis-texture",
+        "algorithmVersion": 1,
+        "material": "stone",
+        "size": 32,
+        "seed": 123456789,
+        "palette": ["#404753ff", "#606d79ff", "#88969dff", "#bdc6c7ff"],
+        "alpha": "rgba",
+        "intensity": 75,
+        "distribution": 30,
+        "featureSize": 4,
+        "geometry": "material",
+        "coverage": 100
+      },
+      "sha256": "e2ddc33cfbafdb9c58a78258921cbeb9da6a9297fdd9d92633ee97756c936fe3"
+    },
+    {
+      "recipe": {
+        "format": "orvalis-procedural",
+        "schemaVersion": 1,
+        "algorithm": "orvalis-texture",
+        "algorithmVersion": 1,
+        "material": "stone",
+        "size": 64,
+        "seed": 123456789,
+        "palette": ["#404753ff", "#606d79ff", "#88969dff", "#bdc6c7ff"],
+        "alpha": "rgba",
+        "intensity": 75,
+        "distribution": 30,
+        "featureSize": 4,
+        "geometry": "material",
+        "coverage": 100
+      },
+      "sha256": "54eb63c6ca4145f0d4352d2571455e25a031b578a7925cb5eeb1e940b982a503"
+    },
+    {
+      "recipe": {
+        "format": "orvalis-procedural",
+        "schemaVersion": 1,
+        "algorithm": "orvalis-texture",
+        "algorithmVersion": 1,
+        "material": "stone",
+        "size": 128,
+        "seed": 123456789,
+        "palette": ["#404753ff", "#606d79ff", "#88969dff", "#bdc6c7ff"],
+        "alpha": "rgba",
+        "intensity": 75,
+        "distribution": 30,
+        "featureSize": 4,
+        "geometry": "material",
+        "coverage": 100
+      },
+      "sha256": "0be3a450f1e564d10a79b4f47ebfa93ab6e7451b25ab7389956917359d010552"
+    },
+    {
+      "recipe": {
+        "format": "orvalis-procedural",
+        "schemaVersion": 1,
+        "algorithm": "orvalis-texture",
+        "algorithmVersion": 1,
+        "material": "stone",
+        "size": 256,
+        "seed": 123456789,
+        "palette": ["#404753ff", "#606d79ff", "#88969dff", "#bdc6c7ff"],
+        "alpha": "rgba",
+        "intensity": 75,
+        "distribution": 30,
+        "featureSize": 4,
+        "geometry": "material",
+        "coverage": 100
+      },
+      "sha256": "e47bcb702adf17c3dc18d9a5eb7a9e7351a5ed5e82e157d55be3480c1a2f5830"
+    },
+    {
+      "recipe": {
+        "format": "orvalis-procedural",
+        "schemaVersion": 1,
+        "algorithm": "orvalis-texture",
+        "algorithmVersion": 1,
+        "material": "soil",
+        "size": 16,
+        "seed": 123456789,
+        "palette": ["#422d27ff", "#674334ff", "#906348ff", "#b38459ff"],
+        "alpha": "rgba",
+        "intensity": 75,
+        "distribution": 30,
+        "featureSize": 4,
+        "geometry": "material",
+        "coverage": 100
+      },
+      "sha256": "150d611622a5f44310b0c0b6105b1272ab59159b1d074fc4e6bf3b17dfcfc5c4"
+    },
+    {
+      "recipe": {
+        "format": "orvalis-procedural",
+        "schemaVersion": 1,
+        "algorithm": "orvalis-texture",
+        "algorithmVersion": 1,
+        "material": "soil",
+        "size": 32,
+        "seed": 123456789,
+        "palette": ["#422d27ff", "#674334ff", "#906348ff", "#b38459ff"],
+        "alpha": "rgba",
+        "intensity": 75,
+        "distribution": 30,
+        "featureSize": 4,
+        "geometry": "material",
+        "coverage": 100
+      },
+      "sha256": "fdbca207dfdde0c91ba0c220270927ad494da517bf2e79753f5ba2565ba1ca13"
+    },
+    {
+      "recipe": {
+        "format": "orvalis-procedural",
+        "schemaVersion": 1,
+        "algorithm": "orvalis-texture",
+        "algorithmVersion": 1,
+        "material": "soil",
+        "size": 64,
+        "seed": 123456789,
+        "palette": ["#422d27ff", "#674334ff", "#906348ff", "#b38459ff"],
+        "alpha": "rgba",
+        "intensity": 75,
+        "distribution": 30,
+        "featureSize": 4,
+        "geometry": "material",
+        "coverage": 100
+      },
+      "sha256": "7809e8c1c8082d1e2764f8f258255d502ab5ba0b60408cc55346fa9f38321915"
+    },
+    {
+      "recipe": {
+        "format": "orvalis-procedural",
+        "schemaVersion": 1,
+        "algorithm": "orvalis-texture",
+        "algorithmVersion": 1,
+        "material": "soil",
+        "size": 128,
+        "seed": 123456789,
+        "palette": ["#422d27ff", "#674334ff", "#906348ff", "#b38459ff"],
+        "alpha": "rgba",
+        "intensity": 75,
+        "distribution": 30,
+        "featureSize": 4,
+        "geometry": "material",
+        "coverage": 100
+      },
+      "sha256": "f3b6f9df6fef10a496e85b664195a5815fd2e9db6ba45dddc4cefbf1a8e568d4"
+    },
+    {
+      "recipe": {
+        "format": "orvalis-procedural",
+        "schemaVersion": 1,
+        "algorithm": "orvalis-texture",
+        "algorithmVersion": 1,
+        "material": "soil",
+        "size": 256,
+        "seed": 123456789,
+        "palette": ["#422d27ff", "#674334ff", "#906348ff", "#b38459ff"],
+        "alpha": "rgba",
+        "intensity": 75,
+        "distribution": 30,
+        "featureSize": 4,
+        "geometry": "material",
+        "coverage": 100
+      },
+      "sha256": "7d5ac9600ba73644a9654fb60ade3117a9745e131697b11c0431234a1bd034f4"
+    },
+    {
+      "recipe": {
+        "format": "orvalis-procedural",
+        "schemaVersion": 1,
+        "algorithm": "orvalis-texture",
+        "algorithmVersion": 1,
+        "material": "grass",
+        "size": 16,
+        "seed": 123456789,
+        "palette": ["#23452cff", "#38623aff", "#5e8c45ff", "#a2b65dff"],
+        "alpha": "rgba",
+        "intensity": 75,
+        "distribution": 30,
+        "featureSize": 4,
+        "geometry": "material",
+        "coverage": 100
+      },
+      "sha256": "e83f715aca4bb160dfd6097a1c62d87b3d181e0c786339724769cb769c83294a"
+    },
+    {
+      "recipe": {
+        "format": "orvalis-procedural",
+        "schemaVersion": 1,
+        "algorithm": "orvalis-texture",
+        "algorithmVersion": 1,
+        "material": "grass",
+        "size": 32,
+        "seed": 123456789,
+        "palette": ["#23452cff", "#38623aff", "#5e8c45ff", "#a2b65dff"],
+        "alpha": "rgba",
+        "intensity": 75,
+        "distribution": 30,
+        "featureSize": 4,
+        "geometry": "material",
+        "coverage": 100
+      },
+      "sha256": "6b0ed5718a74ee3524033775d8f066bcee1b9dadaf591988e06193db890dea7b"
+    },
+    {
+      "recipe": {
+        "format": "orvalis-procedural",
+        "schemaVersion": 1,
+        "algorithm": "orvalis-texture",
+        "algorithmVersion": 1,
+        "material": "grass",
+        "size": 64,
+        "seed": 123456789,
+        "palette": ["#23452cff", "#38623aff", "#5e8c45ff", "#a2b65dff"],
+        "alpha": "rgba",
+        "intensity": 75,
+        "distribution": 30,
+        "featureSize": 4,
+        "geometry": "material",
+        "coverage": 100
+      },
+      "sha256": "8d6d62d37a71905d586f4968402b61c7f3335a7ba6d3925a17b361d72857bccb"
+    },
+    {
+      "recipe": {
+        "format": "orvalis-procedural",
+        "schemaVersion": 1,
+        "algorithm": "orvalis-texture",
+        "algorithmVersion": 1,
+        "material": "grass",
+        "size": 128,
+        "seed": 123456789,
+        "palette": ["#23452cff", "#38623aff", "#5e8c45ff", "#a2b65dff"],
+        "alpha": "rgba",
+        "intensity": 75,
+        "distribution": 30,
+        "featureSize": 4,
+        "geometry": "material",
+        "coverage": 100
+      },
+      "sha256": "877c39699e5bb1233cd618fa22b8d27081ff8754888f38701f788398ea0fe681"
+    },
+    {
+      "recipe": {
+        "format": "orvalis-procedural",
+        "schemaVersion": 1,
+        "algorithm": "orvalis-texture",
+        "algorithmVersion": 1,
+        "material": "grass",
+        "size": 256,
+        "seed": 123456789,
+        "palette": ["#23452cff", "#38623aff", "#5e8c45ff", "#a2b65dff"],
+        "alpha": "rgba",
+        "intensity": 75,
+        "distribution": 30,
+        "featureSize": 4,
+        "geometry": "material",
+        "coverage": 100
+      },
+      "sha256": "00ae0b24d9070155c7095293feee4a76c2b7ab0c38f516dfb3ba59f28832bc7c"
+    },
+    {
+      "recipe": {
+        "format": "orvalis-procedural",
+        "schemaVersion": 1,
+        "algorithm": "orvalis-texture",
+        "algorithmVersion": 1,
+        "material": "wood",
+        "size": 16,
+        "seed": 123456789,
+        "palette": ["#482e27ff", "#74503aff", "#a1744eff", "#c69b69ff"],
+        "alpha": "rgba",
+        "intensity": 75,
+        "distribution": 30,
+        "featureSize": 4,
+        "geometry": "material",
+        "coverage": 100
+      },
+      "sha256": "70da67c0302f8cfc583029630a32b77b221e78bc7e22d09313918c3034efd6fc"
+    },
+    {
+      "recipe": {
+        "format": "orvalis-procedural",
+        "schemaVersion": 1,
+        "algorithm": "orvalis-texture",
+        "algorithmVersion": 1,
+        "material": "wood",
+        "size": 32,
+        "seed": 123456789,
+        "palette": ["#482e27ff", "#74503aff", "#a1744eff", "#c69b69ff"],
+        "alpha": "rgba",
+        "intensity": 75,
+        "distribution": 30,
+        "featureSize": 4,
+        "geometry": "material",
+        "coverage": 100
+      },
+      "sha256": "c83fcaedd21dc4509f9b953879a09e2515cf596ea2e2a3197e552e861c7db972"
+    },
+    {
+      "recipe": {
+        "format": "orvalis-procedural",
+        "schemaVersion": 1,
+        "algorithm": "orvalis-texture",
+        "algorithmVersion": 1,
+        "material": "wood",
+        "size": 64,
+        "seed": 123456789,
+        "palette": ["#482e27ff", "#74503aff", "#a1744eff", "#c69b69ff"],
+        "alpha": "rgba",
+        "intensity": 75,
+        "distribution": 30,
+        "featureSize": 4,
+        "geometry": "material",
+        "coverage": 100
+      },
+      "sha256": "143f422940e761e9a283cc585ca0964b645c08fe100149a4e2cda22ba587f2f4"
+    },
+    {
+      "recipe": {
+        "format": "orvalis-procedural",
+        "schemaVersion": 1,
+        "algorithm": "orvalis-texture",
+        "algorithmVersion": 1,
+        "material": "wood",
+        "size": 128,
+        "seed": 123456789,
+        "palette": ["#482e27ff", "#74503aff", "#a1744eff", "#c69b69ff"],
+        "alpha": "rgba",
+        "intensity": 75,
+        "distribution": 30,
+        "featureSize": 4,
+        "geometry": "material",
+        "coverage": 100
+      },
+      "sha256": "d2de7b9cfed573554fed416848e308eeee4e1f026816e1d9c46a0d830c6fdb9a"
+    },
+    {
+      "recipe": {
+        "format": "orvalis-procedural",
+        "schemaVersion": 1,
+        "algorithm": "orvalis-texture",
+        "algorithmVersion": 1,
+        "material": "wood",
+        "size": 256,
+        "seed": 123456789,
+        "palette": ["#482e27ff", "#74503aff", "#a1744eff", "#c69b69ff"],
+        "alpha": "rgba",
+        "intensity": 75,
+        "distribution": 30,
+        "featureSize": 4,
+        "geometry": "material",
+        "coverage": 100
+      },
+      "sha256": "9bfa849bef292962bb7c246e3d6efb03793c796270862ca4a60f54d558742030"
+    },
+    {
+      "recipe": {
+        "format": "orvalis-procedural",
+        "schemaVersion": 1,
+        "algorithm": "orvalis-texture",
+        "algorithmVersion": 1,
+        "material": "leaves",
+        "size": 16,
+        "seed": 123456789,
+        "palette": ["#1e3e31ff", "#326447ff", "#59914fff", "#93b563ff"],
+        "alpha": "rgba",
+        "intensity": 75,
+        "distribution": 30,
+        "featureSize": 4,
+        "geometry": "material",
+        "coverage": 75
+      },
+      "sha256": "376c772643f278468418dfd031f26d23e2609d380d45729506ce96d79270d282"
+    },
+    {
+      "recipe": {
+        "format": "orvalis-procedural",
+        "schemaVersion": 1,
+        "algorithm": "orvalis-texture",
+        "algorithmVersion": 1,
+        "material": "leaves",
+        "size": 32,
+        "seed": 123456789,
+        "palette": ["#1e3e31ff", "#326447ff", "#59914fff", "#93b563ff"],
+        "alpha": "rgba",
+        "intensity": 75,
+        "distribution": 30,
+        "featureSize": 4,
+        "geometry": "material",
+        "coverage": 75
+      },
+      "sha256": "97086be35d4c8e0bfa66778394109c61ea031d9c1e656710d954f522de5a5b5d"
+    },
+    {
+      "recipe": {
+        "format": "orvalis-procedural",
+        "schemaVersion": 1,
+        "algorithm": "orvalis-texture",
+        "algorithmVersion": 1,
+        "material": "leaves",
+        "size": 64,
+        "seed": 123456789,
+        "palette": ["#1e3e31ff", "#326447ff", "#59914fff", "#93b563ff"],
+        "alpha": "rgba",
+        "intensity": 75,
+        "distribution": 30,
+        "featureSize": 4,
+        "geometry": "material",
+        "coverage": 75
+      },
+      "sha256": "8b1765b3805830cd7ee131ae2d62dc30e288998379a0158264c424db849226a1"
+    },
+    {
+      "recipe": {
+        "format": "orvalis-procedural",
+        "schemaVersion": 1,
+        "algorithm": "orvalis-texture",
+        "algorithmVersion": 1,
+        "material": "leaves",
+        "size": 128,
+        "seed": 123456789,
+        "palette": ["#1e3e31ff", "#326447ff", "#59914fff", "#93b563ff"],
+        "alpha": "rgba",
+        "intensity": 75,
+        "distribution": 30,
+        "featureSize": 4,
+        "geometry": "material",
+        "coverage": 75
+      },
+      "sha256": "bf1db45154aece51ddb9710d968d22410b4e2757acbc59eeec40ada922577715"
+    },
+    {
+      "recipe": {
+        "format": "orvalis-procedural",
+        "schemaVersion": 1,
+        "algorithm": "orvalis-texture",
+        "algorithmVersion": 1,
+        "material": "leaves",
+        "size": 256,
+        "seed": 123456789,
+        "palette": ["#1e3e31ff", "#326447ff", "#59914fff", "#93b563ff"],
+        "alpha": "rgba",
+        "intensity": 75,
+        "distribution": 30,
+        "featureSize": 4,
+        "geometry": "material",
+        "coverage": 75
+      },
+      "sha256": "632f2fdb78ae470d2e7c77262220dfdb1cc57b5e03524b5a573bebb0ef0954b6"
+    },
+    {
+      "recipe": {
+        "format": "orvalis-procedural",
+        "schemaVersion": 1,
+        "algorithm": "orvalis-texture",
+        "algorithmVersion": 1,
+        "material": "leaves",
+        "size": 32,
+        "seed": 4294967295,
+        "palette": ["#56341233", "#32547680", "#00ff00ff"],
+        "alpha": "rgba",
+        "intensity": 75,
+        "distribution": 30,
+        "featureSize": 4,
+        "geometry": "bands",
+        "coverage": 50
+      },
+      "sha256": "683fd15ef0984742b0e97e68e0f87637f72a793c42ab13116551e5ad226641e8"
+    },
+    {
+      "recipe": {
+        "format": "orvalis-procedural",
+        "schemaVersion": 1,
+        "algorithm": "orvalis-texture",
+        "algorithmVersion": 1,
+        "material": "leaves",
+        "size": 32,
+        "seed": 4294967295,
+        "palette": ["#56341233", "#32547680", "#00ff00ff"],
+        "alpha": "rgba",
+        "intensity": 75,
+        "distribution": 30,
+        "featureSize": 4,
+        "geometry": "square-rings",
+        "coverage": 50
+      },
+      "sha256": "814c8d770c193927c2e797d92f1702a114e871e7609c63a559bc5d55e206cebf"
+    },
+    {
+      "recipe": {
+        "format": "orvalis-procedural",
+        "schemaVersion": 1,
+        "algorithm": "orvalis-texture",
+        "algorithmVersion": 1,
+        "material": "leaves",
+        "size": 32,
+        "seed": 4294967295,
+        "palette": ["#56341233", "#32547680", "#00ff00ff"],
+        "alpha": "rgba",
+        "intensity": 75,
+        "distribution": 30,
+        "featureSize": 4,
+        "geometry": "diamond",
+        "coverage": 50
+      },
+      "sha256": "49990ed746705afe0cd6f7c8444ccdfec55396d356a58e00b35b5b1d13056beb"
+    },
+    {
+      "recipe": {
+        "format": "orvalis-procedural",
+        "schemaVersion": 1,
+        "algorithm": "orvalis-texture",
+        "algorithmVersion": 1,
+        "material": "sand",
+        "size": 16,
+        "seed": 2,
+        "palette": ["#aa7944ff", "#c89d60ff", "#dfbd7eff", "#f3d99fff"],
+        "alpha": "rgba",
+        "intensity": 75,
+        "distribution": 30,
+        "featureSize": 4,
+        "geometry": "material",
+        "coverage": 100
+      },
+      "sha256": "6521da488226f923feea143968cbdfeaa8ce8d97f8fd66cab7ff2bb6c5f1274a"
+    },
+    {
+      "recipe": {
+        "format": "orvalis-procedural",
+        "schemaVersion": 1,
+        "algorithm": "orvalis-texture",
+        "algorithmVersion": 1,
+        "material": "sand",
+        "size": 16,
+        "seed": 7,
+        "palette": ["#56341233", "#32547680"],
+        "alpha": "rgba",
+        "intensity": 75,
+        "distribution": 30,
+        "featureSize": 4,
+        "geometry": "material",
+        "coverage": 100
+      },
+      "sha256": "7433aee4b17ef74c7aa091d417f2b7bbbf24fdf3d8788fa19cbed732a4c6e13e"
+    }
+  ]
+}

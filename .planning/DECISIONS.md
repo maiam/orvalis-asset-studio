@@ -100,3 +100,14 @@
   stored evita dependência nova e gera arquivo maior. Downloads ampliados e
   Pixi/ZIP/GIF mantêm os fluxos anteriores; a precisão nativa é verificada por
   decoder independente. Não se promete RGBA exato em formatos/pipelines derivados.
+
+- ADR-035 (Fase 04): receitas estritas e versionadas usam LCG uint32/mistura de
+  coordenadas inteira e paleta RGBA congelada. Campo material, contraste, grão,
+  geometria e máscara de folhas seguem CONTRACT.md; sem Math.random/GPU/tempo.
+- ADR-036: worker inline é terminado no cancelamento; sequência/identidade e token
+  de documento/projeto impedem respostas antigas e aplicação sobre nova edição.
+  Clone nativo + único snapshot aplica nova camada ou área do frame selecionado.
+  Seleção inicial entra no snapshot; HistoryService restaura essa seleção no redo.
+- ADR-037: proveniência opcional em .piskel/histórico/revisões/backups guarda receita,
+  hash do RGBA e destino original. Versão desconhecida é metadata inerte preservada,
+  com regeneração recusada; regenerar conhecido abre preview sem desfazer edições.

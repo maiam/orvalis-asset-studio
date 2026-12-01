@@ -1,0 +1,253 @@
+{
+  "method": "Pure engine normalization+generation, one warmup and ten samples, excludes worker/startup/render/hash; observation only, no SLA",
+  "environment": {
+    "node": "v22.22.2",
+    "os": "darwin",
+    "release": "27.0.0",
+    "architecture": "arm64",
+    "cpu": "Apple M2",
+    "logicalCpus": 8
+  },
+  "samples": [
+    {
+      "material": "sand",
+      "size": 16,
+      "minMs": 0.07,
+      "maxMs": 0.204,
+      "meanMs": 0.121,
+      "sha256": "054ce1bf23030a99f1aac6be5664b208e8cb4701870a923e891f514b0af24f2a"
+    },
+    {
+      "material": "sand",
+      "size": 32,
+      "minMs": 0.132,
+      "maxMs": 0.789,
+      "meanMs": 0.248,
+      "sha256": "421463a71a807b8412bfcab79313252b1d7d41df7b05807227db78b1cacfd240"
+    },
+    {
+      "material": "sand",
+      "size": 64,
+      "minMs": 0.542,
+      "maxMs": 0.58,
+      "meanMs": 0.561,
+      "sha256": "5bc7414d0525988276841de051703b17cc9bdddc8a7ddb383a690c262f505d9b"
+    },
+    {
+      "material": "sand",
+      "size": 128,
+      "minMs": 0.936,
+      "maxMs": 1.407,
+      "meanMs": 1.004,
+      "sha256": "16e694875061b08a73d072d699971fa784e42ef3b7adeb137b01555ce6808321"
+    },
+    {
+      "material": "sand",
+      "size": 256,
+      "minMs": 3.715,
+      "maxMs": 3.904,
+      "meanMs": 3.774,
+      "sha256": "2bdca314c85de301e7025e5cad0c138ab8e53bc2cd6636455fe88a8b5d2a3cca"
+    },
+    {
+      "material": "stone",
+      "size": 16,
+      "minMs": 0.052,
+      "maxMs": 0.055,
+      "meanMs": 0.053,
+      "sha256": "fdc24554b3ad017f73c6a27e0ddc16b6ffbbffee64d080f5ef6be98ca708524a"
+    },
+    {
+      "material": "stone",
+      "size": 32,
+      "minMs": 0.065,
+      "maxMs": 0.226,
+      "meanMs": 0.146,
+      "sha256": "e2ddc33cfbafdb9c58a78258921cbeb9da6a9297fdd9d92633ee97756c936fe3"
+    },
+    {
+      "material": "stone",
+      "size": 64,
+      "minMs": 0.253,
+      "maxMs": 0.265,
+      "meanMs": 0.257,
+      "sha256": "54eb63c6ca4145f0d4352d2571455e25a031b578a7925cb5eeb1e940b982a503"
+    },
+    {
+      "material": "stone",
+      "size": 128,
+      "minMs": 0.994,
+      "maxMs": 1.137,
+      "meanMs": 1.019,
+      "sha256": "0be3a450f1e564d10a79b4f47ebfa93ab6e7451b25ab7389956917359d010552"
+    },
+    {
+      "material": "stone",
+      "size": 256,
+      "minMs": 3.933,
+      "maxMs": 4.09,
+      "meanMs": 3.996,
+      "sha256": "e47bcb702adf17c3dc18d9a5eb7a9e7351a5ed5e82e157d55be3480c1a2f5830"
+    },
+    {
+      "material": "soil",
+      "size": 16,
+      "minMs": 0.045,
+      "maxMs": 0.048,
+      "meanMs": 0.046,
+      "sha256": "150d611622a5f44310b0c0b6105b1272ab59159b1d074fc4e6bf3b17dfcfc5c4"
+    },
+    {
+      "material": "soil",
+      "size": 32,
+      "minMs": 0.064,
+      "maxMs": 0.186,
+      "meanMs": 0.138,
+      "sha256": "fdbca207dfdde0c91ba0c220270927ad494da517bf2e79753f5ba2565ba1ca13"
+    },
+    {
+      "material": "soil",
+      "size": 64,
+      "minMs": 0.238,
+      "maxMs": 0.242,
+      "meanMs": 0.24,
+      "sha256": "7809e8c1c8082d1e2764f8f258255d502ab5ba0b60408cc55346fa9f38321915"
+    },
+    {
+      "material": "soil",
+      "size": 128,
+      "minMs": 0.935,
+      "maxMs": 1.092,
+      "meanMs": 0.964,
+      "sha256": "f3b6f9df6fef10a496e85b664195a5815fd2e9db6ba45dddc4cefbf1a8e568d4"
+    },
+    {
+      "material": "soil",
+      "size": 256,
+      "minMs": 3.722,
+      "maxMs": 3.768,
+      "meanMs": 3.746,
+      "sha256": "7d5ac9600ba73644a9654fb60ade3117a9745e131697b11c0431234a1bd034f4"
+    },
+    {
+      "material": "grass",
+      "size": 16,
+      "minMs": 0.048,
+      "maxMs": 0.053,
+      "meanMs": 0.049,
+      "sha256": "e83f715aca4bb160dfd6097a1c62d87b3d181e0c786339724769cb769c83294a"
+    },
+    {
+      "material": "grass",
+      "size": 32,
+      "minMs": 0.075,
+      "maxMs": 0.204,
+      "meanMs": 0.152,
+      "sha256": "6b0ed5718a74ee3524033775d8f066bcee1b9dadaf591988e06193db890dea7b"
+    },
+    {
+      "material": "grass",
+      "size": 64,
+      "minMs": 0.288,
+      "maxMs": 0.298,
+      "meanMs": 0.289,
+      "sha256": "8d6d62d37a71905d586f4968402b61c7f3335a7ba6d3925a17b361d72857bccb"
+    },
+    {
+      "material": "grass",
+      "size": 128,
+      "minMs": 1.139,
+      "maxMs": 1.157,
+      "meanMs": 1.145,
+      "sha256": "877c39699e5bb1233cd618fa22b8d27081ff8754888f38701f788398ea0fe681"
+    },
+    {
+      "material": "grass",
+      "size": 256,
+      "minMs": 4.555,
+      "maxMs": 4.796,
+      "meanMs": 4.626,
+      "sha256": "00ae0b24d9070155c7095293feee4a76c2b7ab0c38f516dfb3ba59f28832bc7c"
+    },
+    {
+      "material": "wood",
+      "size": 16,
+      "minMs": 0.056,
+      "maxMs": 0.057,
+      "meanMs": 0.056,
+      "sha256": "70da67c0302f8cfc583029630a32b77b221e78bc7e22d09313918c3034efd6fc"
+    },
+    {
+      "material": "wood",
+      "size": 32,
+      "minMs": 0.091,
+      "maxMs": 0.224,
+      "meanMs": 0.184,
+      "sha256": "c83fcaedd21dc4509f9b953879a09e2515cf596ea2e2a3197e552e861c7db972"
+    },
+    {
+      "material": "wood",
+      "size": 64,
+      "minMs": 0.349,
+      "maxMs": 0.369,
+      "meanMs": 0.355,
+      "sha256": "143f422940e761e9a283cc585ca0964b645c08fe100149a4e2cda22ba587f2f4"
+    },
+    {
+      "material": "wood",
+      "size": 128,
+      "minMs": 1.388,
+      "maxMs": 1.427,
+      "meanMs": 1.404,
+      "sha256": "d2de7b9cfed573554fed416848e308eeee4e1f026816e1d9c46a0d830c6fdb9a"
+    },
+    {
+      "material": "wood",
+      "size": 256,
+      "minMs": 5.534,
+      "maxMs": 5.578,
+      "meanMs": 5.552,
+      "sha256": "9bfa849bef292962bb7c246e3d6efb03793c796270862ca4a60f54d558742030"
+    },
+    {
+      "material": "leaves",
+      "size": 16,
+      "minMs": 0.116,
+      "maxMs": 0.221,
+      "meanMs": 0.141,
+      "sha256": "376c772643f278468418dfd031f26d23e2609d380d45729506ce96d79270d282"
+    },
+    {
+      "material": "leaves",
+      "size": 32,
+      "minMs": 0.186,
+      "maxMs": 0.431,
+      "meanMs": 0.264,
+      "sha256": "97086be35d4c8e0bfa66778394109c61ea031d9c1e656710d954f522de5a5b5d"
+    },
+    {
+      "material": "leaves",
+      "size": 64,
+      "minMs": 0.744,
+      "maxMs": 0.789,
+      "meanMs": 0.767,
+      "sha256": "8b1765b3805830cd7ee131ae2d62dc30e288998379a0158264c424db849226a1"
+    },
+    {
+      "material": "leaves",
+      "size": 128,
+      "minMs": 2.949,
+      "maxMs": 3.395,
+      "meanMs": 3.04,
+      "sha256": "bf1db45154aece51ddb9710d968d22410b4e2757acbc59eeec40ada922577715"
+    },
+    {
+      "material": "leaves",
+      "size": 256,
+      "minMs": 12.495,
+      "maxMs": 16.169,
+      "meanMs": 13.983,
+      "sha256": "632f2fdb78ae470d2e7c77262220dfdb1cc57b5e03524b5a573bebb0ef0954b6"
+    }
+  ]
+}
