@@ -116,3 +116,9 @@
   com UV orientado por vista externa, nearest e revisão imutável por IDs; metadata
   opcional persistida com undo e remapeada em cópia de projeto. Ver contrato em
   phases/05-voxel-preview/CONTRACT.md e limitações de fontes/transparência.
+
+- ADR-041 (2026-12-01): o usuário definiu
+  https://orvalis-asset-studio.pensamentos.online como endereço público previsto
+  para hospedagem do site. DNS, TLS, provedor e deploy permanecem etapas a
+  configurar e verificar; a definição do domínio não aprova release ou publicação
+  automática. Ver PROJECT.md.

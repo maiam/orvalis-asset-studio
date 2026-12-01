@@ -195,3 +195,10 @@ revisão visual e CI completa. Fase ainda não verificada. Fase 06 não iniciada
   do merge. Fase 06 não iniciada; requer autorização própria.
 - Sem nova dependência, alteração de workflow/licença/visibilidade ou release.
   Backend software testado; hardware GPU e aprovação artística não presumidos.
+
+## Endereço de hospedagem registrado
+
+Em 2026-12-01, o usuário definiu o domínio previsto do site:
+https://orvalis-asset-studio.pensamentos.online. Ver PROJECT.md e ADR-041.
+Este registro é documental; DNS, TLS, provedor e deploy não foram configurados
+ou verificados nesta entrega. Fase 06 não iniciada; publicação não autorizada.
