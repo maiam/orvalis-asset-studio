@@ -36,7 +36,7 @@ export default defineConfig({
         // Keep CSS gradients/border rasterization deterministic in pixel baselines.
         // Product rendering and integration browser coverage remain unchanged.
         // Keep the same Skia baseline path across runner CPU instruction sets.
-        launchOptions: { args: ['--disable-gpu', '--disable-skia-runtime-opts', '--deterministic-mode'] },
+        launchOptions: { args: ['--disable-gpu', '--disable-skia-runtime-opts', '--run-all-compositor-stages-before-draw', '--disable-threaded-animation', '--disable-threaded-scrolling'] },
         viewport: { width: 1280, height: 720 },
         timezoneId: 'UTC',
         locale: 'en-US',

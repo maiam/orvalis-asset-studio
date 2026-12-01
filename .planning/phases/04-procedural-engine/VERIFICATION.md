@@ -95,3 +95,10 @@ em preview--default em duas repetições. Nenhuma dessas referências foi adotad
 Foi acrescentado --deterministic-mode, [modo oficial do headless Chromium para
 renderização determinística, incluindo border radius](https://github.com/GoogleChrome/chrome-launcher/blob/main/docs/chrome-flags-for-tools.md).
 Nova proposta/repetição obrigatória antes de aceitar referências.
+
+O meta-modo foi descartado: a proposta 46554228203 permaneceu sem concluir
+nenhum cenário por mais de seis minutos no Linux (local macOS 1/1 PASS). Foi
+cancelada para diagnóstico; nenhum resultado foi aprovado. O meta-modo também
+habilita controle externo de begin-frame, incompatível com esse caminho headless.
+Em seu lugar, usam-se somente estágios de composição completos antes da captura
+e animação/rolagem sem threads, sem ativar controle externo de frames.
