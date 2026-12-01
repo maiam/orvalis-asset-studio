@@ -1,5 +1,63 @@
 // English source messages are stable keys; absent entries fall back to English.
 export const portuguese: Record<string, string> = {
+  "Procedural textures": "Texturas procedurais",
+  Sand: "Areia",
+  Stone: "Pedra",
+  Soil: "Terra",
+  Grass: "Grama",
+  Wood: "Madeira",
+  Leaves: "Folhas",
+  "Preview does not change your drawing. Palette and transparency follow the project profile in Precision editor.":
+    "A prévia não altera o desenho. A paleta e a transparência seguem o perfil do projeto no Editor de precisão.",
+  "Texture settings": "Configurar textura",
+  "Generated texture preview": "Prévia da textura gerada",
+  Material: "Material",
+  Seed: "Semente",
+  "Intensity (0–100)": "Intensidade (0–100)",
+  "Fine grain (0–100)": "Granulação fina (0–100)",
+  "Feature size (1–32)": "Tamanho dos detalhes (1–32)",
+  "Material pattern": "Padrão do material",
+  Bands: "Faixas",
+  "Square rings": "Anéis quadrados",
+  Diamond: "Losango",
+  Geometry: "Geometria",
+  "Leaf coverage (0–100)": "Cobertura de folhas (0–100)",
+  "Generate preview": "Gerar prévia",
+  "Cancel generation": "Cancelar geração",
+  "Generation cancelled. Your drawing is unchanged.":
+    "Geração cancelada. O desenho foi preservado.",
+  "Apply to current frame": "Aplicar no frame atual",
+  "New layer": "Nova camada",
+  "Replace current layer area": "Substituir área da camada atual",
+  Destination: "Destino",
+  "Left (x)": "Esquerda (x)",
+  "Top (y)": "Topo (y)",
+  "Apply texture": "Aplicar textura",
+  "Saved recipes": "Receitas salvas",
+  "Regenerate saved recipe": "Regenerar receita salva",
+  "Generate a preview to start. Your drawing is unchanged.":
+    "Gere uma prévia para começar. O desenho foi preservado.",
+  "The document changed. Generate a new preview before applying.":
+    "O documento mudou. Gere uma nova prévia antes de aplicar.",
+  "This recipe uses an unsupported algorithm version. Its saved image is preserved.":
+    "Esta receita usa uma versão de algoritmo não suportada. A imagem salva foi preservada.",
+  "Check the numeric values and select a saved recipe. Your drawing is unchanged.":
+    "Confira os valores numéricos e selecione uma receita salva. O desenho foi preservado.",
+  "The texture must fit inside the document at the chosen position. Resize explicitly in Precision editor first.":
+    "A textura precisa caber no documento na posição escolhida. Redimensione primeiro no Editor de precisão.",
+  "The recipe conflicts with the project resolution, palette or transparency policy. Adjust the profile or generate a new preview.":
+    "A receita conflita com a resolução, a paleta ou a transparência do projeto. Ajuste o perfil ou gere uma nova prévia.",
+  "Could not generate this preview. Your drawing is unchanged; try again.":
+    "Não foi possível gerar esta prévia. O desenho foi preservado; tente novamente.",
+  "The document has reached its pixel, layer or recipe limit. Save a revision before starting another document.":
+    "O documento atingiu o limite de pixels, camadas ou receitas. Salve uma revisão antes de iniciar outro documento.",
+  "Generating preview…": "Gerando prévia…",
+  "Preview ready. Your drawing is unchanged until you apply it.":
+    "Prévia pronta. O desenho só muda quando você aplicar.",
+  "Free document": "Documento livre",
+  "Choose a saved recipe": "Escolha uma receita salva",
+  "Unknown material": "Material desconhecido",
+
   "Incorrect dimensions": "Dimensões incorretas",
   "Color outside the project palette": "Cor fora da paleta do projeto",
   "Transparency outside the project policy":

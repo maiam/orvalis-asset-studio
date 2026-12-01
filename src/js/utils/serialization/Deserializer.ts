@@ -1,3 +1,4 @@
+import { readProceduralRecords } from "@/studio/procedural/Recipe";
 import { Constants } from "@/Constants";
 import type { Frame } from "@/model/Frame";
 import { Layer } from "@/model/Layer";
@@ -36,6 +37,7 @@ export type SerializedPiskel = {
     width: number;
     layers: string[];
     hiddenFrames?: number[];
+    proceduralRecipes?: unknown;
   };
 };
 
@@ -108,6 +110,9 @@ export class Deserializer {
       descriptor
     );
     this.hiddenFrames = piskelData.hiddenFrames || [];
+    this.piskel_.proceduralRecipes = readProceduralRecords(
+      piskelData.proceduralRecipes
+    );
 
     this.layersToLoad_ = piskelData.layers.length;
     piskelData.layers.forEach(this.deserializeLayer.bind(this));

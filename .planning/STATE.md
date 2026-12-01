@@ -139,3 +139,13 @@ fixado e entregar via PR com os quatro checks obrigatórios. Fase 04 não inicia
   da mesclagem. Próxima fase planejada: 04, ainda não iniciada nem autorizada.
 - Histórico, licença, lockfile, banco legado e visibilidade pública preservados.
   Nenhum pacote, tag ou release aprovado/publicado.
+
+## Fase 04 em implementação
+
+Usuário autorizou iniciar a Fase 04. Branch `feat/phase-04-procedural-engine`,
+base f23c1cd7 (PR #2 integrada). Contrato em phases/04-procedural-engine/CONTRACT.md.
+04.01–04.05 implementados inicialmente: receita estrita/versionada, seis campos
+inteiros determinísticos, worker cancelável, preview separado, aplicação em um
+snapshot e proveniência preservada no documento/biblioteca. Ainda não verificados.
+Próxima ação: vetores/hashes e testes de cancelamento/aplicação/persistência;
+executar jornada offline do MVP e revisão visual/CI por PR. Fase 05 não iniciada.

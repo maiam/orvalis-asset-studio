@@ -1,6 +1,6 @@
 # Fase 04 — Motor procedural e MVP
 
-Versão alvo: 0.5.0. Planejada; implementação não iniciada e condicionada às fases anteriores.
+Versão alvo: 0.5.0. Implementação autorizada e em verificação.
 Entrada: Fase 03 tecnicamente verificada. Saída: todos os critérios abaixo com evidência real.
 
 ## Objetivo e entrega

@@ -217,10 +217,12 @@ export class HistoryService {
 
   onPiskelLoaded_(index: number, snapshotIndex: number, piskel: Piskel): void {
     const originalSize = this.getPiskelSize_();
+    const goingBackwards = index < this.currentIndex;
     piskel.setDescriptor(this.piskelController.getPiskel().getDescriptor());
     // propagate save path to the new piskel instance
     piskel.savePath = this.piskelController.getPiskel().savePath;
     this.piskelController.setPiskel(piskel);
+    this.setupState(this.stateQueue[snapshotIndex]);
 
     for (let i = snapshotIndex + 1; i <= index; i++) {
       const state = this.stateQueue[i];
@@ -230,7 +232,7 @@ export class HistoryService {
 
     // Should only do this when going backwards
     const lastState = this.stateQueue[index + 1];
-    if (lastState) {
+    if (goingBackwards && lastState) {
       this.setupState(lastState);
     }
 

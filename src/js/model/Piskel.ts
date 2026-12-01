@@ -1,3 +1,4 @@
+import type { ProceduralRecord } from "@/studio/procedural/Recipe";
 import { Events } from "@/Events";
 import { MathUtils } from "@/utils/Math";
 import type { Layer } from "./Layer";
@@ -18,6 +19,7 @@ export class Piskel {
   savePath: string | null;
   fps: number;
   hiddenFrames: number[];
+  proceduralRecipes: ProceduralRecord[];
 
   constructor(
     width: number,
@@ -33,6 +35,7 @@ export class Piskel {
       this.savePath = null;
       this.fps = fps;
       this.hiddenFrames = [];
+      this.proceduralRecipes = [];
     } else {
       throw new Error(
         "Missing arguments in Piskel constructor : " +

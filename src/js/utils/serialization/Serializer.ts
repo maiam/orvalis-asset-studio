@@ -44,7 +44,10 @@ export const Serializer = {
         height: piskel.getHeight(),
         width: piskel.getWidth(),
         layers: serializedLayers,
-        hiddenFrames: piskel.hiddenFrames
+        hiddenFrames: piskel.hiddenFrames,
+        ...(piskel.proceduralRecipes.length
+          ? { proceduralRecipes: piskel.proceduralRecipes }
+          : {})
       }
     });
   },

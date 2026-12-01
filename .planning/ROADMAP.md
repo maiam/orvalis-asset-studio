@@ -17,7 +17,7 @@
 
 Nenhuma fase posterior começa antes da verificação técnica da anterior.
 Versões são alvos; não indicam releases publicados. Fases 00, 01, 02 e 03 verificadas
-tecnicamente; implementação das demais fases ainda não iniciada.
+tecnicamente. Fase 04 implementada e em verificação; fases 05–11 ainda não iniciadas.
 
 ## Planos de execução
 

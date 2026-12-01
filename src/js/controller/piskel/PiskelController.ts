@@ -10,6 +10,7 @@ import { Serializer } from "@/utils/serialization/Serializer";
 export type SetPiskelOptions = {
   preserveState?: boolean;
   noSnapshot?: boolean;
+  selection?: { layerIndex: number; frameIndex: number };
 };
 
 export class PiskelController {
@@ -37,8 +38,23 @@ export class PiskelController {
    *                            history for this call to setPiskel
    */
   setPiskel(piskel: Piskel, options?: SetPiskelOptions): void {
+    const selection = options?.selection;
+    if (
+      selection &&
+      (!Number.isInteger(selection.layerIndex) ||
+        !Number.isInteger(selection.frameIndex) ||
+        selection.layerIndex < 0 ||
+        selection.layerIndex >= piskel.getLayers().length ||
+        selection.frameIndex < 0 ||
+        selection.frameIndex >= piskel.getFrameCount())
+    ) {
+      throw new Error("Invalid document selection");
+    }
     this.piskel = piskel;
-    if (!options || !options.preserveState) {
+    if (selection) {
+      this.currentLayerIndex = selection.layerIndex;
+      this.currentFrameIndex = selection.frameIndex;
+    } else if (!options || !options.preserveState) {
       this.currentLayerIndex = 0;
       this.currentFrameIndex = 0;
     }

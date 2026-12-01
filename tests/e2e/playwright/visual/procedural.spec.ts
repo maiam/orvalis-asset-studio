@@ -1,0 +1,17 @@
+import test,{expect} from '@playwright/test';
+import {openEditor,expectVisualState,moveMouseAway} from '../testutils';
+async function setup(page){await openEditor(page);await page.evaluate(()=>{const {Frame,Layer,Piskel}=window.pskl.model;window.pskl.app.piskelController.setPiskel(Piskel.fromLayers([Layer.fromFrames('Original',[new Frame(16,16)])],7,{name:'Tile',description:''}));});await page.locator('#studio-procedural-open').click();}
+for(const material of ['sand','stone','soil','grass','wood','leaves']){
+ test(`procedural ${material} original preset`,async({page})=>{
+  await setup(page);await page.locator('#procedural-material').selectOption(material);await page.locator('#procedural-seed').fill('123456789');await page.locator('#procedural-generate').click();await expect(page.locator('#procedural-message')).toContainText('Preview ready');await expect(page.locator('#studio-procedural')).toHaveAttribute('aria-busy','false');await moveMouseAway(page);await expectVisualState(page.locator('.procedural-preview'),`procedural--${material}`);
+ });
+}
+test('procedural controls and square wood rings',async({page})=>{
+ await setup(page);await page.locator('#procedural-material').selectOption('wood');await page.locator('#procedural-geometry').selectOption('square-rings');await page.locator('#procedural-seed').fill('42');await page.locator('#procedural-generate').click();await expect(page.locator('#procedural-message')).toContainText('Preview ready');await expect(page.locator('#studio-procedural')).toHaveAttribute('aria-busy','false');await page.locator('#procedural-title').scrollIntoViewIfNeeded();await moveMouseAway(page);await expectVisualState(page.locator('#studio-procedural'),'procedural--controls');
+});
+test('unsupported recipe preserves the image and explains regeneration',async({page})=>{
+ await setup(page);await page.locator('#procedural-close').click();await page.evaluate(()=>{const c=window.pskl.app.piskelController,p=c.getPiskel();p.proceduralRecipes=[{id:'future',recipe:{format:'orvalis-procedural',schemaVersion:1,algorithm:'orvalis-texture',algorithmVersion:99,material:'stone',seed:9,size:16},rgbaHash:'0'.repeat(64),target:{layer:0,frame:0,x:0,y:0,size:16}}];c.setPiskel(p);});await page.locator('#studio-procedural-open').click();await page.locator('#procedural-recipes').selectOption('future');await page.locator('#procedural-regenerate').click();await expect(page.locator('#procedural-message')).toContainText('unsupported algorithm');await page.locator('#procedural-message').scrollIntoViewIfNeeded();await moveMouseAway(page);await expectVisualState(page.locator('#studio-procedural'),'procedural--unsupported');
+});
+test('Portuguese generator on small viewport with leaf mask',async({page})=>{
+ await page.setViewportSize({width:800,height:600});await page.goto('/?lang=pt-BR');await page.locator('#studio-files-toggle').click();await page.locator('#studio-procedural-open').click();await page.locator('#procedural-size').selectOption('16');await page.locator('#procedural-material').selectOption('leaves');await page.locator('#procedural-seed').fill('42');await page.locator('#procedural-generate').click();await expect(page.locator('#procedural-message')).toContainText('Prévia pronta');await expect(page.locator('#studio-procedural')).toHaveAttribute('aria-busy','false');await page.locator('#procedural-title').scrollIntoViewIfNeeded();await moveMouseAway(page);await expectVisualState(page.locator('#studio-procedural'),'procedural--portuguese-small');
+});

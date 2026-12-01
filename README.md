@@ -33,6 +33,13 @@ sem interpolação com desfazer/refazer. Expõe os eixos do lápis espelhado, gr
 repetição 3×3. O download PNG em escala nativa preserva amostras RGBA, inclusive
 alpha parcial. Consulte o [guia de uso](.planning/phases/03-precision-editor/USAGE.md).
 
+Em **Texturas procedurais**, gere areia, pedra, terra, grama, madeira e folhas com
+semente e parâmetros reproduzíveis. A prévia é separada do desenho; aplicar em
+nova camada ou área do frame atual cria um único passo de desfazer. Receitas
+versionadas acompanham o arquivo e as revisões/backups, permitindo regenerar uma
+prévia sem apagar edições. O fluxo usa apenas o editor local, inclusive sem rede
+em uma sessão já carregada. Veja o [guia do motor](.planning/phases/04-procedural-engine/USAGE.md).
+
 O [estado GSD](.planning/STATE.md) registra o que foi verificado e os próximos
 passos. As demais entregas futuras estão nos planos das fases seguintes. Nenhuma versão de lançamento foi aprovada ou publicada.
 A licença e os créditos originais são preservados; ícones e rampas da interface
