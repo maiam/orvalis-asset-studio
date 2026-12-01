@@ -1503,7 +1503,7 @@ const readPreviewImage = async (page: Page) => {
 };
 
 /** Read the image shown by the animated preview as an ASCII art grid */
-const readPreviewFrame = async (page: Page): Promise<string[]> => {
+export const readPreviewFrame = async (page: Page): Promise<string[]> => {
   const { width, height, pixels } = await readPreviewImage(page);
   return Array.from({ length: height }, (_, row) =>
     Array.from({ length: width }, (_, col) =>

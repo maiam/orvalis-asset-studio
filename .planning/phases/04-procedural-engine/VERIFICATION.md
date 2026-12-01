@@ -127,3 +127,14 @@ O quarto delta é o fade de frames: 48 pixels, máximo 1 por canal, mesma coluna
 As quatro imagens foram inspecionadas e adotadas. Nenhum teste, captura ou área
 foi eliminado. A verificação independente completa no HEAD com essas referências
 continua obrigatória antes do merge; a PR registra sua execução e resultado final.
+
+## Sincronização do preview herdado
+
+A CI 46557468809 passou 287/288 visuais e revelou uma falha independente em
+preview--default: quatro pixels RGBA vermelhos esperados ainda estavam mostrando
+o checker de transparência. PNGs decodificados confirmam coordenadas (95,95),
+(96,95), (95,96), (96,96); não é variação de antialias. O fixture substituía o
+modelo e capturava antes do renderer assíncrono do preview concluir. Auto-merge
+foi desarmado. O teste agora espera os pixels de todos os dez por dez elementos
+da imagem visível corresponderem ao fixture usando o leitor já existente, antes
+da captura. Nenhuma referência, área, tolerância ou retry foi alterado por isso.

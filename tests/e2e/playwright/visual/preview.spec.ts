@@ -6,6 +6,7 @@ import {
   moveMouseAway,
   openEditor,
   readZoom,
+  readPreviewFrame,
   resizeSprite,
   setFps,
   setPiskelFromGrid,
@@ -30,6 +31,8 @@ test.describe("Preview panel", () => {
   test.beforeEach(async ({ page }) => {
     await openEditor(page);
     await setPiskelFromGrid(page, gridFromRows(PIXEL_IN_CORNER));
+    // Model replacement precedes the asynchronous preview renderer.
+    await expect.poll(() => readPreviewFrame(page)).toEqual(PIXEL_IN_CORNER);
   });
 
   test(
