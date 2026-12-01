@@ -13,7 +13,7 @@
 
 Os identificadores F00 e os requisitos agregados MVP-01/POST-01 acima permanecem
 estáveis. A lista abaixo desdobra o planejamento das fases seguintes. F01-01 a F01-05 estão **verificados tecnicamente** na CI 46456845541 e
-F02-01 a F02-05 na CI 46484869154; F03-01 a F03-04 na CI 46497605766. F04-01 a F04-05 estão **em verificação**. Itens F05–F11 continuam **planejados, sem implementação**. Critério de
+F02-01 a F02-05 na CI 46484869154; F03-01 a F03-04 na CI 46497605766. F04-01 a F04-05 estão **verificados tecnicamente** na CI 46549053739. Itens F05–F11 continuam **planejados, sem implementação**. Critério de
 aceitação, procedimento e dependências estão no PLAN.md da fase correspondente.
 
 - **F01-01 — Identidade, tema e idioma:** Abrir o editor mostra Orvalis Asset Studio em pt-BR e tema escuro. Trocar para inglês e recarregar mantém a preferência; chaves ausentes usam fallback legível. Créditos Piskel continuam acessíveis.

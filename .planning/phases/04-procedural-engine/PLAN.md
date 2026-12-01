@@ -1,6 +1,6 @@
 # Fase 04 — Motor procedural e MVP
 
-Versão alvo: 0.5.0. Implementação autorizada e em verificação.
+Versão alvo: 0.5.0. Verificada tecnicamente; sem release publicado.
 Entrada: Fase 03 tecnicamente verificada. Saída: todos os critérios abaixo com evidência real.
 
 ## Objetivo e entrega
@@ -64,3 +64,8 @@ Antes de marcar a fase concluída, criar VERIFICATION.md nesta pasta com commit,
 ambiente, critério, comando/cenário, resultado, evidência e pendências. Registrar
 falhas e correções; revisão visual e publicação não são inferidas de CI verde.
 Após cada incremento, atualizar STATE.md com a próxima ação concreta.
+
+## Fechamento
+
+04.01–04.06 implementados e verificados. Ver VERIFICATION.md para commit, CI,
+resultados, limites e histórico de falhas. Fase 05 depende de autorização.

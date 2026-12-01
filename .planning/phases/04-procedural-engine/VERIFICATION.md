@@ -1,73 +1,73 @@
-# Fase 04 — verificação em andamento
+# Fase 04 — verificação técnica
 
-Base f23c1cd7; branch feat/phase-04-procedural-engine. Implementação autorizada,
-ainda sem fechamento ou aprovação de release. Contrato em CONTRACT.md.
+Implementação autorizada pelo usuário. Base `f23c1cd7`, branch
+`feat/phase-04-procedural-engine`. Código verificado: `25dc0e92dd5ac1d1b9da1e77ca1a70ba2faf80d5`.
+CI completa: https://github.com/maiam/orvalis-asset-studio/actions/runs/46549053739 (tentativa 1).
+PR: https://github.com/maiam/orvalis-asset-studio/pull/3.
+O fechamento documental passa novamente pelos quatro checks antes do merge.
+Sem aprovação artística ou de release inferida.
 
-## Evidência local inicial
+## Critérios observáveis
 
-- Node 22.22.2, macOS arm64 (Apple M2), Chromium/Playwright 1.61.1.
-- 180 unitários PASS inicialmente; novas verificações adicionadas posteriormente,
-  ainda aguardando repetição. 35 vetores RGBA congelados e três streams uint32
-  comparados em browser; aritmética do PRNG também conferida por BigInt.
-- Integração inicial: 5/13 PASS e oito falhas. Seis expuseram seleção incorreta da
-  camada no redo de snapshot; bytes/camadas estavam preservados. HistoryService
-  agora restaura seleção do snapshot e só usa o estado seguinte ao voltar.
-  Corrigidos dois problemas nos testes: referência a Events não exposta no global
-  e leitura do modelo antes do fim da abertura assíncrona do asset.
-- Segunda execução: 13/13 PASS (42,6 s com build); terceira: 15/15 PASS (43,9 s),
-  incluindo fechamento e edição durante espera do digest de aplicação.
-- Projeto → perfil 16×16 → geração → edição → validação → revisão/aprovação → PNG
-  decodificado → backup/restauração funciona sem rede em sessão já carregada.
-- Receita conhecida regenera sem tocar no documento; algoritmo futuro em backup
-  e .piskel preserva imagem/metadata e recusa regeneração. Worker real, cancelamento,
-  mensagens atrasadas, falha recuperável, limites de área e undo/redo exercitados.
-- Medição local do motor: seis materiais × cinco tamanhos, aquecimento + dez
-  amostras por caso. Maior amostra observada: 16,169 ms; não inclui worker/UI/hash
-  e não é SLA. Ambiente, hashes e tempos em evidence/benchmark-local.json.
+Ambiente: Node 22, Chromium/Playwright 1.61.1, Ubuntu 26.04 e macos-latest.
+Visual no container `mcr.microsoft.com/playwright:v1.61.1-noble`.
+Cada linha refere-se ao código e à execução completa acima.
 
-## Critérios
+| Requisito | Cenário/comando | Resultado | Evidência | Limite |
+|---|---|---|---|---|
+| F04-01 | ProceduralTest.ts: 35 receitas/hash RGBA congelados nos seis materiais e cinco presets; três streams uint32 e aritmética BigInt independente; worker real com bytes iguais ao motor | PASS | Unitários Linux/macOS e fixtures/procedural-v1.json | SHA do RGBA, sem comparar bytes comprimidos; contrato de algoritmo v1 explícito |
+| F04-02 | Seis materiais em todos os presets; mesma paleta confirma padrões distintos; RGBA parcial, binary/opaque, máscara de folhas em 0/1/50/75/100 e quatro geometrias | PASS | Unitários, fluxos reais por material e capturas procedurais | Cores transparentes são máscara, não preenchimento; paleta/política incompatível é recusada sem reduzir alpha |
+| F04-03 | Preview/cancel/fechar preservam documento; mensagens atrasadas e mudança de documento não aplicam; nova camada/substituição delimitada, um snapshot; undo/redo com seleção; cancelar/editar durante digest antes da escrita | PASS | test-procedural.spec.ts em Linux/macOS; 14 regressões de histórico herdadas | Aplica só no frame atual e em área que cabe; limites antes da alocação; não redimensiona implicitamente |
+| F04-04 | Biblioteca/reload/backup/.piskel preservam receitas; regenerar conhecido produz hash original e deixa edições intactas; versão futura mantém imagem e recusa execução | PASS | Integrações de persistência/versão futura e NativeHistory; teste real de alpha parcial salvo | Destino é histórico; nova aplicação exige escolha explícita; formatos derivados legados mantêm limitações anteriores |
+| F04-05 | Projeto/perfil 16×16 → gerar → editar → validar → salvar/revisar/aprovar → PNG decodificado → backup/restaurar, com rede desligada após carga inicial | PASS | Jornada offline em ambos os sistemas | Sessão já carregada; não certifica PWA/primeira carga offline, arte, bordas contínuas ou publicação |
 
-| Requisito | Estado | Evidência pendente |
-|---|---|---|
-| F04-01 | Em verificação | Vetores entre Linux/macOS na CI |
-| F04-02 | Em verificação | Todos os materiais/presets/políticas e revisão visual |
-| F04-03 | Em verificação | Matriz completa e cancelamento antes de escrita |
-| F04-04 | Em verificação | Persistência e regressão de documentos antigos |
-| F04-05 | Em verificação | Jornada offline na CI e pacote de evidências |
+## Resultados completos
 
-Pendente: concluir alpha parcial no fluxo real, repetir unitários/lint/build,
-instalar em checkout limpo, revisar propostas no container fixado e entregar por
-PR com os quatro checks obrigatórios. Fase 05 não iniciada. Nenhum pacote/release.
+- Instalação limpa por lock, lint/TypeScript/padrões proibidos, 324 claims,
+  audit zero, 132 derivados e build/gates: PASS; oito avisos de lint herdados.
+- Linux/macOS: 184 unitários e 837 integrações por sistema, todos PASS.
+  Nenhum flaky reportado na execução de verificação.
+- Visual: 288 execuções (96×3), PASS; zero retries/tolerância extra.
+- Proposta visual 46547573476, código 0bed0da0: 96 cenários + 288 comparações PASS.
+  Revisadas 109 capturas: 92 idênticas, oito apenas no botão lateral, nove novas.
+  Nenhuma referência antiga removida ou redimensionada; hashes/bboxes em evidence/.
+- Clone limpo independente, código 0bed0da0, Node 22.22.2/macOS arm64: npm ci
+  (163 pacotes/audit 0) e build PASS. Fonte de produto não mudou após esse commit;
+  mudanças seguintes foram referências e evidência documental.
+- Medição local do motor puro: Node 22.22.2, macOS arm64/Apple M2, seis materiais
+  × cinco presets, uma execução de aquecimento e dez amostras. Maior amostra
+  observada: 16,169 ms. Não inclui worker/UI/hash e não é SLA. Dados completos
+  em evidence/benchmark-local.json, com ambiente/hashes/min/máx/média.
 
-## Verificações adicionais locais
+## Falhas, correções e revisão
 
-- 184 unitários PASS, incluindo orçamento de pixels antes de alocar, distinção dos
-  seis padrões com a mesma paleta e seleção inválida sem mutação. Lint/TypeScript,
-  padrões proibidos e 132 derivados PASS, apenas oito avisos herdados. Auditoria 0.
-- Dois cenários dirigidos de persistência e alpha parcial PASS (21,8 s com build):
-  geração em paleta RGBA, PNG nativo decodificado, reabertura exata da revisão;
-  regeneração conhecida comparada pelo hash de cada amostra do preview opaco.
-- Nove cenários visuais locais PASS: seis materiais, controles/anéis quadrados,
-  receita futura e português em 800×600. Estados desabilitados e geração em curso
-  receberam feedback visual explícito durante a revisão. Capturas locais não
-  substituem as referências do container fixado.
-- Modelo preserva receitas em histórico, resize, .piskel, snapshot e backup. O
-  PNG nativo e complemento de bytes da biblioteca mantêm alpha parcial; não se
-  ampliou a garantia de precisão para outros pipelines legados de arquivo.
+Histórico local preservado em evidence/LOCAL-VERIFICATION.md. Primeira integração
+teve 5/13 PASS e oito falhas: seis revelaram seleção da camada incorreta no redo
+(snapshot já preservava pixels/camadas). HistoryService passou a restaurar a
+seleção do snapshot e limitar o estado seguinte ao caminho de undo. Os outros
+erros eram dos testes (Events não exposto no global e leitura antes da abertura
+assíncrona do asset). Corrigidos e repetidos: 13/13, depois 15/15; matriz dirigida
+final 30/30, incluindo todos os 16 cenários procedurais e 14 regressões de histórico.
+Nove cenários visuais locais passaram, sem usá-los como referência oficial.
 
-Clone remoto independente em `/tmp/orvalis-phase04-verify-20261130`, código
-0bed0da0, Node 22.22.2: `npm ci` PASS (163 pacotes, audit 0) e `npm run build` PASS.
-Tentativa anterior de worktree falhou com `mmap failed: Operation canceled` ao
-ler o armazenamento local; clone remoto superou a falha sem alterar o repositório
-ou arquivos do usuário. Clone permanece sem alterações rastreadas.
+Worktree inicial falhou por mmap/Operation canceled no armazenamento local.
+Clone remoto limpo superou a falha e confirmou instalação/build sem alterar
+arquivos do usuário. Testes usam perfis/IndexedDB temporários; nenhuma biblioteca
+real foi limpa. Revisão visual é técnica, sem aprovação artística presumida.
 
-Regressão local final dirigida: 30/30 PASS, sem retry (45,9 s incluindo build):
-todos os 16 cenários procedurais e 14 cenários herdados de undo/redo, incluindo
-capacidade de histórico, resize, abertura/restauração e recarregamento.
-Proposta visual do código 0bed0da0:
-https://github.com/maiam/orvalis-asset-studio/actions/runs/46547573476
+## Preservação e limites
 
-Proposta visual concluída com sucesso: 96 cenários e 288 comparações, zero
-retries/tolerância extra. Revisadas 109 imagens: 92 idênticas, oito só com novo
-botão lateral e nove novas; sem remoção/resize de referências antigas. Evidências
-em evidence/VISUAL-REVIEW.md e visual-comparison.json. Matriz da PR ainda pendente.
+Contrato em CONTRACT.md; guia em USAGE.md. Receita/paleta/parâmetros são
+versionados e independentes de Math.random, GPU e tempo. Worker cancelável e token
+de documento/projeto impedem escrita obsoleta. Proveniência opcional não altera
+arquivos antigos sem receitas; versões desconhecidas ficam inertes.
+
+PNG nativo e bytes da biblioteca mantêm RGBA exato. Exports ampliados/Pixi/ZIP/GIF
+e o pipeline raster legado de .piskel não receberam garantias adicionais de
+precisão. Até 128 registros, 256 camadas e orçamento de 64 milhões de amostras
+camada/frame/pixel. MVP sem serviços externos; início offline/PWA, IA, voxel,
+integrações externas e desktop não foram declarados como implementados.
+
+F04-01 a F04-05 verificados tecnicamente. Fase 05 não iniciada e requer autorização.
+Histórico upstream/documental, LICENSE, dependências/lockfile, visibilidade pública
+e proteção de main preservados. Sem tag, pacote ou release publicado/aprovado.
