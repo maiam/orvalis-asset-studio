@@ -115,3 +115,15 @@ aos pixels. Isso altera explicitamente o produto e suas referências, preservand
 conteúdo, tamanho, padding e área de captura. Não há CSS exclusivo para teste,
 máscara, corte, tolerância ou retry. A proposta seguinte deve revisar todos os
 quatro estados do painel e a referência de fade com rasterização fixa.
+
+## Referências finais após correção de portabilidade
+
+Proposta 46556438951, código fcb3fea2: 96 cenários e 288 comparações PASS,
+zero retries/tolerância extra. Comparação RGBA em evidence/visual-portability.json:
+105/109 imagens idênticas e dimensões preservadas. Três estados de precisão
+têm os cantos retos; profile também muda a rasterização das letras após a
+remoção da composição arredondada, sem deslocar conteúdo ou controles.
+O quarto delta é o fade de frames: 48 pixels, máximo 1 por canal, mesma coluna.
+As quatro imagens foram inspecionadas e adotadas. Nenhum teste, captura ou área
+foi eliminado. A verificação independente completa no HEAD com essas referências
+continua obrigatória antes do merge; a PR registra sua execução e resultado final.
