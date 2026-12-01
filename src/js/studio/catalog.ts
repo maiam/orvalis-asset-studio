@@ -1,5 +1,38 @@
 // English source messages are stable keys; absent entries fall back to English.
 export const portuguese: Record<string, string> = {
+  "Saved revision": "Revisão salva",
+  "Voxel preview": "Prévia voxel",
+  "Front face": "Frente (+Z)",
+  "Back face": "Trás (−Z)",
+  "Right face": "Direita (+X)",
+  "Left face": "Esquerda (−X)",
+  "Top face": "Topo (+Y)",
+  "Bottom face": "Base (−Y)",
+  "Active document": "Documento ativo",
+  "Empty face": "Face vazia",
+  Orbit: "Órbita",
+  Elevation: "Elevação",
+  "Voxel zoom": "Zoom voxel",
+  "Three blocks": "Três blocos",
+  "Preview background": "Fundo da prévia",
+  "Inspection lighting": "Iluminação de inspeção",
+  "Save face mapping": "Salvar associação das faces",
+  "Restart preview": "Reiniciar prévia",
+  "Saved revision unavailable": "Revisão salva indisponível",
+  "WebGL unavailable. The 2D editor remains available.":
+    "WebGL indisponível. O editor 2D continua disponível.",
+  "Could not load voxel texture. The 2D editor remains available.":
+    "Não foi possível carregar a textura voxel. O editor 2D continua disponível.",
+  "Saved revision unavailable. Its face is empty; the 2D editor remains available.":
+    "Revisão salva indisponível. A face fica vazia; o editor 2D continua disponível.",
+  "WebGL context lost. Restart the preview; the 2D editor remains available.":
+    "Contexto WebGL perdido. Reinicie a prévia; o editor 2D continua disponível.",
+  "Drag to orbit. Saved revisions stay pinned; active faces follow the current frame.":
+    "Arraste para orbitar. Revisões salvas ficam fixas; faces ativas acompanham o frame atual.",
+  "Document changed. Reopen the preview before saving.":
+    "O documento mudou. Reabra a prévia antes de salvar.",
+  "Face mapping saved. Pixels were not changed.":
+    "Associação das faces salva. Os pixels não foram alterados.",
   "Procedural textures": "Texturas procedurais",
   Sand: "Areia",
   Stone: "Pedra",

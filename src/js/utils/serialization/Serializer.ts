@@ -45,6 +45,7 @@ export const Serializer = {
         width: piskel.getWidth(),
         layers: serializedLayers,
         hiddenFrames: piskel.hiddenFrames,
+        ...(piskel.voxelPreview ? { voxelPreview: piskel.voxelPreview } : {}),
         ...(piskel.proceduralRecipes.length
           ? { proceduralRecipes: piskel.proceduralRecipes }
           : {})

@@ -4,7 +4,7 @@ Fase 00: remediação técnica e substituição autorizada dos ícones herdados 
 geometria original v01 verificadas. CI final concluída com sucesso. Fechamento técnico em
 phases/00-foundation/CLOSURE.md.
 Plano completo das fases 01–11 detalhado a pedido do usuário.
-Fases 01–04 verificadas tecnicamente: interface, biblioteca, precisão e motor procedural/MVP.
+Fases 01–05 verificadas tecnicamente: interface, biblioteca, precisão, procedural/MVP e preview voxel.
 Nenhuma versão de lançamento aprovada ou publicada.
 Ver PLAN.md, ROADMAP.md, REQUIREMENTS.md, TRACEABILITY.md e VALIDATION.md.
 
@@ -165,3 +165,33 @@ executar jornada offline do MVP e revisão visual/CI por PR. Fase 05 não inicia
   Próxima fase planejada: 05, ainda não iniciada nem autorizada.
 - Sem nova dependência, force push, alteração da visibilidade pública ou release.
   Aprovação técnica do MVP não presume aprovação artística ou de publicação.
+
+## Fase 05 autorizada e em implementação
+
+Usuário autorizou em 2026-12-01. Base main 1482add4, Fase 04 integrada pela PR #3;
+CI final 46558759166 com quatro checks SUCCESS. Ressalva posterior: um teste
+herdado de dithering foi flaky no Linux (passou no retry), com 10/10 repetições
+locais sem retry; não se declara estabilidade absoluta. Nenhum release aprovado.
+
+Branch feat/phase-05-voxel-preview. Contrato/ADRs em phases/05-voxel-preview/CONTRACT.md.
+Renderizador WebGL nativo com seis fontes, revisão fixa ou documento ativo,
+nearest, câmera orbital, composição de três blocos e recursos descartáveis.
+Prova local inicial: 15 testes unitários novos PASS, incluindo leitura real das
+quatro amostras assimétricas nas seis faces. Próxima ação: integrações reais de
+persistência/undo/backup, atualização seletiva e perda/ausência de WebGL;
+revisão visual e CI completa. Fase ainda não verificada. Fase 06 não iniciada.
+
+## Fechamento da Fase 05
+
+- Código verificado: 8c1b84376d5e176c48d540904b6b7dde79f71cb4.
+- CI completa: https://github.com/maiam/orvalis-asset-studio/actions/runs/46643669852
+- linux: 203 unitários; 843 integrações PASS e 0 flaky.
+- mac: 203 unitários; 843 integrações PASS e 0 flaky.
+- Visual: 297 comparações PASS, zero retries/tolerância extra.
+- Seis fontes/UVs, revisão fixa, persistência/IDs remapeados, atualização seletiva,
+  NEAREST/alpha, composição real, descarte e fallback/contexto restaurado verificados.
+- Ver phases/05-voxel-preview/VERIFICATION.md, CONTRACT.md, USAGE.md e evidence/.
+- Fechamento documental deve passar pelos quatro checks atuais da PR #4 antes
+  do merge. Fase 06 não iniciada; requer autorização própria.
+- Sem nova dependência, alteração de workflow/licença/visibilidade ou release.
+  Backend software testado; hardware GPU e aprovação artística não presumidos.

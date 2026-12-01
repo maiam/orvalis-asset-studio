@@ -1,3 +1,4 @@
+import type { VoxelMapping } from "@/studio/voxel/Mapping";
 import type { ProceduralRecord } from "@/studio/procedural/Recipe";
 import { Events } from "@/Events";
 import { MathUtils } from "@/utils/Math";
@@ -20,6 +21,7 @@ export class Piskel {
   fps: number;
   hiddenFrames: number[];
   proceduralRecipes: ProceduralRecord[];
+  voxelPreview?: VoxelMapping;
 
   constructor(
     width: number,

@@ -1,3 +1,4 @@
+import { FACES, readMapping } from "@/studio/voxel/Mapping";
 import { parseProfile, type ProjectProfile } from "@/studio/precision/Profile";
 import {
   type Asset,
@@ -10,7 +11,8 @@ import {
   type Revision,
   type Snapshot,
   type Status,
-  validateSnapshot
+  validateSnapshot,
+  snapshotDigest
 } from "./Schema";
 const stores = ["projects", "assets", "revisions"];
 export class LibraryRepository {
@@ -413,11 +415,25 @@ export class LibraryRepository {
           ? remap(a.approvedRevisionId)
           : null;
       });
-      backup.revisions.forEach((r) => {
+      for (const r of backup.revisions) {
         r.id = remap(r.id);
         r.assetId = remap(r.assetId);
         r.parentId = r.parentId ? remap(r.parentId) : null;
-      });
+        const document = JSON.parse(r.document);
+        const mapping = readMapping(document.piskel.voxelPreview);
+        if (mapping) {
+          for (const face of FACES) {
+            const source = mapping.faces[face];
+            if (source.kind === "revision") {
+              source.assetId = remap(source.assetId);
+              source.revisionId = remap(source.revisionId);
+            }
+          }
+          document.piskel.voxelPreview = mapping;
+          r.document = JSON.stringify(document);
+          r.digest = await snapshotDigest(r.document, r.png, r.pixels);
+        }
+      }
     }
     return this.transact("readwrite", (tx, out, fail) => {
       const rows: [string, { id: string }][] = [

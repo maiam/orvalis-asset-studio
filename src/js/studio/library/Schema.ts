@@ -1,3 +1,4 @@
+import { readMapping } from "@/studio/voxel/Mapping";
 import { readProceduralRecords } from "@/studio/procedural/Recipe";
 import { parseProfile, type ProjectProfile } from "@/studio/precision/Profile";
 export type Status = "draft" | "review" | "approved";
@@ -154,6 +155,7 @@ export async function validateSnapshot(
   requireValue(document.modelVersion === 2 && document.piskel);
   const piskel = record(document.piskel);
   try {
+    readMapping(piskel.voxelPreview);
     readProceduralRecords(piskel.proceduralRecipes);
   } catch {
     throw new LibraryError("invalid");

@@ -1,3 +1,4 @@
+import { VoxelPanel } from "./voxel/VoxelPanel";
 import { ProceduralPanel } from "./procedural/ProceduralPanel";
 import { PrecisionPanel } from "./precision/PrecisionPanel";
 import { LibraryPanel } from "./library/LibraryPanel";
@@ -10,6 +11,7 @@ export function initStudioShell(): void {
   new LibraryPanel();
   new PrecisionPanel();
   new ProceduralPanel();
+  new VoxelPanel();
   const language = Dom.getElement<HTMLSelectElement>("#studio-language");
   language.value = getLocale();
   language.addEventListener("change", () =>

@@ -1,6 +1,6 @@
 # Fase 05 — Visualização voxel
 
-Versão alvo: 0.6.0. Planejada; implementação não iniciada e condicionada às fases anteriores.
+Versão alvo: 0.6.0. Implementada e verificada tecnicamente na CI 46643669852.
 Entrada: Fase 04 tecnicamente verificada. Saída: todos os critérios abaixo com evidência real.
 
 ## Objetivo e entrega
@@ -56,3 +56,9 @@ Antes de marcar a fase concluída, criar VERIFICATION.md nesta pasta com commit,
 ambiente, critério, comando/cenário, resultado, evidência e pendências. Registrar
 falhas e correções; revisão visual e publicação não são inferidas de CI verde.
 Após cada incremento, atualizar STATE.md com a próxima ação concreta.
+
+## Progresso atual
+
+05.01–05.05 verificados tecnicamente; ver CONTRACT.md, USAGE.md e VERIFICATION.md.
+Próxima ação: quatro checks do fechamento documental e merge da PR #4.
+Sem iniciar Fase 06 ou aprovar release.
