@@ -242,3 +242,11 @@ IndexedDB não participam do rascunho. Paleta de trabalho preservada somente no
 histórico em memória. Próximo: 06.04, fixture consumidora integral e comparação
 com o editor; 06.05, exemplos executáveis e limites. CI obrigatória via PR
 continua pendente e não houve publicação.
+
+## Fase 06.04: jornada consumidora com fixture fixa
+
+O teste usa apenas a fachada v1 para criar o asset, rejeitar e cancelar lotes,
+gerar a textura, compor duas camadas e dois quadros, desfazer/refazer, validar,
+exportar PNG e salvar em IndexedDB isolado. Hashes RGBA independentes
+fixam a saída nos dois quadros. Ver [VERIFICATION.md](phases/06-command-api/VERIFICATION.md).
+Próximo: 06.05, documentação com exemplos executáveis e fronteira de transporte.

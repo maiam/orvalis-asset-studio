@@ -1,0 +1,15 @@
+{
+  "width": 16,
+  "height": 16,
+  "base": [32, 64, 96, 255],
+  "highlight": [200, 90, 30, 255],
+  "rect": {
+    "x": 2,
+    "y": 4,
+    "width": 3,
+    "height": 2
+  },
+  "marker": [7, 8, 9, 11],
+  "compositeRgbaSha256": "53902ed3a8f19ac366596971e910c4b0e7566f3fe58bd89a67ca355e2690b890",
+  "secondFrameRgbaSha256": "38c35d9028a7b4c33140e9e58bb9a8392e1ea50eebdcdd61be482ebeb2325e19"
+}

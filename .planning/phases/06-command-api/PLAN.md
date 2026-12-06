@@ -1,7 +1,7 @@
 # Fase 06 — API interna de comandos
 
 Versão alvo: 0.7.0. Incremento 06.01: [contrato v1 documentado](CONTRACT.md).
-Incrementos 06.02 e 06.03 implementados na branch; próximo incremento: 06.04.
+Incrementos 06.02–06.04 implementados; próximo incremento: 06.05.
 Veja [as verificações desta etapa](VERIFICATION.md).
 Entrada: Fase 05 tecnicamente verificada. Saída: todos os critérios abaixo com evidência real.
 
@@ -31,7 +31,7 @@ validados, sem duplicar o motor de pixels.
 - `src/js/utils/serialization/Serializer.ts`
 - `src/js/Events.ts`
 
-Os contratos adicionais descritos no plano são propostas, não módulos já implementados.
+Os contratos executáveis atuais estão no módulo de comandos; MCP e transporte remoto continuam propostas.
 
 ## Critérios observáveis
 
