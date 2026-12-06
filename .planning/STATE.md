@@ -266,3 +266,11 @@ capacidades e o contrato de provedor são independentes do editor e de rede.
 A decisão de integração está em [CONTRACT.md](phases/07-ai-workflows/CONTRACT.md).
 Próximo: 07.02, fluxo de referência artística isolada com adaptador de teste,
 sem aplicar ao documento ou enviar arte. O ensaio real F07-04 é pendente.
+
+## Fase 07.02: prévia de referência artística simulada
+
+A opção de teste `?ai-preview=demo` abre uma referência local e descartável
+em 32×32, com PNG e dados de origem. Não altera a arte nem o histórico.
+Ver [REFERENCE-DEMO.md](phases/07-ai-workflows/REFERENCE-DEMO.md).
+Próximo: 07.03, preparar propostas de precisão validadas pela API da Fase 06;
+não ativar provedor real nem aplicar comandos de forma automática.

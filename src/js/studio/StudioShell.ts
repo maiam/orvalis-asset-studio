@@ -1,3 +1,4 @@
+import { mountArtReferenceDemo } from "./ai/ArtReferencePanel";
 import { VoxelPanel } from "./voxel/VoxelPanel";
 import { ProceduralPanel } from "./procedural/ProceduralPanel";
 import { PrecisionPanel } from "./precision/PrecisionPanel";
@@ -12,6 +13,7 @@ export function initStudioShell(): void {
   new PrecisionPanel();
   new ProceduralPanel();
   new VoxelPanel();
+  mountArtReferenceDemo();
   const language = Dom.getElement<HTMLSelectElement>("#studio-language");
   language.value = getLocale();
   language.addEventListener("change", () =>
