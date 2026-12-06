@@ -19,7 +19,7 @@ export function mountRigDemo(): void {
   const note = document.createElement("p");
   localizeText(
     note,
-    "Start with the example or capture the visible layers of the current frame."
+    "The shoulder is marked. Raise the arm to see the glove follow."
   );
   const controls = document.createElement("div");
   controls.className = "studio-reference-actions";
@@ -30,6 +30,7 @@ export function mountRigDemo(): void {
   dialog.append(title, note, controls, editor, status);
   document.body.append(dialog);
   let draft: Rig | undefined;
+  let example = false;
   let timer: number | undefined;
 
   const button = (id: string, label: string, root: Element, fn: () => void) => {
@@ -44,8 +45,14 @@ export function mountRigDemo(): void {
   };
   const open = button("studio-rig-open", "2D articulation (demo)", menu, () => {
     draft = readRig(app.piskelController?.getPiskel()?.articulationRig);
-    populate(draft?.parts[1]?.id);
-    tell("");
+    if (draft) {
+      example = false;
+      mode.value = "rest";
+      populate(draft.parts[1]?.id);
+      tell("");
+    } else {
+      loadExample();
+    }
     applyTranslations(dialog);
     dialog.showModal();
   });
@@ -104,6 +111,19 @@ export function mountRigDemo(): void {
   }
   mode.value = "rest";
   const preview = document.createElement("figure");
+  const comparison = document.createElement("div");
+  comparison.className = "studio-rig-comparison";
+  const restStage = document.createElement("div");
+  restStage.className = "studio-rig-stage";
+  const restLabel = document.createElement("div");
+  localizeText(restLabel, "Rest pose");
+  const reference = document.createElement("canvas");
+  reference.id = "rig-rest-reference";
+  reference.setAttribute("aria-label", t("Rest pose"));
+  restStage.append(reference, restLabel);
+  const active = document.createElement("div");
+  const activeLabel = document.createElement("div");
+  localizeText(activeLabel, "Rig preview");
   const stage = document.createElement("div");
   stage.className = "studio-rig-stage";
   const canvas = document.createElement("canvas");
@@ -118,31 +138,49 @@ export function mountRigDemo(): void {
     "In Rest pose, click the preview to set the selected part's pivot."
   );
   stage.append(canvas, marker);
-  preview.append(stage, hint);
+  active.append(stage, activeLabel);
+  comparison.append(restStage, active);
+  preview.append(comparison, hint);
   const actions = document.createElement("div");
   actions.className = "studio-reference-actions";
-  editor.append(preview, actions);
+  editor.prepend(preview);
+  editor.append(actions);
 
   function render(): void {
     if (!draft) {
       return;
     }
     const rest = mode.value === "rest";
-    canvas.width = draft.width;
-    canvas.height = draft.height;
     const part = draft.parts.find((entry) => entry.id === selection.value);
     marker.hidden = !rest || !part;
     if (part) {
       marker.style.left = `${(100 * (part.pivotX + 0.5)) / draft.width}%`;
       marker.style.top = `${(100 * (part.pivotY + 0.5)) / draft.height}%`;
     }
-    const ctx = canvas.getContext("2d");
-    const pixels = rasterRig(draft, rest ? "rest" : "posed");
-    ctx?.putImageData(
-      new ImageData(new Uint8ClampedArray(pixels), draft.width, draft.height),
-      0,
-      0
+    const restPixels = rasterRig(draft, "rest");
+    paint(reference, restPixels, draft.width, draft.height);
+    paint(
+      canvas,
+      rest ? restPixels : rasterRig(draft, "posed"),
+      draft.width,
+      draft.height
     );
+  }
+  function paint(
+    target: HTMLCanvasElement,
+    pixels: Uint8Array,
+    width: number,
+    height: number
+  ): void {
+    target.width = width;
+    target.height = height;
+    target
+      .getContext("2d")
+      ?.putImageData(
+        new ImageData(new Uint8ClampedArray(pixels), width, height),
+        0,
+        0
+      );
   }
   function loadPart(): void {
     const part = draft?.parts.find((entry) => entry.id === selection.value);
@@ -171,7 +209,14 @@ export function mountRigDemo(): void {
   }
   function populate(id?: string): void {
     stop();
+    localizeText(
+      note,
+      example
+        ? "The shoulder is marked. Raise the arm to see the glove follow."
+        : "Start with the example or capture the visible layers of the current frame."
+    );
     editor.hidden = !draft;
+    examplePose.hidden = !example;
     selection.replaceChildren();
     for (const part of draft?.parts ?? []) {
       selection.add(new Option(part.name, part.id));
@@ -217,23 +262,28 @@ export function mountRigDemo(): void {
     }
   }
 
-  button("rig-example", "Load articulation example", controls, () => {
+  function loadExample(): void {
     const doc = app.piskelController?.getPiskel();
     if (!doc) {
       return;
     }
-    try {
-      draft = demoRig(doc.getWidth(), doc.getHeight(), [
-        t("Torso"),
-        t("Arm"),
-        t("Hand")
-      ]);
-      mode.value = "rest";
-      populate("arm");
-      tell("Example loaded. Choose a rotation for the arm.");
-    } catch {
-      tell("The example needs a canvas from 12 × 12 to 128 × 128.");
-    }
+    draft = demoRig(doc.getWidth(), doc.getHeight(), [
+      t("Torso"),
+      t("Arm"),
+      t("Hand"),
+      t("Head")
+    ]);
+    example = true;
+    mode.value = "rest";
+    populate("arm");
+    tell("");
+  }
+  button("rig-example", "Load articulation example", controls, loadExample);
+  const examplePose = button("rig-raise-arm", "Raise arm", controls, () => {
+    selection.value = "arm";
+    loadPart();
+    turn.value = "3";
+    edit(true);
   });
   button("rig-capture", "Capture frame layers", controls, () => {
     const controller = app.piskelController;
@@ -245,6 +295,7 @@ export function mountRigDemo(): void {
         controller.getPiskel(),
         controller.getCurrentFrameIndex()
       );
+      example = false;
       mode.value = "rest";
       populate();
       tell("Layers captured as independent parts.");
@@ -333,6 +384,7 @@ export function mountRigDemo(): void {
   $.subscribe(Events.PISKEL_RESET, () => {
     if (dialog.open) {
       draft = readRig(app.piskelController?.getPiskel()?.articulationRig);
+      example = false;
       populate(selection.value);
     }
   });

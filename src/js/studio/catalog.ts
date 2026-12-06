@@ -14,10 +14,10 @@ export const portuguese: Record<string, string> = {
   "Layers captured as independent parts.":
     "Camadas capturadas como partes independentes.",
   "Capture frame layers": "Capturar camadas do quadro",
-  "The example needs a canvas from 12 × 12 to 128 × 128.":
-    "O exemplo precisa de uma tela de 12 × 12 a 128 × 128.",
-  "Example loaded. Choose a rotation for the arm.":
-    "Exemplo montado. Escolha um giro para o braço.",
+  "The shoulder is marked. Raise the arm to see the glove follow.":
+    "O ombro está marcado. Levante o braço e veja a luva acompanhar.",
+  "Raise arm": "Levantar o braço",
+  Head: "Cabeça",
   Hand: "Mão",
   Arm: "Braço",
   Torso: "Tronco",

@@ -29,3 +29,16 @@ quadros novos, undo/redo e reabertura pela Biblioteca com a mesma pose.
 Unitários também cobrem herança, clipping, alpha, metadado corrompido,
 captura independente e equivalência dos quadros rasterizados com a prévia.
 CI em outros sistemas e implantação são evidências separadas.
+
+## Demo revisada: personagem original
+
+O exemplo geométrico foi trocado por um boneco de pixel art original de
+32×32, com cabeça, tronco, braço azul e luva amarela. Ao abrir sem montagem
+salva, o painel mostra o exemplo com o ombro marcado e o braço já selecionado.
+**Levantar o braço** gira pelo ombro; a comparação mantém a pose em repouso
+visível à esquerda. **Montar exemplo** reinicia apenas a prévia do exemplo.
+O botão rápido não aparece ao editar a montagem salva ou as camadas capturadas.
+
+Sem arquivo externo, mudança de schema ou aplicação automática ao documento.
+Em telas menores que 32×32 ou fora do limite do rig, a prévia usa um exemplo
+independente de 32×32; rasterizar continua exigindo dimensões iguais.

@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { redo, undo, waitForEditorReady } from "../../testutils";
 
-test("three parts pose, play, undo and reopen while source pixels stay intact", async ({
+test("character poses, play, undo and reopen while source pixels stay intact", async ({
   page
 }) => {
   await page.goto("/?lang=en");
@@ -23,18 +23,34 @@ test("three parts pose, play, undo and reopen while source pixels stay intact", 
   const open = page.locator("#studio-rig-open");
   const close = page.locator("#rig-close");
   await open.click();
-  await page.locator("#rig-example").click();
-  await expect(page.locator("#rig-part option")).toHaveCount(3);
+  await expect(page.locator("#rig-part option")).toHaveCount(4);
+  await expect(page.locator("#rig-part")).toHaveValue("arm");
+  await expect(page.locator("#rig-pivot-x")).toHaveValue("20");
+  await expect(page.locator("#rig-pivot-y")).toHaveValue("13");
   const canvas = page.locator("#rig-preview");
-  const bytes = () =>
-    canvas.evaluate((element: HTMLCanvasElement) =>
+  const bytes = (target = canvas) =>
+    target.evaluate((element: HTMLCanvasElement) =>
       Array.from(
         element
           .getContext("2d")!
           .getImageData(0, 0, element.width, element.height).data
       )
     );
-  const rest = await bytes();
+  const reference = page.locator("#rig-rest-reference");
+  const rest = await bytes(reference);
+  expect(await bytes()).toEqual(rest);
+  expect(await signature()).toEqual(before);
+  await page.locator("#rig-raise-arm").click();
+  await expect(page.locator("#rig-turn")).toHaveValue("3");
+  const raised = await bytes();
+  const pixel = (pixels: number[], x: number, y: number) =>
+    pixels.slice((y * 32 + x) * 4, (y * 32 + x) * 4 + 4);
+  expect(pixel(rest, 20, 22)).toEqual([255, 206, 78, 255]);
+  expect(pixel(raised, 29, 13)).toEqual([255, 206, 78, 255]);
+  expect(pixel(raised, 13, 16)).toEqual(pixel(rest, 13, 16));
+  expect(await bytes(reference)).toEqual(rest);
+  expect(await signature()).toEqual(before);
+  await page.locator("#rig-example").click();
   const box = (await canvas.boundingBox())!;
   await canvas.click({
     position: { x: box.width * 0.52, y: box.height * 0.45 }

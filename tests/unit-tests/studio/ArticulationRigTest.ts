@@ -67,8 +67,33 @@ describe("native rig", () => {
     parts[0].offsetX = 6;
     expect(rasterRig(rig, "posed").every((value) => value === 0)).toBe(true);
   });
+  it("renders an original character whose glove follows the arm around a fixed shoulder", () => {
+    const rig = demoRig(16, 16, ["body", "arm", "hand", "head"]);
+    expect([rig.width, rig.height]).toEqual([32, 32]);
+    expect(rig.parts.map(({ id, parent }) => [id, parent])).toEqual([
+      ["body", null],
+      ["arm", "body"],
+      ["hand", "arm"],
+      ["head", "body"]
+    ]);
+    const rest = rasterRig(rig, "rest");
+    rig.parts[1].turn = 3;
+    const raised = rasterRig(rig, "posed");
+    const glove = [255, 206, 78, 255];
+    expect(pixel(rest, 32, 20, 22)).toEqual(glove);
+    expect(pixel(raised, 32, 29, 13)).toEqual(glove);
+    expect(pixel(raised, 32, 20, 22)).not.toEqual(glove);
+    for (const [x, y] of [
+      [20, 13],
+      [13, 16],
+      [15, 8]
+    ]) {
+      expect(pixel(rest, 32, x, y)[3]).toBe(255);
+      expect(pixel(raised, 32, x, y)).toEqual(pixel(rest, 32, x, y));
+    }
+  });
   it("refuses missing, repeated or cyclic parts and impossible pixel or pivot data", () => {
-    const base = demoRig(16, 16, ["body", "arm", "hand"]);
+    const base = demoRig(16, 16, ["body", "arm", "hand", "head"]);
     expect(readRig(undefined)).toBeUndefined();
     for (const mutate of [
       (r: typeof base) => {
@@ -81,7 +106,7 @@ describe("native rig", () => {
         r.parts[1].id = r.parts[0].id;
       },
       (r: typeof base) => {
-        r.parts[1].pivotX = 16;
+        r.parts[1].pivotX = r.width;
       },
       (r: typeof base) => {
         r.parts[1].rgba = "....";
@@ -114,7 +139,7 @@ describe("native rig", () => {
       9, 24, 37, 255
     ]);
     const original = nativeFrame(doc, 0);
-    const bad = demoRig(20, 20, ["body", "arm", "hand"]);
+    const bad = demoRig(20, 20, ["body", "arm", "hand", "head"]);
     expect(() => appendRigFrames(doc, bad, "Rig")).toThrow();
     expect(doc.getFrameCount()).toBe(1);
     captured.parts[1].offsetX = 1;
