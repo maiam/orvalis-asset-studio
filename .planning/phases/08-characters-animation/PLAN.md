@@ -1,6 +1,6 @@
 # Fase 08 — Personagens e animações
 
-Versão alvo: 0.9.0. Ciclos 08.01a/b e primeiro recorte da articulação 08.02 implementados; entregas posteriores pendentes.
+Versão alvo: 0.9.0. Ciclos, recorte inicial da articulação, UV de cubo e ZIP com manifesto implementados; [verificação integrada em 08.05](VERIFICATION.md).
 Entrada: escopo local da Fase 07 tecnicamente verificado; ensaio externo F07-04 adiado pelo usuário e independente deste fluxo local. Saída: todos os critérios abaixo com evidência real.
 
 ## Objetivo e entrega
