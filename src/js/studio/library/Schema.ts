@@ -1,3 +1,4 @@
+import { readTinyTownSource, type TinyTownSource } from "./TinyTownSource";
 import { readAnimationCycles } from "@/studio/animation/Cycles";
 import { readPrecisionAudit } from "@/studio/ai/PrecisionAudit";
 import { readMapping } from "@/studio/voxel/Mapping";
@@ -21,6 +22,7 @@ export type Asset = {
   headRevisionId: string;
   approvedRevisionId: string | null;
   version: number;
+  source?: TinyTownSource;
 };
 export type Snapshot = {
   document: string;
@@ -311,6 +313,11 @@ export async function parseBackup(input: unknown): Promise<ProjectBackup> {
     allIds.add(a.id);
     nameValue(a.name);
     requireValue(typeof a.category === "string" && a.category.length <= 120);
+    if (a.source !== undefined) {
+      const source = readTinyTownSource(a.source);
+      requireValue(source);
+      a.source = source;
+    }
   }
   for (const r of revisions) {
     requireValue(
