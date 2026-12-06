@@ -334,3 +334,11 @@ Boneco original com ombro marcado, braço e luva distintos, comparação lado a
 lado e atalho para testar a herança da pose sem montar camadas. Ver
 [RIG-POSES.md](phases/08-characters-animation/RIG-POSES.md).
 UV e manifesto não iniciados.
+
+## Fase 08.03: demonstração de pintura UV do cubo
+
+Seis faces em uma planificação 2D, com pintura por pixel e prévia ao vivo
+no renderizador voxel existente. O exemplo usa um bloco de grama original
+e isolado do documento; cada face pode ser baixada como PNG nativo.
+Ver [UV-PAINT.md](phases/08-characters-animation/UV-PAINT.md).
+Próximo no roteiro: 08.04, spritesheet e manifesto (não iniciados).

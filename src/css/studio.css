@@ -946,3 +946,114 @@ body .color-picker-slider input[type="range"] {
 #rig-raise-arm[hidden] {
   display: none;
 }
+
+#studio-uv-dialog {
+  width: min(820px, calc(100vw - 64px));
+}
+
+.studio-uv-toolbar,
+.studio-uv-toolbar label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.studio-uv-toolbar label {
+  width: auto;
+}
+
+.studio-uv-toolbar button[aria-pressed="true"] {
+  outline: 2px solid #b5cf83;
+}
+
+.studio-uv-layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.studio-uv-net {
+  display: grid;
+  grid-template-areas: ". top . ." "left front right back" ". bottom . .";
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  text-align: center;
+}
+
+.studio-uv-net [data-face="top"] {
+  grid-area: top;
+}
+.studio-uv-net [data-face="left"] {
+  grid-area: left;
+}
+.studio-uv-net [data-face="front"] {
+  grid-area: front;
+}
+.studio-uv-net [data-face="right"] {
+  grid-area: right;
+}
+.studio-uv-net [data-face="back"] {
+  grid-area: back;
+}
+.studio-uv-net [data-face="bottom"] {
+  grid-area: bottom;
+}
+
+.studio-uv-net figure {
+  min-width: 0;
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.studio-uv-tile {
+  position: relative;
+}
+
+.studio-uv-net canvas {
+  display: block;
+  width: 100%;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.studio-uv-net [data-selected="true"] .studio-uv-tile {
+  outline: 2px solid #b5cf83;
+}
+
+.studio-uv-cursor {
+  display: none;
+  position: absolute;
+  box-sizing: border-box;
+  width: 6.25%;
+  height: 6.25%;
+  border: 1px solid white;
+  box-shadow: 0 0 0 1px black;
+  pointer-events: none;
+}
+
+.studio-uv-tile canvas:focus-visible + .studio-uv-cursor {
+  display: block;
+}
+
+#uv-cube {
+  width: 100%;
+}
+
+@media (max-width: 640px) {
+  .studio-uv-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.studio-uv-net figcaption button.studio-button {
+  width: 100%;
+  padding: 2px;
+  font-size: inherit;
+  line-height: inherit;
+  white-space: normal;
+}

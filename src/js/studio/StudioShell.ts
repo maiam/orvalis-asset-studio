@@ -4,6 +4,7 @@ import { mountPngHandoffDemo } from "./ai/PngHandoffPanel";
 import { mountPrecisionProposalDemo } from "./ai/PrecisionProposalPanel";
 import { mountArtReferenceDemo } from "./ai/ArtReferencePanel";
 import { VoxelPanel } from "./voxel/VoxelPanel";
+import { mountUvPaintDemo } from "./voxel/UvPaintPanel";
 import { ProceduralPanel } from "./procedural/ProceduralPanel";
 import { PrecisionPanel } from "./precision/PrecisionPanel";
 import { LibraryPanel } from "./library/LibraryPanel";
@@ -17,6 +18,7 @@ export function initStudioShell(): void {
   new PrecisionPanel();
   new ProceduralPanel();
   new VoxelPanel();
+  mountUvPaintDemo();
   mountCycleDemo();
   mountRigDemo();
   mountArtReferenceDemo();
