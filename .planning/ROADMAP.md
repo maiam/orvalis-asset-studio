@@ -16,7 +16,7 @@
 |11|1.0.0|Estabilização|
 
 Nenhuma fase posterior começa antes da verificação técnica da anterior.
-Versões são alvos; não indicam releases publicados. Fases 00–05 verificadas tecnicamente. Fase 06: contrato, comandos, lotes, verificação integral e exemplos executados; aceite conforme a CI da PR final. Fases 07–11 não iniciadas.
+Versões são alvos; não indicam releases publicados. Fases 00–05 verificadas tecnicamente. Fase 06: contrato, comandos, lotes, verificação integral e exemplos executados; aceite conforme a CI da PR final. Fase 07 iniciada pelo contrato do provedor, sem integração real. Fases 08–11 não iniciadas.
 
 ## Planos de execução
 

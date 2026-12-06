@@ -1,6 +1,6 @@
 # Fase 07 — Inteligência artificial
 
-Versão alvo: 0.8.0. Planejada; implementação não iniciada e condicionada às fases anteriores.
+Versão alvo: 0.8.0. Fase iniciada pelo incremento 07.01; integração real ainda não iniciada.
 Entrada: Fase 06 tecnicamente verificada. Saída: todos os critérios abaixo com evidência real.
 
 ## Objetivo e entrega
@@ -11,7 +11,7 @@ explícita e reversível ao documento.
 
 ## Incrementos executáveis
 
-07.01. Definir interface de provedor e capacidades; escolher integração disponível por ADR, mantendo editor utilizável sem conexão ou credenciais.
+07.01. Contrato de provedor e capacidades definido em [CONTRACT.md](CONTRACT.md), com ADR-042 e descoberta sem rede. Sem integração real neste incremento.
 
 07.02. Gerar proposta artística como referência/camada separada, preservando origem, parâmetros e resolução original; conversão para pixel art é operação explícita.
 

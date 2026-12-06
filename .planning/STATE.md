@@ -258,3 +258,11 @@ jornada integral executados por testes. A futura fronteira MCP fica descrita,
 sem expor servidor ou integrar transporte. O gate final são os quatro checks
 da PR de fechamento e sua integração em main; não há etapa funcional
 remanescente na Fase 06. Fase 07 não iniciada, sem release ou deploy.
+
+## Fase 07.01: contrato inicial de propostas de IA
+
+Base: fase 06 integrada em main pelos PRs #6–#8. A descoberta de
+capacidades e o contrato de provedor são independentes do editor e de rede.
+A decisão de integração está em [CONTRACT.md](phases/07-ai-workflows/CONTRACT.md).
+Próximo: 07.02, fluxo de referência artística isolada com adaptador de teste,
+sem aplicar ao documento ou enviar arte. O ensaio real F07-04 é pendente.

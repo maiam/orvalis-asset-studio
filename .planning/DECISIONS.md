@@ -122,3 +122,8 @@
   para hospedagem do site. DNS, TLS, provedor e deploy permanecem etapas a
   configurar e verificar; a definição do domínio não aprova release ou publicação
   automática. Ver PROJECT.md.
+
+- ADR-042 (2026-12-06): Fase 07 usa provedores opt-in e propostas revisáveis.
+  Adaptador de teste primeiro; API de imagens opcional por servidor para ensaio
+  autorizado. Sem chave no navegador ou rede implícita. Ver
+  [contrato da Fase 07](phases/07-ai-workflows/CONTRACT.md).
