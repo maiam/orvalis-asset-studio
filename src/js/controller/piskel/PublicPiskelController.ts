@@ -1,3 +1,5 @@
+import { readAnimationCycles } from "@/studio/animation/Cycles";
+import { cycleLayout } from "@/studio/animation/DocumentCycles";
 import { Events, type StateInfo } from "@/Events";
 import { app } from "@/app";
 import type { Frame } from "@/model/Frame";
@@ -63,6 +65,16 @@ export class PublicPiskelController {
       $.publish(Events.PISKEL_SAVE_STATE, {
         type: HistoryService.SNAPSHOT
       });
+    }
+  }
+
+  setAnimationCycles(input: unknown): void {
+    const document = this.getPiskel();
+    const next = readAnimationCycles(input, cycleLayout(document));
+    if (JSON.stringify(next) !== JSON.stringify(document.animationCycles)) {
+      document.animationCycles = next;
+      $.publish(Events.PISKEL_SAVE_STATE, { type: HistoryService.SNAPSHOT });
+      $.publish(Events.PISKEL_RESET);
     }
   }
 

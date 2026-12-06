@@ -1,3 +1,4 @@
+import { resizeCyclePivots } from "@/studio/animation/DocumentCycles";
 import { Constants } from "@/Constants";
 import { Frame } from "@/model/Frame";
 import { Layer } from "@/model/Layer";
@@ -9,6 +10,7 @@ export type ResizeOptions = {
   height: number;
   resizeContent: boolean;
   origin: string;
+  pivotOffset?: { x: number; y: number };
 };
 
 export const ResizeUtils = {
@@ -40,6 +42,29 @@ export const ResizeUtils = {
     resizedPiskel.precisionAudit = structuredClone(piskel.precisionAudit);
     resizedPiskel.proceduralRecipes = structuredClone(piskel.proceduralRecipes);
 
+    resizeCyclePivots(piskel, resizedPiskel, (pivot) => {
+      const x = pivot.x + (options.pivotOffset?.x ?? 0);
+      const y = pivot.y + (options.pivotOffset?.y ?? 0);
+      return options.resizeContent
+        ? {
+            x: (x * options.width) / piskel.getWidth(),
+            y: (y * options.height) / piskel.getHeight()
+          }
+        : {
+            x: ResizeUtils.translateX(
+              x,
+              piskel.getWidth(),
+              options.width,
+              options.origin
+            ),
+            y: ResizeUtils.translateY(
+              y,
+              piskel.getHeight(),
+              options.height,
+              options.origin
+            )
+          };
+    });
     return resizedPiskel;
   },
 

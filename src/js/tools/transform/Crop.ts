@@ -79,6 +79,7 @@ export class Crop extends Tool {
       width: 1 + boundaries.maxx - boundaries.minx,
       height: 1 + boundaries.maxy - boundaries.miny,
       origin: "TOP-LEFT",
+      pivotOffset: { x: -boundaries.minx, y: -boundaries.miny },
       resizeContent: false
     });
 

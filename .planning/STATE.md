@@ -311,3 +311,11 @@ Contrato, temporização, amostragem de quadro composto e remapeamento
 explícito em [CYCLE-CONTRACT.md](phases/08-characters-animation/CYCLE-CONTRACT.md).
 Próxima entrega: associar ciclos à timeline, ao histórico e à persistência
 com UI e verificação de ida/volta. Rig e UV ainda não implementados.
+
+## Fase 08.01b: ciclos na timeline e no documento
+
+A opção `?animation=demo` edita e reproduz ciclos e salva seus dados no
+.piskel e na Biblioteca. Mudanças estruturais preservam as poses originais
+pelo remapeamento e o histórico permite desfazer. Ver
+[CYCLE-EDITOR.md](phases/08-characters-animation/CYCLE-EDITOR.md).
+Próximo: 08.02, montagem de partes 2D e hierarquia. UV e manifesto pendentes.

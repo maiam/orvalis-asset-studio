@@ -1,5 +1,32 @@
 // English source messages are stable keys; absent entries fall back to English.
 export const portuguese: Record<string, string> = {
+  "Animation cycles (demo)": "Ciclos de animação (demo)",
+  "Use frame:milliseconds, separated by commas. Example: 1:100, 2:160@4:8.":
+    "Use quadro:milissegundos, separados por vírgula. Exemplo: 1:100, 2:160@4:8.",
+  "No direction": "Sem direção",
+  "Loop cycle": "Repetir ciclo",
+  "Play once": "Executar uma vez",
+  "Saved cycles": "Ciclos salvos",
+  "New cycle": "Novo ciclo",
+  "Cycle name": "Nome do ciclo",
+  "Cycle direction": "Direção do ciclo",
+  "Playback mode": "Modo de reprodução",
+  "Pivot X": "Pivô X",
+  "Pivot Y": "Pivô Y",
+  "Frames and durations": "Quadros e durações",
+  "Save cycle": "Salvar ciclo",
+  "Cycle saved in the document.": "Ciclo salvo no documento.",
+  "Check the cycle name, frames, durations and pivot.":
+    "Confira nome, quadros, durações e pivô do ciclo.",
+  "Play saved cycle": "Reproduzir ciclo salvo",
+  "Frame {frame} · Pivot ({x}, {y})": "Quadro {frame} · Pivô ({x}, {y})",
+  "Playing the saved cycle.": "Reproduzindo o ciclo salvo.",
+  "Cycle preview is unavailable for this document.":
+    "A prévia de ciclos não está disponível neste documento.",
+  "Stop playback": "Parar reprodução",
+  "Remove cycle": "Remover ciclo",
+  "Cycle removed. You can undo this.": "Ciclo removido. Você pode desfazer.",
+
   "Review an external PNG (demo)": "Revisar PNG externo (demo)",
   "Choose a local PNG from Ilustrador or Ateliê. Nothing is uploaded or applied.":
     "Escolha um PNG local do Ilustrador ou do Ateliê. Nada é enviado nem aplicado.",

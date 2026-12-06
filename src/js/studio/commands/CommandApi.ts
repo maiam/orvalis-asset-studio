@@ -1,3 +1,4 @@
+import { remapInsertedFrame } from "@/studio/animation/DocumentCycles";
 import {
   LOCAL_PRECISION_SOURCE,
   MAX_PRECISION_RECORDS,
@@ -277,6 +278,7 @@ function signature(document: Piskel): string {
     voxelPreview: document.voxelPreview,
     proceduralRecipes: document.proceduralRecipes,
     precisionAudit: document.precisionAudit,
+    animationCycles: document.animationCycles,
     layers: document
       .getLayers()
       .map((layer) => [
@@ -1077,6 +1079,7 @@ export function createCommandApi(
       for (const layer of next.getLayers()) {
         layer.addFrame(new Frame(width, height));
       }
+      remapInsertedFrame(next, frames);
       extra.frameId = crypto.randomUUID();
     } else {
       checkSize(width, height, layers, frames);
