@@ -1,9 +1,16 @@
 import { activateProject } from "@/studio/precision/ProjectContext";
 import { app } from "@/app";
 import { Events } from "@/Events";
-import { t, applyTranslations } from "@/studio/I18n";
+import { t, applyTranslations, getLocale, localizeText } from "@/studio/I18n";
 import { captureDocument, importDocument, openDocument } from "./EditorBridge";
 import { LibraryRepository } from "./Repository";
+import { tinyTownSource } from "./TinyTownSource";
+import { tinyTownTiles } from "./TinyTownTiles";
+
+type CatalogTile = (typeof tinyTownTiles)[number];
+const tileName = (tile: CatalogTile) =>
+  getLocale() === "en" ? tile.name : tile.namePt;
+
 import {
   type Asset,
   LibraryError,
@@ -21,6 +28,7 @@ export class LibraryPanel {
   private revisions: Revision[] = [];
   private opened: Asset | undefined;
   private busy = false;
+  private copyingTile = false;
   private refreshNumber = 0;
   private status = document.createElement("p");
   private projectSelect = document.createElement("select");
@@ -100,6 +108,9 @@ export class LibraryPanel {
       }
       this.file.value = "";
     });
+    if (new URLSearchParams(location.search).get("assets") === "demo") {
+      this.addTinyTown();
+    }
     this.field(this.query, "Search assets", "library-search");
     this.field(this.filter, "Filter category", "library-filter");
     this.query.addEventListener(
@@ -180,7 +191,8 @@ export class LibraryPanel {
         "library-category",
         "library-save-new",
         "library-save",
-        "library-import"
+        "library-import",
+        "library-tiny-town"
       ],
       "library-add"
     );
@@ -203,6 +215,11 @@ export class LibraryPanel {
     }
     // Native modal focus containment; prevent editor shortcuts behind it.
     this.dialog.addEventListener("keydown", (event) => event.stopPropagation());
+    this.dialog.addEventListener("cancel", (event) => {
+      if (this.copyingTile) {
+        event.preventDefault();
+      }
+    });
     const button = document.createElement("button");
     button.type = "button";
     button.className = "studio-button";
@@ -219,6 +236,135 @@ export class LibraryPanel {
     this.dialog.addEventListener("close", () => button.focus());
     // The asset belongs to this editing session. Undo/redo and resize rebuild
     // Piskel objects; those resets must not detach the active asset.
+  }
+  private sourceLink(label: string): HTMLAnchorElement {
+    const link = document.createElement("a");
+    link.textContent = label;
+    link.href = tinyTownSource.url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    return link;
+  }
+  private addTinyTown(): void {
+    const pack = document.createElement("details");
+    pack.id = "library-tiny-town";
+    const summary = document.createElement("summary");
+    localizeText(summary, "Tiny Town collection (demo)");
+    const credit = document.createElement("p");
+    credit.append(this.sourceLink("Kenney · Tiny Town 1.1 · CC0-1.0"));
+    const select = document.createElement("select");
+    const label = document.createElement("label");
+    const categoryLabel = document.createElement("span");
+    localizeText(categoryLabel, "Collection category");
+    label.append(categoryLabel, select);
+    select.id = "tiny-town-category";
+    for (const category of [
+      "All categories",
+      ...new Set(tinyTownTiles.map((tile) => tile.category))
+    ]) {
+      const option = new Option(t(category), category);
+      option.dataset.i18n = category;
+      select.add(option);
+    }
+    const grid = document.createElement("div");
+    grid.className = "tiny-town-grid";
+    let selected: CatalogTile | undefined;
+    const copy = this.button(
+      "Open as copy",
+      async () => {
+        if (selected) {
+          await this.copyTinyTown(selected);
+        }
+      },
+      pack,
+      "tiny-town-copy"
+    );
+    const render = () => {
+      selected = undefined;
+      copy.disabled = true;
+      grid.replaceChildren();
+      for (const tile of tinyTownTiles) {
+        if (
+          select.value !== "All categories" &&
+          tile.category !== select.value
+        ) {
+          continue;
+        }
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "studio-button tiny-town-tile";
+        button.dataset.tile = tile.tile;
+        button.setAttribute("aria-pressed", "false");
+        const img = document.createElement("img");
+        img.src = tile.png;
+        img.alt = "";
+        img.width = 32;
+        img.height = 32;
+        const name = document.createElement("span");
+        name.textContent = tileName(tile);
+        button.append(img, name);
+        button.addEventListener("click", () => {
+          grid
+            .querySelector('[aria-pressed="true"]')
+            ?.setAttribute("aria-pressed", "false");
+          button.setAttribute("aria-pressed", "true");
+          selected = tile;
+          copy.disabled = false;
+        });
+        grid.append(button);
+      }
+    };
+    select.addEventListener("change", render);
+    pack.addEventListener("toggle", () => {
+      if (pack.open) {
+        render();
+      } else {
+        grid.replaceChildren();
+        selected = undefined;
+        copy.disabled = true;
+      }
+    });
+    pack.prepend(summary, credit, label, grid);
+    copy.disabled = true;
+    this.dialog.append(pack);
+  }
+  private async copyTinyTown(tile: CatalogTile): Promise<void> {
+    if (!this.projectId) {
+      this.message("Create or select a project to save a collection copy.");
+      return;
+    }
+    if (
+      app.savedStatusService?.isDirty() &&
+      !window.confirm(t("Discard unsaved changes and open this asset?"))
+    ) {
+      return;
+    }
+    this.copyingTile = true;
+    try {
+      const name = tileName(tile);
+      const bytes = Uint8Array.from(atob(tile.png.split(",")[1]), (char) =>
+        char.charCodeAt(0)
+      );
+      const sprite = await importDocument(
+        new File([bytes], name + ".png", { type: "image/png" })
+      );
+      const snapshot = await captureDocument(sprite);
+      const copy = await this.repository.createAsset(
+        this.requireProject(),
+        name,
+        t(tile.category),
+        snapshot,
+        { ...tinyTownSource, tile: tile.tile }
+      );
+      const loaded = await this.repository.load(copy.id);
+      this.selected = loaded.asset;
+      this.revisions = loaded.revisions;
+      await this.open(loaded.revisions[0], false);
+      await this.refreshAssets();
+      this.message("Collection copy saved.");
+    } finally {
+      this.copyingTile = false;
+    }
   }
   private field(
     input: HTMLInputElement | HTMLSelectElement,
@@ -379,6 +525,15 @@ export class LibraryPanel {
     const info = document.createElement("p");
     info.textContent = `${a.name} · ${head.width}×${head.height} · ${head.frames} ${t("Frames")} · ${head.layers} ${t("Layers")} · ${t(head.status)} · v${head.number}`;
     this.details.append(img, info);
+    if (a.source) {
+      const credit = document.createElement("p");
+      credit.id = "library-asset-source";
+      const { author, pack, release, license, tile } = a.source;
+      credit.append(
+        this.sourceLink(`${author} · ${pack} ${release} · ${license} · ${tile}`)
+      );
+      this.details.append(credit);
+    }
     this.button(
       "Open asset",
       () => this.open(head),
@@ -523,8 +678,9 @@ export class LibraryPanel {
     await this.refreshAssets();
     this.message("Asset imported.");
   }
-  private async open(revision: Revision): Promise<void> {
+  private async open(revision: Revision, confirmDiscard = true): Promise<void> {
     if (
+      confirmDiscard &&
       app.savedStatusService?.isDirty() &&
       !window.confirm(t("Discard unsaved changes and open this asset?"))
     ) {

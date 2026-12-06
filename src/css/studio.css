@@ -869,3 +869,38 @@ body .color-picker-slider input[type="range"] {
 .studio-reference-demo ol label {
   display: inline;
 }
+
+#library-tiny-town summary {
+  cursor: pointer;
+}
+
+#library-tiny-town a,
+#library-asset-source a {
+  color: inherit;
+}
+
+.tiny-town-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(104px, 1fr));
+  gap: 4px;
+  max-height: 240px;
+  overflow: auto;
+  padding: 4px;
+}
+
+.tiny-town-tile.studio-button {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 4px;
+  white-space: normal;
+}
+
+.tiny-town-tile img {
+  image-rendering: pixelated;
+}
+
+.tiny-town-tile[aria-pressed="true"] {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}

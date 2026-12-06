@@ -1,3 +1,4 @@
+import { readTinyTownSource, type TinyTownSource } from "./TinyTownSource";
 import { FACES, readMapping } from "@/studio/voxel/Mapping";
 import { parseProfile, type ProjectProfile } from "@/studio/precision/Profile";
 import {
@@ -207,8 +208,14 @@ export class LibraryRepository {
     projectId: string,
     name: string,
     category: string,
-    snapshot: Snapshot
+    snapshot: Snapshot,
+    source?: TinyTownSource
   ): Promise<Asset> {
+    const provenance =
+      source === undefined ? undefined : readTinyTownSource(source);
+    if (source !== undefined && !provenance) {
+      throw new LibraryError("invalid");
+    }
     const s = await validateSnapshot(snapshot);
     const assetId = crypto.randomUUID(),
       revisionId = crypto.randomUUID();
@@ -219,7 +226,8 @@ export class LibraryRepository {
       category: this.category(category),
       headRevisionId: revisionId,
       approvedRevisionId: null,
-      version: 1
+      version: 1,
+      ...(provenance ? { source: provenance } : {})
     };
     const r: Revision = {
       ...s,
@@ -366,7 +374,8 @@ export class LibraryRepository {
       original.asset.projectId,
       name,
       original.asset.category,
-      head
+      head,
+      original.asset.source
     );
   }
   async exportProject(projectId: string): Promise<ProjectBackup> {

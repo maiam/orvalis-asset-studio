@@ -70,3 +70,13 @@ svgpath 2.6.0 declare MIT. Their package sources/license files remain available
 through the pinned lockfile dependencies; the tools are not copied into the
 product build. Current lockfile declarations are recorded in
 .planning/phases/00-foundation/evidence/original-icons/dependency-licenses.json.
+
+### Tiny Town pilot collection
+
+Contains 27 unmodified 16×16 PNG tiles from **Kenney — Tiny Town 1.1**,
+dedicated to the public domain under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+[Creator's pack page](https://kenney.nl/assets/tiny-town) ·
+[Creator's OpenGameArt release](https://opengameart.org/content/tiny-town) ·
+[Included license notice](licenses/kenney-tiny-town-CC0.txt).
+The optional credit is “Kenney”. These assets are not part of the editor UI
+art or the official Orvalis game assets.

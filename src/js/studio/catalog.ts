@@ -1,5 +1,16 @@
 // English source messages are stable keys; absent entries fall back to English.
 export const portuguese: Record<string, string> = {
+  "Tiny Town collection (demo)": "Coleção Tiny Town (demo)",
+  "Collection category": "Categoria da coleção",
+  "All categories": "Todas as categorias",
+  Terrain: "Terreno",
+  Nature: "Natureza",
+  Buildings: "Construções",
+  Props: "Objetos",
+  "Open as copy": "Abrir como cópia",
+  "Create or select a project to save a collection copy.":
+    "Crie ou selecione um projeto para salvar uma cópia da coleção.",
+  "Collection copy saved.": "Cópia da coleção salva.",
   "Animation cycles (demo)": "Ciclos de animação (demo)",
   "Use frame:milliseconds, separated by commas. Example: 1:100, 2:160@4:8.":
     "Use quadro:milissegundos, separados por vírgula. Exemplo: 1:100, 2:160@4:8.",
