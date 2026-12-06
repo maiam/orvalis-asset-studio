@@ -3,6 +3,8 @@ import { app } from "@/app";
 import { Events } from "@/Events";
 import { t, applyTranslations, getLocale, localizeText } from "@/studio/I18n";
 import { captureDocument, importDocument, openDocument } from "./EditorBridge";
+import { backupFiles, publicationFiles } from "@/studio/storage/LocalPreview";
+import { PreviewPanel } from "@/studio/storage/PreviewPanel";
 import { LibraryRepository } from "./Repository";
 import { tinyTownSource } from "./TinyTownSource";
 import { tinyTownTiles } from "./TinyTownTiles";
@@ -28,6 +30,10 @@ export class LibraryPanel {
   private revisions: Revision[] = [];
   private opened: Asset | undefined;
   private busy = false;
+  private preview =
+    new URLSearchParams(location.search).get("storage") === "demo"
+      ? new PreviewPanel()
+      : undefined;
   private copyingTile = false;
   private refreshNumber = 0;
   private status = document.createElement("p");
@@ -137,6 +143,25 @@ export class LibraryPanel {
       this.dialog,
       "library-export"
     );
+    if (this.preview) {
+      this.button(
+        "Preview project backup",
+        async () => {
+          const id = this.requireProject();
+          const backup = await this.repository.exportProject(id);
+          return this.preview?.show(
+            t("Backup: {project} (includes drafts)", {
+              project: backup.project.name
+            }),
+            async () => backupFiles(backup)
+          );
+        },
+        this.dialog,
+        "library-preview-backup"
+      );
+      this.dialog.append(this.preview.root);
+      this.dialog.addEventListener("close", () => this.preview?.clear());
+    }
     this.asCopy.type = "checkbox";
     this.field(this.asCopy, "Restore as separate project", "library-copy");
     this.backupFile.type = "file";
@@ -204,7 +229,13 @@ export class LibraryPanel {
     group("Saved revisions", ["library-details"], "library-revisions");
     group(
       "Portable project backup",
-      ["library-export", "library-copy", "library-restore"],
+      [
+        "library-export",
+        "library-copy",
+        "library-restore",
+        "library-preview-backup",
+        "library-storage-preview"
+      ],
       "library-backup"
     );
     this.dialog.insertBefore(grid, this.dialog.querySelector("#library-close"));
@@ -508,6 +539,7 @@ export class LibraryPanel {
     this.renderDetails();
   }
   private renderDetails(): void {
+    this.preview?.clear();
     this.details.replaceChildren();
     const a = this.selected;
     if (!a) {
@@ -598,6 +630,31 @@ export class LibraryPanel {
       text.textContent = `v${r.number} · ${t(r.status)} · ${new Date(r.createdAt).toLocaleString()}`;
       row.append(text);
       this.button("Open revision", () => this.open(r), row);
+      if (this.preview && r.status === "approved") {
+        this.button(
+          "Preview revision publication",
+          async () =>
+            this.preview?.show(
+              t("Publication: {asset} v{revision}", {
+                asset: a.name,
+                revision: r.number
+              }),
+              async () => {
+                const loaded = await this.repository.load(a.id);
+                const revision = loaded.revisions.find(({ id }) => id === r.id);
+                if (!revision) {
+                  throw new LibraryError("missing");
+                }
+                return publicationFiles(
+                  this.requireProject(),
+                  loaded.asset,
+                  revision
+                );
+              }
+            ),
+          row
+        );
+      }
       history.append(row);
     }
     this.details.append(history);

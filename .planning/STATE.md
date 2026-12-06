@@ -358,3 +358,13 @@ a compatibilidade de arquivos legados, a edição pós-rasterização, o
 histórico e a ida/volta pela Biblioteca e exportação. A PR de fechamento
 contém evidência e testes; não altera o editor entregue pelas PRs anteriores.
 A Fase 09 (armazenamento e integrações) não foi iniciada nem autorizada.
+
+## Fase 09.01–09.02: contrato e prévia em modo local
+
+Após a integração da PR #22, o usuário autorizou começar pelo fluxo local.
+A opção `?storage=demo` mostra os arquivos e hashes de backup ou publicação
+de uma revisão aprovada e compara com três cenários simulados, sem gravação
+ou envio. Ver [LOCAL-PREVIEW.md](phases/09-storage-integrations/LOCAL-PREVIEW.md)
+e [VERIFICATION.md](phases/09-storage-integrations/VERIFICATION.md).
+Próxima ação após revisão/CI: 09.03, simular execução e retomada de falhas;
+nenhuma integração real ou lançamento autorizado.
