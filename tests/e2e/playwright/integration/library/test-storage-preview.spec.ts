@@ -18,11 +18,15 @@ test("previews the backup and historical approved revision without writing or se
   await openLibrary();
   await page.locator("#library-project-name").fill("Test project");
   await page.locator("#library-create-project").click();
-  await expect(page.locator("#library-message")).toContainText("Project created");
+  await expect(page.locator("#library-message")).toContainText(
+    "Project created"
+  );
   await page.locator("#library-name").fill("Test sprite");
   await page.locator("#library-category").fill("Test");
   await page.locator("#library-save-new").click();
-  await expect(page.locator("#library-message")).toContainText("Revision saved");
+  await expect(page.locator("#library-message")).toContainText(
+    "Revision saved"
+  );
   await page.locator("#library-status-approved").click();
   await expect(page.locator("#library-history")).toContainText("v1 · approved");
   await page.locator("#library-save").click();
@@ -47,39 +51,86 @@ test("previews the backup and historical approved revision without writing or se
     };
   });
   const preview = page.locator("#library-storage-preview");
+  const grant = preview.getByRole("button", { name: "Allow simulated access" });
+  const revoke = preview.getByRole("button", {
+    name: "Revoke simulated access"
+  });
+  const scope = preview.locator("#library-simulated-scope");
+  const scenario = preview.getByRole("combobox", {
+    name: "Simulated destination",
+    exact: true
+  });
+  await publication.click();
+  await expect(preview).toContainText(
+    "Allow simulated access, then create a new preview"
+  );
+  await expect(
+    preview.getByRole("button", { name: "Simulate publication" })
+  ).toHaveCount(0);
+  await grant.click();
   await publication.click();
   await expect(preview).toContainText("Publication: Test sprite v1");
   await expect(preview.locator('[data-preview-action="add"]')).toHaveCount(3);
-  const simulate = preview.getByRole("button", { name: "Simulate publication" });
+  const simulate = preview.getByRole("button", {
+    name: "Simulate publication"
+  });
   const receipt = preview.locator("#library-simulated-receipt");
   const status = preview.locator("#library-simulation-status");
   await expect(receipt).toHaveCount(0);
   await simulate.click();
   await expect(status).toContainText("1 of 3 files staged. No receipt yet.");
   await expect(receipt).toHaveCount(0);
+  await revoke.click();
+  await expect(preview).toContainText("Your local library is unchanged");
+  await expect(
+    preview.getByRole("button", { name: "Resume simulation" })
+  ).toHaveCount(0);
+  await expect(page.locator("#library-history")).toContainText("v1 · approved");
+  await expect(page.locator("#library-history")).toContainText("v2 · draft");
+  await publication.click();
+  await expect(simulate).toHaveCount(0);
+  await grant.click();
+  await scope.selectOption("1");
+  await publication.click();
+  await expect(simulate).toHaveCount(0);
+  await grant.click();
+  await publication.click();
+  await simulate.click();
+  await expect(status).toContainText("1 of 3 files staged. No receipt yet.");
   await preview.getByRole("button", { name: "Resume simulation" }).click();
-  await expect(status).toContainText("3 files staged, 0 reused. No files sent.");
+  await expect(status).toContainText(
+    "3 files staged, 0 reused. No files sent."
+  );
   await expect(receipt).toHaveCount(1);
   await expect(receipt.locator("li")).toHaveCount(3);
 
-
-  await preview.getByRole("combobox").selectOption("same");
+  await scenario.selectOption("same");
   await expect(preview.locator("li")).toHaveCount(0);
   await publication.click();
-  await expect(preview.locator('[data-preview-action="unchanged"]')).toHaveCount(3);
+  await expect(
+    preview.locator('[data-preview-action="unchanged"]')
+  ).toHaveCount(3);
   await simulate.click();
-  await expect(status).toContainText("0 files staged, 3 reused. No files sent.");
+  await expect(status).toContainText(
+    "0 files staged, 3 reused. No files sent."
+  );
   await expect(receipt).toHaveCount(1);
 
-  await preview.getByRole("combobox").selectOption("different");
+  await scenario.selectOption("different");
   await publication.click();
   await expect(preview).toContainText("Blocked: destination differs.");
   await expect(simulate).toHaveCount(0);
   await expect(receipt).toHaveCount(0);
-  await expect(preview.locator('[data-preview-action="conflict"]')).toHaveCount(1);
-  await expect(preview.locator('[data-preview-action="unchanged"]')).toHaveCount(2);
+  await expect(preview.locator('[data-preview-action="conflict"]')).toHaveCount(
+    1
+  );
+  await expect(
+    preview.locator('[data-preview-action="unchanged"]')
+  ).toHaveCount(2);
 
-  await preview.getByRole("combobox").selectOption("empty");
+  await revoke.click();
+  await expect(grant).toBeEnabled();
+  await scenario.selectOption("empty");
   await page.locator("#library-preview-backup").click();
   await expect(preview).toContainText("Backup: Test project (includes drafts)");
   await expect(simulate).toHaveCount(0);

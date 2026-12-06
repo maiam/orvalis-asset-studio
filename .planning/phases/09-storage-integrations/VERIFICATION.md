@@ -32,3 +32,23 @@ interrupção; a retomada gera um só comprovante de três arquivos; um destino
 idêntico reaproveita os três e o divergente não oferece execução. A verificação
 continua interceptando escrita na Biblioteca e observando requisições HTTP.
 O recorte não valida conta, recurso remoto, persistência de tentativa ou release.
+
+## 09.04 — permissão limitada e revogação em modo simulado
+
+Base: PR #24 (`7d940fad0ef2479d24b14547317a847ccd7e61e7`).
+Linux, Node 24, Chromium local. Lint/TypeScript (oito avisos herdados),
+build, spec-check (324/324) e Vitest (268) passaram.
+Três testes unitários novos cobrem consentimento explícito para alvo exato,
+troca entre Drive/GitHub, invalidação de uma autorização antiga mesmo após
+nova concessão e bloqueio após revogação ou troca durante operação.
+No Playwright, a prévia abre sem permissão, mas não executa; revogar entre
+interrupção e retomada remove a ação de retomar e mantém as revisões.
+A troca de alvo exige nova autorização. O backup/exportação portáteis não
+pedem acesso ao destino e o monitor de teste não observa HTTP nem escrita
+na Biblioteca durante o fluxo de permissão.
+Ainda não há autenticação, token ou API remota; início da fase 09.05
+depende de autorização de destino de teste. Ver [ACCESS.md](ACCESS.md).
+A bateria Playwright final (11/11, sem retry) rodou após concluir o build.
+Uma execução intermediária em paralelo com a recompilação não montou o
+canvas em um teste legado; o teste passou na execução final sem mudanças
+no leitor de arquivos legados.
