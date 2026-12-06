@@ -1,10 +1,11 @@
 import { Constants } from "@/Constants";
+import { app } from "@/app";
 import type { PublicPiskelController } from "@/controller/piskel/PublicPiskelController";
 import { Frame } from "@/model/Frame";
 import { Layer } from "@/model/Layer";
-import { Palette } from "@/model/Palette";
 import { Piskel } from "@/model/Piskel";
 import { Descriptor } from "@/model/piskel/Descriptor";
+import type { HistoryService } from "@/service/HistoryService";
 import { captureDocument } from "@/studio/library/EditorBridge";
 import type { LibraryRepository } from "@/studio/library/Repository";
 import { encodePixels, LibraryError } from "@/studio/library/Schema";
@@ -44,8 +45,30 @@ const COMMANDS = [
   "validateAsset",
   "generateTexture",
   "exportPNG",
-  "saveAsset"
+  "saveAsset",
+  "beginBatch",
+  "commitBatch",
+  "cancelBatch",
+  "undo",
+  "redo"
 ] as const;
+const BATCHABLE = new Set<string>([
+  "setPixel",
+  "fillRectangle",
+  "replaceColor",
+  "setAlpha",
+  "createLayer",
+  "createFrame",
+  "setPalette",
+  "generateTexture"
+]);
+const BATCH_CONTROL = new Set<string>([
+  "beginBatch",
+  "commitBatch",
+  "cancelBatch",
+  "undo",
+  "redo"
+]);
 const DIMENSION = 4096;
 const SAMPLES = 64_000_000;
 const STRUCTURE_LIMIT = 256;
@@ -63,6 +86,8 @@ type ErrorCode =
   | "RECIPE_REJECTED"
   | "LIBRARY_CONFLICT"
   | "STORAGE_ERROR"
+  | "BATCH_STATE"
+  | "HISTORY_UNAVAILABLE"
   | "UNAVAILABLE"
   | "INTERNAL_ERROR";
 export type CommandResponse = {
@@ -81,6 +106,7 @@ export type InternalCommandApi = {
 export type CommandOptions = {
   canReplaceDocument?: (document: Piskel) => boolean;
   library?: LibraryRepository;
+  history?: HistoryService;
   generation?: Pick<GenerationService, "generate">;
 };
 
@@ -93,7 +119,14 @@ type DocumentState = {
   layers: Layer[];
   frameLayout: string;
   signature: string;
-  palette: Palette;
+};
+type CommandBatch = {
+  id: string;
+  opening: { documentId: string; expectedRevision: number };
+  original: ArrayBuffer;
+  working: DocumentState;
+  historyId: string | false;
+  profileKey: string;
 };
 class CommandError extends Error {
   constructor(
@@ -198,15 +231,26 @@ function checkSize(
     fail("LIMIT_EXCEEDED", "O documento excede o limite de edição.");
   }
 }
-function copyDocument(document: Piskel): Piskel {
+function restoreDocument(snapshot: ArrayBuffer): Piskel {
   let copy: Piskel | undefined;
-  NativeHistory.deserialize(NativeHistory.serialize(document), (piskel) => {
+  NativeHistory.deserialize(snapshot, (piskel) => {
     copy = piskel;
   });
   if (!copy) {
     return fail("INTERNAL_ERROR", "Não foi possível preparar a edição.");
   }
   return copy;
+}
+function copyDocument(document: Piskel): Piskel {
+  return restoreDocument(NativeHistory.serialize(document));
+}
+function sameSnapshot(first: ArrayBuffer, second: ArrayBuffer): boolean {
+  if (first.byteLength !== second.byteLength) {
+    return false;
+  }
+  const a = new Uint8Array(first),
+    b = new Uint8Array(second);
+  return a.every((value, i) => value === b[i]);
 }
 function frameLayout(document: Piskel): string {
   return JSON.stringify(
@@ -220,6 +264,8 @@ function signature(document: Piskel): string {
     size: [document.getWidth(), document.getHeight()],
     name: document.getDescriptor(),
     fps: document.getFPS(),
+    savePath: document.savePath,
+    commandPalette: document.commandPalette,
     hiddenFrames: document.hiddenFrames,
     voxelPreview: document.voxelPreview,
     proceduralRecipes: document.proceduralRecipes,
@@ -244,7 +290,7 @@ function describe(state: DocumentState): JsonObject {
       name: state.document.getLayerAt(i).getName()
     })),
     frames: state.frameIds.map((id) => ({ id })),
-    palette: [...state.palette.getColors()]
+    palette: [...(state.document.commandPalette ?? [])]
   };
 }
 const EDIT_ARGS = ["documentId", "expectedRevision"] as const;
@@ -262,10 +308,20 @@ export function createCommandApi(
     return existing;
   }
   const { canReplaceDocument, library } = options;
+  const wrapped = controller.getWrappedPiskelController();
+  function history(): HistoryService | undefined {
+    const candidate = options.history ?? app.historyService;
+    return candidate?.piskelController === wrapped &&
+      candidate.supportsCommandNavigation() &&
+      candidate.getCurrentStateId()
+      ? candidate
+      : undefined;
+  }
   const generator =
     options.generation ??
     (typeof Worker !== "undefined" ? new GenerationService() : undefined);
   let state: DocumentState | undefined;
+  let batch: CommandBatch | undefined;
   let queue: Promise<void> = Promise.resolve();
 
   function sync(document: Piskel | undefined): DocumentState | undefined {
@@ -287,12 +343,7 @@ export function createCommandApi(
         ),
         layers: [...layers],
         frameLayout: nextLayout,
-        signature: nextSignature,
-        palette: new Palette(
-          "orvalis-command-" + crypto.randomUUID(),
-          "Paleta de trabalho",
-          []
-        )
+        signature: nextSignature
       };
     } else {
       const layersChanged =
@@ -340,9 +391,12 @@ export function createCommandApi(
   function publish(
     active: DocumentState,
     next: Piskel,
-    extra: JsonObject
+    extra: JsonObject,
+    batchEdit: boolean = false
   ): JsonObject {
-    controller.setPiskel(next, { preserveState: true });
+    if (!batchEdit) {
+      controller.setPiskel(next, { preserveState: true });
+    }
     if (typeof extra.layerId === "string") {
       active.layerIds.push(extra.layerId);
     }
@@ -353,8 +407,15 @@ export function createCommandApi(
     active.signature = signature(next);
     active.frameLayout = frameLayout(next);
     active.layers = [...next.getLayers()];
-    active.revision++;
-    return { ...extra, revision: active.revision, changed: true };
+    if (!batchEdit) {
+      active.revision++;
+    }
+    return {
+      ...extra,
+      revision: active.revision,
+      changed: true,
+      ...(batchEdit ? { provisional: true } : {})
+    };
   }
 
   function frameIndex(active: DocumentState, value: unknown): number {
@@ -379,6 +440,20 @@ export function createCommandApi(
     };
   }
 
+  function liveFor(open: CommandBatch): DocumentState {
+    const live = requireEdit(sync(wrapped.piskel), open.opening);
+    if (
+      open.profileKey !== JSON.stringify(profile()) ||
+      open.historyId !== history()?.getCurrentStateId()
+    ) {
+      return fail(
+        "STALE_DOCUMENT",
+        "O perfil ou o histórico mudou durante o lote."
+      );
+    }
+    return live;
+  }
+
   async function apply(
     command: Command,
     args: JsonObject
@@ -390,7 +465,8 @@ export function createCommandApi(
         commands: COMMANDS.filter(
           (name) =>
             (name !== "saveAsset" || library) &&
-            (name !== "generateTexture" || generator)
+            (name !== "generateTexture" || generator) &&
+            (!BATCH_CONTROL.has(name) || history())
         ),
         limits: {
           dimension: DIMENSION,
@@ -400,10 +476,137 @@ export function createCommandApi(
           palette: Constants.MAX_PALETTE_COLORS
         },
         library: Boolean(library),
-        worker: Boolean(generator)
+        worker: Boolean(generator),
+        history: Boolean(history())
       };
     }
-    const current = sync(controller.getWrappedPiskelController().piskel);
+    const live = sync(wrapped.piskel);
+    if (command === "beginBatch") {
+      shape(args, EDIT_ARGS);
+      const active = requireEdit(live, args);
+      const service = history();
+      if (!service) {
+        return fail(
+          "HISTORY_UNAVAILABLE",
+          "O histórico não está ativo nesta sessão."
+        );
+      }
+      if (batch) {
+        return fail("BATCH_STATE", "Já existe um lote aberto.");
+      }
+      checkSize(
+        active.document.getWidth(),
+        active.document.getHeight(),
+        active.layerIds.length,
+        active.frameIds.length
+      );
+      const snapshot = NativeHistory.serialize(active.document);
+      const copy = restoreDocument(snapshot);
+      batch = {
+        id: crypto.randomUUID(),
+        original: snapshot,
+        opening: {
+          documentId: active.documentId,
+          expectedRevision: active.revision
+        },
+        historyId: service.getCurrentStateId(),
+        profileKey: JSON.stringify(profile()),
+        working: {
+          ...active,
+          document: copy,
+          layers: [...copy.getLayers()],
+          frameLayout: frameLayout(copy),
+          signature: signature(copy),
+          layerIds: [...active.layerIds],
+          frameIds: [...active.frameIds]
+        }
+      };
+      return { batchId: batch.id, revision: active.revision };
+    }
+
+    if (command === "commitBatch" || command === "cancelBatch") {
+      shape(args, [...EDIT_ARGS, "batchId"]);
+      if (!batch || args.batchId !== batch.id) {
+        return fail("BATCH_STATE", "Lote não encontrado.");
+      }
+      const open = batch;
+      requireEdit(open.working, args);
+      if (command === "cancelBatch") {
+        batch = undefined;
+        return { cancelled: true };
+      }
+      const active = liveFor(open);
+      const working = open.working;
+      const changed = !sameSnapshot(
+        open.original,
+        NativeHistory.serialize(working.document)
+      );
+      batch = undefined;
+      // Reverted pixels really are a no-op; handles from an uncommitted
+      // structure do not become visible in the live session.
+      if (!changed) {
+        return { revision: active.revision, changed: false };
+      }
+      const result = publish(active, working.document, {});
+      active.layerIds = [...working.layerIds];
+      active.frameIds = [...working.frameIds];
+      return result;
+    }
+
+    if (command === "undo" || command === "redo") {
+      shape(args, EDIT_ARGS);
+      if (batch) {
+        return fail(
+          "BATCH_STATE",
+          "Confirme ou cancele o lote antes de navegar no histórico."
+        );
+      }
+      const active = requireEdit(live, args);
+      const service = history();
+      if (!service?.navigateCommand(command)) {
+        return fail(
+          "HISTORY_UNAVAILABLE",
+          "Não há estado disponível nessa direção."
+        );
+      }
+      const next = sync(wrapped.piskel);
+      if (!next) {
+        return fail(
+          "HISTORY_UNAVAILABLE",
+          "Estado de histórico não encontrado."
+        );
+      }
+      next.documentId = active.documentId;
+      next.revision = active.revision + 1;
+      return { ...describe(next), changed: true };
+    }
+
+    const hasBatchId = Object.prototype.hasOwnProperty.call(args, "batchId");
+    const scoped =
+      hasBatchId && batch && args.batchId === batch.id ? batch : undefined;
+    if (hasBatchId && (!scoped || !BATCHABLE.has(command))) {
+      return fail("BATCH_STATE", "O comando não pertence a um lote válido.");
+    }
+    if (
+      batch &&
+      !scoped &&
+      (BATCHABLE.has(command) ||
+        command === "createAsset" ||
+        command === "saveAsset")
+    ) {
+      return fail(
+        "BATCH_STATE",
+        "Confirme ou cancele o lote antes de outra escrita."
+      );
+    }
+    if (scoped) {
+      liveFor(scoped);
+      // The common implementation validates identical arguments and uses an
+      // isolated document; only the batch envelope is removed.
+      const { batchId: _batchId, ...editArgs } = args;
+      args = editArgs;
+    }
+    const current = scoped?.working ?? live;
     if (command === "getDocument") {
       shape(args, []);
       if (!current) {
@@ -493,19 +696,21 @@ export function createCommandApi(
           })
         )
       ];
-      const previous = active.palette.getColors();
+      const previous = active.document.commandPalette ?? [];
       const changed =
         colors.length !== previous.length ||
         colors.some((color, i) => color !== previous[i]);
-      if (changed) {
-        active.palette.setColors(colors);
-        active.revision++;
+      if (!changed) {
+        return {
+          revision: active.revision,
+          changed: false,
+          palette: [...previous],
+          ...(scoped ? { provisional: true } : {})
+        };
       }
-      return {
-        revision: active.revision,
-        changed,
-        palette: [...active.palette.getColors()]
-      };
+      const next = copyDocument(active.document);
+      next.commandPalette = colors.length ? colors : undefined;
+      return publish(active, next, { palette: [...colors] }, Boolean(scoped));
     }
 
     if (command === "validateAsset" || command === "exportPNG") {
@@ -570,7 +775,7 @@ export function createCommandApi(
         );
       }
       const startContext = profile();
-      const work = active.palette.getColors();
+      const work = active.document.commandPalette ?? [];
       const fallback = work.length ? work : startContext.rules.palette;
       const recipeInput =
         Array.isArray(args.recipe.palette) &&
@@ -605,10 +810,12 @@ export function createCommandApi(
         };
         const generated = await generator.generate(recipe);
         const hash = await rgbaDigest(generated.rgba);
-        requireEdit(
-          sync(controller.getWrappedPiskelController().piskel),
-          guard
-        );
+        if (scoped) {
+          liveFor(scoped);
+          requireEdit(scoped.working, guard);
+        } else {
+          requireEdit(sync(wrapped.piskel), guard);
+        }
         if (JSON.stringify(startContext) !== JSON.stringify(profile())) {
           return fail(
             "STALE_DOCUMENT",
@@ -632,21 +839,26 @@ export function createCommandApi(
           mode === "new-layer"
             ? crypto.randomUUID()
             : active.layerIds[result.layer];
-        return publish(active, result.document, {
-          ...(mode === "new-layer" ? { layerId } : {}),
-          provenance: {
-            id: record.id,
-            recipe: record.recipe,
-            rgbaHash: hash,
-            target: {
-              layerId,
-              frameId: active.frameIds[frame],
-              x,
-              y,
-              size: recipe.size
+        return publish(
+          active,
+          result.document,
+          {
+            ...(mode === "new-layer" ? { layerId } : {}),
+            provenance: {
+              id: record.id,
+              recipe: record.recipe,
+              rgbaHash: hash,
+              target: {
+                layerId,
+                frameId: active.frameIds[frame],
+                x,
+                y,
+                size: recipe.size
+              }
             }
-          }
-        });
+          },
+          Boolean(scoped)
+        );
       } catch (error) {
         if (error instanceof GenerationError) {
           return fail(
@@ -887,12 +1099,16 @@ export function createCommandApi(
         }
       }
       if (!changed) {
-        return { revision: active.revision, changed: false };
+        return {
+          revision: active.revision,
+          changed: false,
+          ...(scoped ? { provisional: true } : {})
+        };
       }
       next = copyDocument(document);
       next.getLayerAt(layer).getFrameAt(frame).setPixels(pixels);
     }
-    return publish(active, next, extra);
+    return publish(active, next, extra, Boolean(scoped));
   }
 
   const api: InternalCommandApi = {
@@ -944,6 +1160,14 @@ export function createCommandApi(
             result: await apply(request.command as Command, request.args)
           };
         } catch (error) {
+          if (
+            batch &&
+            object(input) &&
+            object(input.args) &&
+            input.args.batchId === batch.id
+          ) {
+            batch = undefined;
+          }
           return {
             version: VERSION,
             requestId,

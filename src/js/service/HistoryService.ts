@@ -167,9 +167,45 @@ export class HistoryService {
     return index;
   }
 
-  loadState(index: number): void {
+  supportsCommandNavigation(): boolean {
+    return (
+      this.deserializer === NativeHistory && this.serializer === NativeHistory
+    );
+  }
+
+  // Commands are already serialized. Step immediately rather than applying
+  // the key-repeat debounce, but keep the debounce in the normal UI path.
+  navigateCommand(direction: "undo" | "redo"): boolean {
+    if (!this.supportsCommandNavigation()) {
+      return false;
+    }
+    const target = this.currentIndex + (direction === "undo" ? -1 : 1);
+    if (target < 0 || target >= this.stateQueue.length) {
+      return false;
+    }
+    const controller = this.piskelController;
+    const previous = controller.getPiskel();
+    const layerIndex = controller.getCurrentLayerIndex();
+    const frameIndex = controller.getCurrentFrameIndex();
+    const index = this.currentIndex;
+    const lastLoad = this.lastLoadState;
+    if (this.loadState(target, true) && this.currentIndex === target) {
+      return true;
+    }
+    this.currentIndex = index;
+    this.lastLoadState = lastLoad;
+    // Replay touches a reconstructed instance, so the original remains
+    // available if a historical action throws partway through restoration.
+    if (controller.piskel !== previous) {
+      controller.setPiskel(previous, { selection: { layerIndex, frameIndex } });
+      $.publish(Events.PISKEL_RESET);
+    }
+    return false;
+  }
+
+  loadState(index: number, fromCommand: boolean = false): boolean {
     try {
-      if (this.isLoadStateAllowed_(index)) {
+      if (fromCommand || this.isLoadStateAllowed_(index)) {
         this.lastLoadState = Date.now();
 
         const snapshotIndex = this.getPreviousSnapshotIndex_(index);
@@ -185,16 +221,21 @@ export class HistoryService {
         const onPiskelLoadedCb = this.onPiskelLoaded_.bind(
           this,
           index,
-          snapshotIndex
+          snapshotIndex,
+          fromCommand
         );
         this.deserializer.deserialize(serializedPiskel, onPiskelLoadedCb);
+        return true;
       }
     } catch (error) {
       console.error("[CRITICAL ERROR] : Unable to load a history state.");
       this.logError_(error);
-      this.stateQueue = [];
-      this.currentIndex = -1;
+      if (!fromCommand) {
+        this.stateQueue = [];
+        this.currentIndex = -1;
+      }
     }
+    return false;
   }
 
   logError_(error: unknown): void {
@@ -215,12 +256,19 @@ export class HistoryService {
     return piskelSnapshot;
   }
 
-  onPiskelLoaded_(index: number, snapshotIndex: number, piskel: Piskel): void {
+  onPiskelLoaded_(
+    index: number,
+    snapshotIndex: number,
+    fromCommand: boolean,
+    piskel: Piskel
+  ): void {
     const originalSize = this.getPiskelSize_();
     const goingBackwards = index < this.currentIndex;
-    piskel.setDescriptor(this.piskelController.getPiskel().getDescriptor());
-    // propagate save path to the new piskel instance
-    piskel.savePath = this.piskelController.getPiskel().savePath;
+    if (!fromCommand) {
+      piskel.setDescriptor(this.piskelController.getPiskel().getDescriptor());
+      // The UI preserves an externally renamed descriptor and save path.
+      piskel.savePath = this.piskelController.getPiskel().savePath;
+    }
     this.piskelController.setPiskel(piskel);
     this.setupState(this.stateQueue[snapshotIndex]);
 

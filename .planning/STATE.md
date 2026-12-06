@@ -232,3 +232,13 @@ verificam persistência e conflito de revisão; não há ativação na UI nem
 endpoint remoto. A confirmação de entrega segue o fluxo de PR/CI do projeto.
 Próximo incremento: 06.03, lote transacional e undo/redo usando o histórico
 existente, sem incluir a gravação da biblioteca no lote.
+
+## Fase 06.03: lotes e histórico implementados na branch
+
+A fachada agrupa edições num rascunho isolado, publica no controlador uma vez
+e reaproveita o histórico nativo. Cancelamento, erro intermediário e mudança
+externa descartam a cópia sem reverter outra edição. A versão confirmada e o
+IndexedDB não participam do rascunho. Paleta de trabalho preservada somente no
+histórico em memória. Próximo: 06.04, fixture consumidora integral e comparação
+com o editor; 06.05, exemplos executáveis e limites. CI obrigatória via PR
+continua pendente e não houve publicação.

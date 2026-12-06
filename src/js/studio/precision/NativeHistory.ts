@@ -18,6 +18,7 @@ export const NativeHistory = {
         hiddenFrames: piskel.hiddenFrames,
         savePath: piskel.savePath,
         voxelPreview: piskel.voxelPreview,
+        commandPalette: piskel.commandPalette,
         proceduralRecipes: piskel.proceduralRecipes,
         layers: layers.map((layer) => ({
           name: layer.getName(),
@@ -59,6 +60,7 @@ export const NativeHistory = {
       savePath: string | null;
       proceduralRecipes?: unknown;
       voxelPreview?: unknown;
+      commandPalette?: string[];
       layers: { name: string; opacity: number; frames: number }[];
     };
     let offset = 4 + length;
@@ -85,6 +87,7 @@ export const NativeHistory = {
     piskel.hiddenFrames = meta.hiddenFrames;
     piskel.savePath = meta.savePath;
     piskel.voxelPreview = readMapping(meta.voxelPreview);
+    piskel.commandPalette = meta.commandPalette;
     piskel.proceduralRecipes = readProceduralRecords(meta.proceduralRecipes);
     callback(piskel);
   }

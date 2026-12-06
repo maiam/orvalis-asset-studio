@@ -50,3 +50,29 @@ não versionado). Lint/TypeScript, spec-check 324/324, build e 211 testes em
 visual não foram usados neste ambiente. Nenhum asset real foi acessado.
 F06-01 a F06-04 ainda não são declarados concluídos: faltam lote e undo/redo da
 fachada, fixture integral e ciclo de verificação da fase na CI exigida.
+
+## Incremento 06.03: lote e histórico nativo
+
+Base: `b41c40a1ec2c156a19e98623efb4f7f6d9c61bea`. O histórico do editor
+continua sendo a única pilha de Desfazer/Refazer. A cópia do lote fica fora
+do controlador até a confirmação; armazenamento local fica fora do lote.
+
+| Cenário | Resultado local |
+|---|---|
+| Lote de camada, pixel RGBA e paleta | PASS: nenhuma alteração visível antes do commit; novo ID só fica público após commit; um passo no histórico. |
+| Desfazer/Refazer pela fachada | PASS: restauração exata dos snapshots nativos, incluindo paleta e posição do cursor. |
+| Cancelamento, falha intermediária e no-op líquido | PASS: pixels, ponteiro e ID de estado preservados. Lote alheio e escritas sem o ID ativo não são aceitos. |
+| Edição externa ou worker tardio | PASS: lote obsoleto é descartado; a edição mais recente e seu histórico permanecem. |
+| Falha simulada ao reproduzir histórico | PASS: documento ativo e posição do cursor preservados; sem limpar a pilha. |
+| Fronteira da biblioteca | PASS: leitura sem ID vê só o estado confirmado e salvar em lote é recusado. |
+
+Linux, Node 24.22.3 e Chromium headless 158.0.8127.0 (runner local fora do
+commit). Lint/TypeScript, spec-check 324/324, 218 testes em 39 arquivos e
+38 integrações no navegador PASS, sem retry. As integrações cobrem atalhos
+de Desfazer/Refazer, biblioteca e gerador. Uma compilação concorrente com o
+servidor de teste esbarrou na mesma pasta de saída; o build isolado foi
+repetido. Sem execução da matriz oficial de CI, verificação visual ou
+alterações em dados reais.
+
+F06-01 a F06-04 ainda não recebem aceite final: faltam a fixture integral
+do 06.04, os exemplos do 06.05 e a verificação da fase na CI da PR.

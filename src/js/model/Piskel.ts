@@ -22,6 +22,8 @@ export class Piskel {
   hiddenFrames: number[];
   proceduralRecipes: ProceduralRecord[];
   voxelPreview?: VoxelMapping;
+  // Internal command working palette; retained by in-memory history only.
+  commandPalette?: string[];
 
   constructor(
     width: number,

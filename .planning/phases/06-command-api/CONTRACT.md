@@ -1,7 +1,7 @@
 # Fase 06.01 — Contrato da API interna de comandos v1
 
-**Status:** contrato v1 documentado e comandos do 06.02 implementados na branch.
-Lotes e histórico pela API ainda não estão disponíveis. Veja [VERIFICATION.md](VERIFICATION.md).
+**Status:** contrato v1 documentado; comandos, lotes e histórico na branch.
+A jornada integral e os exemplos executáveis continuam pendentes. Veja [VERIFICATION.md](VERIFICATION.md).
 A versão do protocolo é independente da versão do produto e do formato `.piskel`.
 
 ## Transporte, versão e resultados
@@ -135,6 +135,24 @@ aplicação se o documento ou perfil mudou enquanto o worker processava.
 
 ## Lotes, concorrência e histórico
 
+- O host deve ter o histórico nativo inicializado no mesmo controlador; a
+  capacidade `history` indica disponibilidade. `beginBatch` recebe
+  `documentId`/ `expectedRevision` atuais. As edições do lote, `commitBatch`
+  e `cancelBatch` recebem o mesmo par de abertura e `batchId`. Respostas de
+  edição do lote têm `provisional:true`. Novos IDs do lote só entram no
+  documento público quando a confirmação tem efeito.
+- Enquanto um lote está aberto, `getDocument`, `validateAsset` e `exportPNG`
+  sem `batchId` veem apenas o estado confirmado; escritas separadas são
+  recusadas. Um ID de lote errado não cancela o lote existente. Um erro
+  em um pedido que referencia o lote ativo encerra aquele lote.
+- `undo` e `redo` recebem o par atual, devolvem a descrição atualizada e
+  uma revisão nova. O consumidor deve usar os IDs retornados. A paleta de
+  trabalho é restaurada junto com o documento no histórico em memória; não
+  é gravada no perfil do projeto nem acrescentada ao formato `.piskel`.
+- Os pedidos são serializados; um cancelamento enfileirado descarta o
+  rascunho depois do comando em curso, sem publicá-lo. Um lote cujo efeito
+  líquido é nulo não cria etapa de histórico.
+
 - `beginBatch` captura revisão e estado; devolve `batchId`. Um único lote
   por documento. Escreve numa cópia de trabalho usando o mesmo domínio das
   ferramentas, sem publicar eventos ou estados intermediários no editor.
@@ -168,7 +186,6 @@ Códigos previstos: `INVALID_REQUEST`, `UNSUPPORTED_VERSION`,
 - `NativePng` para PNG; `Serializer`, `EditorBridge.captureDocument` e
   `LibraryRepository` para documentos e revisões. Não criar um segundo
   motor de edição, composição nem armazenamento.
-- Próximo incremento: **06.03**, lotes e histórico integrado; no
-  06.04, a fixture de 16×16, rejeição sem mutação, rollback, undo/redo e
+- Próximo incremento: **06.04**, a fixture de 16×16, rejeição sem mutação, rollback, undo/redo e
   PNG/salvamento comparados com o editor existente. Os requisitos da fase
   permanecem pendentes até haver essas evidências executáveis.

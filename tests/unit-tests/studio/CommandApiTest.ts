@@ -5,9 +5,12 @@ import { Frame } from "@/model/Frame";
 import { Layer } from "@/model/Layer";
 import { Piskel } from "@/model/Piskel";
 import { Descriptor } from "@/model/piskel/Descriptor";
+import { HistoryService } from "@/service/HistoryService";
+import { ShortcutService } from "@/service/keyboard/ShortcutService";
 import {
   createCommandApi,
-  type CommandOptions
+  type CommandOptions,
+  type CommandResponse
 } from "@/studio/commands/CommandApi";
 import { decodeDocument } from "@/studio/library/EditorBridge";
 import { LibraryRepository } from "@/studio/library/Repository";
@@ -16,7 +19,7 @@ import { generateTexture } from "@/studio/procedural/Engine";
 import { defaultRecipe, rgbaDigest } from "@/studio/procedural/Recipe";
 import type { Generation } from "@/studio/procedural/GenerationService";
 import { NativeHistory } from "@/studio/precision/NativeHistory";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 type DocumentInfo = {
   documentId: string;
@@ -26,15 +29,35 @@ type DocumentInfo = {
   layers: { id: string }[];
   frames: { id: string }[];
 };
-function fixture(replace = true, options: CommandOptions = {}) {
+const cleanup: (() => void)[] = [];
+afterEach(() => {
+  while (cleanup.length) {
+    cleanup.pop()?.();
+  }
+});
+function fixture(
+  replace = true,
+  options: CommandOptions = {},
+  withHistory = false
+) {
   const original = Piskel.fromLayers(
     [Layer.fromFrames("Initial", [new Frame(2, 2)])],
     12,
     new Descriptor("Fixture", "")
   );
   const controller = new PublicPiskelController(new PiskelController(original));
+  const history = withHistory
+    ? new HistoryService(controller, new ShortcutService())
+    : undefined;
+  if (history) {
+    const listener = history.onSaveStateEvent.bind(history);
+    $.subscribe(Events.PISKEL_SAVE_STATE, listener);
+    cleanup.push(() => $.unsubscribe(Events.PISKEL_SAVE_STATE, listener));
+    history.saveState({ type: HistoryService.SNAPSHOT });
+  }
   const api = createCommandApi(controller, {
     ...options,
+    history,
     canReplaceDocument: () => replace
   });
   let seq = 0;
@@ -98,7 +121,7 @@ function fixture(replace = true, options: CommandOptions = {}) {
       replaceDocument: edit(current)
     });
   }
-  return { api, controller, original, send, data, draft };
+  return { api, controller, original, send, data, draft, history };
 }
 function edit(info: DocumentInfo) {
   return { documentId: info.documentId, expectedRevision: info.revision };
@@ -133,7 +156,7 @@ describe("Internal command API", () => {
       ok: false,
       error: { code: "UNSUPPORTED_VERSION" }
     });
-    expect(await send("beginBatch")).toMatchObject({
+    expect(await send("notACommand")).toMatchObject({
       ok: false,
       error: { code: "UNKNOWN_COMMAND" }
     });
@@ -566,5 +589,299 @@ describe("Command integrations", () => {
       await repo.close();
       indexedDB.deleteDatabase(repo.databaseName);
     }
+  });
+});
+
+describe("Atomic batches and command history", () => {
+  async function open(
+    f: { send(command: string, args: object): Promise<CommandResponse> },
+    doc: DocumentInfo
+  ) {
+    const response = await f.send("beginBatch", edit(doc));
+    if (!response.ok || typeof response.result.batchId !== "string") {
+      throw new Error("Expected batch: " + JSON.stringify(response));
+    }
+    return { ...edit(doc), batchId: response.result.batchId };
+  }
+
+  it("commits multiple edits, palette and appended handles as one native undo step", async () => {
+    const f = fixture(true, {}, true);
+    const doc = await f.draft();
+    const start = f.history?.currentIndex;
+    const before = NativeHistory.serialize(f.controller.getPiskel());
+    const batch = await open(f, doc);
+    const layer = await f.send("createLayer", { ...batch, name: "Detalhe" });
+    if (!layer.ok || typeof layer.result.layerId !== "string") {
+      throw new Error("Expected provisional layer");
+    }
+    expect(layer.result).toMatchObject({ provisional: true, revision: 0 });
+    expect(
+      await f.send("setPixel", {
+        ...target(doc),
+        ...batch,
+        layerId: layer.result.layerId,
+        x: 3,
+        y: 2,
+        rgba: [7, 8, 9, 11]
+      })
+    ).toMatchObject({ ok: true, result: { provisional: true, revision: 0 } });
+    expect(
+      await f.send("setPalette", { ...batch, palette: [[7, 8, 9, 11]] })
+    ).toMatchObject({ ok: true, result: { provisional: true, revision: 0 } });
+    expect(await f.data("getDocument")).toEqual(doc);
+    expect(NativeHistory.serialize(f.controller.getPiskel())).toEqual(before);
+    expect(f.history?.currentIndex).toBe(start);
+    expect(await f.send("commitBatch", batch)).toMatchObject({
+      ok: true,
+      result: { changed: true, revision: 1 }
+    });
+    expect(f.history?.currentIndex).toBe((start ?? 0) + 1);
+    expect((await f.data("getDocument")).layers[1].id).toBe(
+      layer.result.layerId
+    );
+    expect(f.controller.getLayerAt(1).getFrameAt(0).getPixel(3, 2)).toBe(
+      0x0b090807
+    );
+    const after = NativeHistory.serialize(f.controller.getPiskel());
+    expect(
+      await f.send("undo", { ...edit(doc), expectedRevision: 1 })
+    ).toMatchObject({
+      ok: true,
+      result: { documentId: doc.documentId, revision: 2, palette: [] }
+    });
+    expect(NativeHistory.serialize(f.controller.getPiskel())).toEqual(before);
+    expect(f.history?.currentIndex).toBe(start);
+    expect(
+      await f.send("redo", { ...edit(doc), expectedRevision: 2 })
+    ).toMatchObject({
+      ok: true,
+      result: { revision: 3, palette: ["#0708090b"] }
+    });
+    expect(NativeHistory.serialize(f.controller.getPiskel())).toEqual(after);
+    expect(f.history?.currentIndex).toBe((start ?? 0) + 1);
+  });
+
+  it("discards cancelled and invalid batches, with no change to pixels or history cursor", async () => {
+    const f = fixture(true, {}, true);
+    const doc = await f.draft(),
+      before = NativeHistory.serialize(f.controller.getPiskel());
+    const start = f.history?.currentIndex,
+      historyId = f.history?.getCurrentStateId();
+    let batch = await open(f, doc);
+    const paint = { ...target(doc), x: 1, y: 1, rgba: [1, 2, 3, 255] };
+    expect(
+      await f.send("setPixel", { ...paint, batchId: "foreign" })
+    ).toMatchObject({ ok: false, error: { code: "BATCH_STATE" } });
+    expect(await f.send("setPixel", paint)).toMatchObject({
+      ok: false,
+      error: { code: "BATCH_STATE" }
+    });
+    expect(await f.send("setPixel", { ...paint, ...batch })).toMatchObject({
+      ok: true
+    });
+    expect(await f.send("cancelBatch", batch)).toMatchObject({
+      ok: true,
+      result: { cancelled: true }
+    });
+    expect(await f.send("commitBatch", batch)).toMatchObject({
+      ok: false,
+      error: { code: "BATCH_STATE" }
+    });
+    batch = await open(f, doc);
+    expect(await f.send("setPixel", { ...paint, ...batch })).toMatchObject({
+      ok: true
+    });
+    expect(
+      await f.send("setPixel", { ...paint, ...batch, x: 16 })
+    ).toMatchObject({ ok: false, error: { code: "OUT_OF_BOUNDS" } });
+    expect(await f.send("commitBatch", batch)).toMatchObject({
+      ok: false,
+      error: { code: "BATCH_STATE" }
+    });
+    expect(NativeHistory.serialize(f.controller.getPiskel())).toEqual(before);
+    expect(f.history?.currentIndex).toBe(start);
+    expect(f.history?.getCurrentStateId()).toBe(historyId);
+  });
+
+  it("allows confirmed reads only, and rejects saving a provisional document", async () => {
+    const f = fixture(true, {}, true);
+    const doc = await f.draft(),
+      batch = await open(f, doc);
+    expect(
+      await f.send("setPixel", {
+        ...target(doc),
+        ...batch,
+        x: 0,
+        y: 0,
+        rgba: [1, 2, 3, 255]
+      })
+    ).toMatchObject({ ok: true });
+    const baseline = await f.send("exportPNG", {
+      ...edit(doc),
+      frameId: doc.frames[0].id
+    });
+    expect(baseline).toMatchObject({ ok: true, result: { revision: 0 } });
+    expect(
+      await f.send("saveAsset", {
+        ...batch,
+        projectId: "draft",
+        destination: { mode: "new", name: "Tile", category: "" }
+      })
+    ).toMatchObject({ ok: false, error: { code: "BATCH_STATE" } });
+    expect(await f.send("commitBatch", batch)).toMatchObject({
+      ok: false,
+      error: { code: "BATCH_STATE" }
+    });
+    expect(f.controller.getCurrentFrame().getPixel(0, 0)).toBe(0);
+  });
+
+  it("does not erase a newer editor action and does not add an undo entry for a net no-op", async () => {
+    const f = fixture(true, {}, true);
+    const doc = await f.draft();
+    let batch = await open(f, doc);
+    const paint = { ...target(doc), x: 0, y: 0, rgba: [9, 0, 0, 255] };
+    expect(await f.send("setPixel", { ...paint, ...batch })).toMatchObject({
+      ok: true
+    });
+    expect(
+      await f.send("setPixel", { ...paint, ...batch, rgba: [0, 0, 0, 0] })
+    ).toMatchObject({ ok: true });
+    const start = f.history?.currentIndex;
+    expect(await f.send("commitBatch", batch)).toMatchObject({
+      ok: true,
+      result: { changed: false, revision: 0 }
+    });
+    expect(f.history?.currentIndex).toBe(start);
+    batch = await open(f, doc);
+    expect(await f.send("setPixel", { ...paint, ...batch })).toMatchObject({
+      ok: true
+    });
+    f.controller.getCurrentFrame().setPixel(2, 4, 0xff112233);
+    $.publish(Events.PISKEL_SAVE_STATE, { type: HistoryService.SNAPSHOT });
+    expect(await f.send("commitBatch", batch)).toMatchObject({
+      ok: false,
+      error: { code: "STALE_DOCUMENT" }
+    });
+    expect(f.controller.getCurrentFrame().getPixel(0, 0)).toBe(0);
+    expect(f.controller.getCurrentFrame().getPixel(2, 4)).toBe(0xff112233);
+    expect(f.history?.currentIndex).toBe((start ?? 0) + 1);
+    expect(await f.send("commitBatch", batch)).toMatchObject({
+      ok: false,
+      error: { code: "BATCH_STATE" }
+    });
+  });
+
+  it("keeps the live document and the history cursor when a historical replay fails", async () => {
+    const f = fixture(true, {}, true);
+    const doc = await f.draft();
+    if (!f.history) {
+      throw new Error("Expected native history");
+    }
+    f.history.saveState({
+      type: HistoryService.REPLAY,
+      scope: {
+        replay(frame) {
+          frame.setPixel(0, 0, 0xffaa0000);
+          throw new Error("synthetic replay failure");
+        }
+      }
+    });
+    expect(
+      await f.send("setPixel", {
+        ...target(doc),
+        x: 1,
+        y: 1,
+        rgba: [4, 5, 6, 255]
+      })
+    ).toMatchObject({ ok: true, result: { revision: 1 } });
+    const shown = f.controller.getPiskel();
+    const cursor = f.history.currentIndex;
+    const count = f.history.stateQueue.length;
+    const error = vi.spyOn(console, "error").mockImplementation(() => {});
+    expect(
+      await f.send("undo", { ...edit(doc), expectedRevision: 1 })
+    ).toMatchObject({ ok: false, error: { code: "HISTORY_UNAVAILABLE" } });
+    expect(error).toHaveBeenCalled();
+    expect(f.controller.getPiskel()).toBe(shown);
+    expect(f.controller.getCurrentFrame().getPixel(0, 0)).toBe(0);
+    expect(f.controller.getCurrentFrame().getPixel(1, 1)).toBe(0xff060504);
+    expect(f.history.currentIndex).toBe(cursor);
+    expect(f.history.stateQueue).toHaveLength(count);
+  });
+
+  it("discards a worker result and the rest of the batch after an external edit", async () => {
+    let start: (() => void) | undefined;
+    const started = new Promise<void>((resolve) => {
+      start = resolve;
+    });
+    let deliver: ((value: Generation) => void) | undefined;
+    const result = new Promise<Generation>((resolve) => {
+      deliver = resolve;
+    });
+    const f = fixture(
+      true,
+      {
+        generation: {
+          generate: () => {
+            start?.();
+            return result;
+          }
+        }
+      },
+      true
+    );
+    const doc = await f.draft(),
+      batch = await open(f, doc);
+    const pinned = f.history?.currentIndex;
+    await f.send("setPixel", {
+      ...target(doc),
+      ...batch,
+      x: 1,
+      y: 1,
+      rgba: [1, 2, 3, 255]
+    });
+    const recipe = defaultRecipe("stone", 16);
+    const run = f.send("generateTexture", {
+      ...target(doc),
+      ...batch,
+      recipe,
+      mode: "replace",
+      x: 0,
+      y: 0
+    });
+    await started;
+    f.controller.getCurrentFrame().setPixel(2, 2, 0xff775533);
+    $.publish(Events.PISKEL_SAVE_STATE, { type: HistoryService.SNAPSHOT });
+    deliver?.({ ...generateTexture(recipe), elapsed: 0 });
+    expect(await run).toMatchObject({
+      ok: false,
+      error: { code: "STALE_DOCUMENT" }
+    });
+    expect(await f.send("commitBatch", batch)).toMatchObject({
+      ok: false,
+      error: { code: "BATCH_STATE" }
+    });
+    expect(f.controller.getCurrentFrame().getPixel(1, 1)).toBe(0);
+    expect(f.controller.getCurrentFrame().getPixel(2, 2)).toBe(0xff775533);
+    expect(f.controller.getPiskel().proceduralRecipes).toEqual([]);
+    expect(f.history?.currentIndex).toBe((pinned ?? 0) + 1);
+  });
+
+  it("does not advertise batch or undo without the editor's native history", async () => {
+    const f = fixture();
+    const doc = await f.draft();
+    const caps = await f.send("capabilities");
+    expect(caps).toMatchObject({ ok: true, result: { history: false } });
+    if (caps.ok) {
+      expect(caps.result.commands).not.toContain("beginBatch");
+    }
+    expect(await f.send("beginBatch", edit(doc))).toMatchObject({
+      ok: false,
+      error: { code: "HISTORY_UNAVAILABLE" }
+    });
+    expect(await f.send("undo", edit(doc))).toMatchObject({
+      ok: false,
+      error: { code: "HISTORY_UNAVAILABLE" }
+    });
   });
 });
