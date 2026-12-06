@@ -342,3 +342,11 @@ no renderizador voxel existente. O exemplo usa um bloco de grama original
 e isolado do documento; cada face pode ser baixada como PNG nativo.
 Ver [UV-PAINT.md](phases/08-characters-animation/UV-PAINT.md).
 Próximo no roteiro: 08.04, spritesheet e manifesto (não iniciados).
+
+## Fase 08.04: ZIP de animações
+
+A pintura UV foi verificada em produção após a PR #20. Os ciclos salvos
+agora podem ser exportados juntos como spritesheet PNG e manifesto JSON v1.
+Ver [ANIMATION-EXPORT.md](phases/08-characters-animation/ANIMATION-EXPORT.md).
+Ainda não há integração com um motor específico. 08.05 fica para validação
+integrada de compatibilidade e edição após rasterização.

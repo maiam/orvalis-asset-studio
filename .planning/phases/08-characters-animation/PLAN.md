@@ -17,7 +17,7 @@ frames/camadas e o preview voxel, preservando a edição pixel a pixel.
 
 08.03. Introduzir mapa UV 2D para o cubo da Fase 05 e atualização de suas faces; preservar coordenadas nativas e nearest neighbor. [Demo isolada de pintura](UV-PAINT.md).
 
-08.04. Implementar exportação de spritesheet e manifesto com ordem, retângulos, durações, pivôs e nomes de ciclos; documentar contrato.
+08.04. Implementar exportação de spritesheet e manifesto com ordem, retângulos, durações, pivôs e nomes de ciclos; documentar contrato. [ZIP e manifesto v1](ANIMATION-EXPORT.md).
 
 08.05. Testar arquivo legado e novo metadado, edição após rasterização, reabertura e undo de operações compostas.
 

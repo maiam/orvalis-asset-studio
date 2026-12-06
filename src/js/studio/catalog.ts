@@ -1,5 +1,13 @@
 // English source messages are stable keys; absent entries fall back to English.
 export const portuguese: Record<string, string> = {
+  "Download animation ZIP": "Baixar ZIP das animações",
+  "Preparing saved cycles for download.":
+    "Preparando o download dos ciclos salvos.",
+  "Animation ZIP ready: spritesheet and JSON manifest.":
+    "ZIP pronto: prancha de quadros e manifesto JSON.",
+  "Could not export. Save a cycle and check the animation size.":
+    "Não foi possível exportar. Salve um ciclo e confira o tamanho da animação.",
+
   "Paint cube faces (demo)": "Pintar faces do cubo (demo)",
   "Paint any face below. Changes stay in this demo until you export a face.":
     "Pinte uma das faces abaixo. Exporte a face em PNG para guardar a pintura.",

@@ -1,6 +1,7 @@
 import { Events } from "@/Events";
 import { app } from "@/app";
 import { applyTranslations, localizeText, t } from "@/studio/I18n";
+import { exportAnimationZip } from "./AnimationExport";
 import { captureCyclePreview } from "./CyclePreview";
 import {
   type AnimationCycle,
@@ -110,6 +111,7 @@ export function mountCycleDemo(): void {
   document.body.append(dialog);
 
   let timer: number | undefined;
+  let exporting = false;
   const fromDocument = () =>
     app.piskelController?.getPiskel()?.animationCycles?.cycles ?? [];
   const tell = (key: string) => {
@@ -158,6 +160,7 @@ export function mountCycleDemo(): void {
         .join(", ") ?? `${(doc?.getCurrentFrameIndex() ?? 0) + 1}:120`;
     play.disabled = !cycle;
     remove.disabled = !cycle;
+    exportButton.disabled = exporting || !cycles.length;
   };
   action("cycle-save", "Save cycle", () => {
     const controller = app.piskelController;
@@ -251,6 +254,32 @@ export function mountCycleDemo(): void {
       load();
       tell("Cycle removed. You can undo this.");
     }
+  });
+  const exportButton = action("cycle-export", "Download animation ZIP", () => {
+    const document = app.piskelController?.getPiskel();
+    if (!document || exporting) {
+      return;
+    }
+    exporting = true;
+    exportButton.disabled = true;
+    tell("Preparing saved cycles for download.");
+    void exportAnimationZip(document)
+      .then((zip) => {
+        const url = URL.createObjectURL(zip);
+        const link = window.document.createElement("a");
+        link.href = url;
+        link.download = "orvalis-animation.zip";
+        link.click();
+        window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+        tell("Animation ZIP ready: spritesheet and JSON manifest.");
+      })
+      .catch(() =>
+        tell("Could not export. Save a cycle and check the animation size.")
+      )
+      .finally(() => {
+        exporting = false;
+        exportButton.disabled = !fromDocument().length;
+      });
   });
   action("cycle-close", "Close", () => dialog.close());
   open.addEventListener("click", () => {
