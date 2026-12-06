@@ -389,3 +389,13 @@ uma tentativa pendente sem alterar a Biblioteca. [ACCESS.md](phases/09-storage-i
 registra os escopos recomendados, a fronteira de credenciais e os limites
 do simulado. Próximo: escolher, com autorização do usuário, um destino de
 teste para 09.05; o fechamento completo depende de evidência real.
+
+## Fase 09.05a: adaptador isolado do piloto do Drive
+
+Após a PR #25, o usuário autorizou preparar o piloto. O adaptador prepara e
+valida o backup local, limita o alvo a uma pasta própria e não compartilhada,
+simula escrita com ID reservado e restaura após conferir bytes e RGBA.
+Ver [DRIVE-PILOT.md](phases/09-storage-integrations/DRIVE-PILOT.md).
+O ensaio por transporte injetado não comprova OAuth ou Drive reais. Próximo:
+autorizar pasta privada de teste e preparar o cliente OAuth Web do Studio
+para a primeira execução com arquivo fictício. GitHub real não iniciado.

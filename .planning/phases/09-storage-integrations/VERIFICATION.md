@@ -52,3 +52,23 @@ A bateria Playwright final (11/11, sem retry) rodou após concluir o build.
 Uma execução intermediária em paralelo com a recompilação não montou o
 canvas em um teste legado; o teste passou na execução final sem mudanças
 no leitor de arquivos legados.
+
+## 09.05a — preparação isolada do piloto Drive, sem conta real
+
+Base: PR #25 (`dccd9ee8f991b7090c4afb2c6cf8257efeedfa75`).
+Linux, Node 24, Chromium local. Lint/TypeScript (oito avisos herdados), build,
+spec-check (324/324) e 273 unitários passaram. Os cinco testes novos usam
+transporte injetado, sem rede de provedor, e validam:
+
+- Preparação offline e restauração do backup sintético em IndexedDB isolado,
+  preservando documento e pixels.
+- Reconciliação pelo mesmo ID após resposta de criação perdida ou 409,
+  sem duplicar arquivo.
+- Rejeição de pasta compartilhada, pai inesperado, bytes modificados,
+  entrada inválida/maior que o limite e execução concorrente.
+- Revogação antes do envio impede qualquer solicitação. Após tentativa de
+  escrita, revogação não é tratada como confirmação nem como reversão.
+
+F09-03 e o fechamento de 09.05 ainda aguardam OAuth e um destino real
+de teste autorizado. Nenhum arquivo foi enviado nem houve acesso à conta.
+O adaptador não está ligado à interface ou à demo publicada.
