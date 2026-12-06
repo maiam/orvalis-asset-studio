@@ -294,3 +294,10 @@ Propostas são limitadas no tempo e não retomam após cancelamento. Lotes de
 precisão confirmados registram somente parâmetros estruturados no documento.
 Ver [RESILIENCE.md](phases/07-ai-workflows/RESILIENCE.md). Próximo: 07.06,
 adaptadores opcionais e ensaio real mediante autorização de uso.
+
+## Fase 07.06: preparação dos adaptadores
+
+A demo revisa PNG estático exportado de Ilustrador ou Ateliê sem upload,
+aplicação ou conta remota. Ver [EXTERNAL-HANDOFF.md](phases/07-ai-workflows/EXTERNAL-HANDOFF.md).
+F07-04 e o fechamento da fase 07 seguem abertos: falta ensaio com provedor
+real autorizado e evidência da integração. Fase 08 não iniciada.

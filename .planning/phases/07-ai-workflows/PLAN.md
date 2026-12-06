@@ -21,7 +21,7 @@ explícita e reversível ao documento.
 
 07.05. [Resiliência e registro local](RESILIENCE.md): cancelamento, limite de tempo, falha simulada e respostas tardias; registro versionado acompanha o lote confirmado.
 
-07.06. Preparar adaptadores para Ilustrador/Ateliê quando disponíveis, sem tornar plugins dependência obrigatória do produto.
+07.06. [Passagem opcional de PNG](EXTERNAL-HANDOFF.md) para Ilustrador/Ateliê, sem dependência do plugin. O ensaio de um provedor real fica pendente de autorização e infraestrutura de teste.
 
 ## Interfaces existentes a reaproveitar
 

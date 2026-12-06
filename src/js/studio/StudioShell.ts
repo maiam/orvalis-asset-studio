@@ -1,3 +1,4 @@
+import { mountPngHandoffDemo } from "./ai/PngHandoffPanel";
 import { mountPrecisionProposalDemo } from "./ai/PrecisionProposalPanel";
 import { mountArtReferenceDemo } from "./ai/ArtReferencePanel";
 import { VoxelPanel } from "./voxel/VoxelPanel";
@@ -15,6 +16,7 @@ export function initStudioShell(): void {
   new ProceduralPanel();
   new VoxelPanel();
   mountArtReferenceDemo();
+  mountPngHandoffDemo();
   mountPrecisionProposalDemo();
   const language = Dom.getElement<HTMLSelectElement>("#studio-language");
   language.value = getLocale();
