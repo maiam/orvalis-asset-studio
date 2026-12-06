@@ -250,3 +250,11 @@ gerar a textura, compor duas camadas e dois quadros, desfazer/refazer, validar,
 exportar PNG e salvar em IndexedDB isolado. Hashes RGBA independentes
 fixam a saída nos dois quadros. Ver [VERIFICATION.md](phases/06-command-api/VERIFICATION.md).
 Próximo: 06.05, documentação com exemplos executáveis e fronteira de transporte.
+
+## Fase 06.05: documentação executável e fechamento
+
+Guia em [USAGE.md](phases/06-command-api/USAGE.md), com primeiro pixel e
+jornada integral executados por testes. A futura fronteira MCP fica descrita,
+sem expor servidor ou integrar transporte. O gate final são os quatro checks
+da PR de fechamento e sua integração em main; não há etapa funcional
+remanescente na Fase 06. Fase 07 não iniciada, sem release ou deploy.

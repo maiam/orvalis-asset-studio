@@ -103,3 +103,17 @@ entrega de verificação.
 Linux, Node 24.22.3 e Chromium headless 158.0.8127.0 local. Lint/TypeScript,
 spec-check 324/324 e 219 testes em 40 arquivos PASS, incluindo a nova jornada.
 A CI oficial de cada entrega permanece obrigatória antes da mesclagem.
+
+## Incremento 06.05: exemplos executáveis e fechamento
+
+[USAGE.md](USAGE.md) documenta a negociação de versão, comandos disponíveis,
+exemplo inicial, fluxo de lote, limites e fronteira para um futuro adaptador.
+`CommandQuickStartTest.ts` executa literalmente o consumidor vinculado no guia;
+confirma a negociação, a rejeição estruturada de versão incompatível,
+a ausência de comandos não habilitados e a cor RGBA esperada. A jornada
+integral vinculada no mesmo guia verifica F06-01 a F06-03. F06-04 tem evidência
+executável dos exemplos e das capacidades.
+
+Verificação local: lint/TypeScript e 220 testes em 41 arquivos passaram.
+O resultado dos quatro checks da PR de fechamento é o registro de aceite
+em main; nenhuma aprovação artística, hospedagem ou release é presumida.
