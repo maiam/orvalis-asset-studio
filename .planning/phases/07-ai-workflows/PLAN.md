@@ -15,7 +15,7 @@ explícita e reversível ao documento.
 
 07.02. [Referência isolada simulada](REFERENCE-DEMO.md) com prévia, descarte e download na resolução original. Conversão ou aplicação não são implícitas; integração real continua pendente.
 
-07.03. Traduzir instruções de precisão em lista de comandos validada da Fase 06, nunca código arbitrário.
+07.03. [Propostas de precisão](PRECISION-DEMO.md): gramática local para pixel/retângulo, lista v1 validada para revisão; nada é executado e não há código arbitrário.
 
 07.04. Apresentar antes/depois e diagnóstico de dimensões, paleta e alpha; permitir aceitar, rejeitar ou aplicar parte da proposta com transação coerente.
 

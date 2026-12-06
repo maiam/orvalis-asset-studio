@@ -1,5 +1,24 @@
 // English source messages are stable keys; absent entries fall back to English.
 export const portuguese: Record<string, string> = {
+  "Precision proposals (demo)": "Propostas de precisão (demo)",
+  "Local simulation. One command per line. No changes are applied.":
+    "Simulação local. Um comando por linha. Nenhuma alteração é aplicada.",
+  "Describe the change": "Descreva a alteração",
+  "Review commands": "Revisar comandos",
+  "Discard proposal": "Descartar proposta",
+  "The document is unavailable.": "O documento não está disponível.",
+  "Pixel ({x}, {y}): {color}": "Pixel ({x}, {y}): {color}",
+  "Rectangle ({x}, {y}), {width} × {height}: {color}":
+    "Retângulo ({x}, {y}), {width} × {height}: {color}",
+  "Proposal ready. Your drawing is unchanged.":
+    "Proposta pronta. Seu desenho não foi alterado.",
+  "Use the example format and coordinates inside the canvas.":
+    "Use o formato do exemplo e coordenadas dentro da tela.",
+  "The drawing or its settings changed. Generate a new proposal.":
+    "O desenho ou as configurações mudaram. Gere outra proposta.",
+  "The proposal conflicts with the project profile.":
+    "A proposta não respeita o perfil do projeto.",
+
   "Art reference (demo)": "Referência artística (demo)",
   "Local stone simulation. No AI service or drawing changes.":
     "Simulação local de pedra. Sem serviço de IA e sem alterar seu desenho.",
