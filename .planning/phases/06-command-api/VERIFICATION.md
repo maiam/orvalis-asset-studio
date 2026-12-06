@@ -76,3 +76,30 @@ alterações em dados reais.
 
 F06-01 a F06-04 ainda não recebem aceite final: faltam a fixture integral
 do 06.04, os exemplos do 06.05 e a verificação da fase na CI da PR.
+
+## Incremento 06.04: verificação integral do consumidor da API
+
+Base técnica: `24afc7fdb81b14ae3d792ee6ebec30f75a1c0c51`.
+`tests/unit-tests/studio/CommandJourneyTest.ts` instancia controlador, histórico e
+IndexedDB reais de teste. A sequência autônoma `fixtures/commandJourney.ts`
+conhece apenas a fachada interna. A fixture `command-tile-v1.json` usa hashes
+de bytes RGBA calculados a partir de cores e coordenadas fixas, independentes
+da implementação do gerador e do exportador.
+
+- F06-01: cria rascunho de 16×16, duas camadas e dois quadros, gera com worker,
+  pinta, valida, decodifica o PNG e reabre rascunho salvo com ambos os hashes exatos.
+- F06-02: ID inexistente aborta o lote; cancelamento explícito também descarta
+  edições; tentativa de confirmar um lote descartado retorna erro. Coordenadas
+  fora dos limites e argumentos inválidos também são cobertos por CommandApiTest.
+- F06-03: não há snapshot de lote parcial; um commit, um passo de histórico;
+  undo/redo reproduzem o PNG exato. Os controles normais de camada e quadro
+  continuam modificando o editor, sem alterar a revisão já salva.
+- F06-04 parcial: capacidades e incompatibilidade de versão exercitadas;
+  exemplos de uso documentados serão entregues no incremento 06.05.
+
+Sem endpoint, dependência, alteração de runtime ou acesso a dados reais nesta
+entrega de verificação.
+
+Linux, Node 24.22.3 e Chromium headless 158.0.8127.0 local. Lint/TypeScript,
+spec-check 324/324 e 219 testes em 40 arquivos PASS, incluindo a nova jornada.
+A CI oficial de cada entrega permanece obrigatória antes da mesclagem.
