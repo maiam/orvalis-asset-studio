@@ -350,3 +350,11 @@ agora podem ser exportados juntos como spritesheet PNG e manifesto JSON v1.
 Ver [ANIMATION-EXPORT.md](phases/08-characters-animation/ANIMATION-EXPORT.md).
 Ainda não há integração com um motor específico. 08.05 fica para validação
 integrada de compatibilidade e edição após rasterização.
+
+## Fase 08.05: validação integrada
+
+[VERIFICATION.md](phases/08-characters-animation/VERIFICATION.md) registra
+a compatibilidade de arquivos legados, a edição pós-rasterização, o
+histórico e a ida/volta pela Biblioteca e exportação. A PR de fechamento
+contém evidência e testes; não altera o editor entregue pelas PRs anteriores.
+A Fase 09 (armazenamento e integrações) não foi iniciada nem autorizada.
