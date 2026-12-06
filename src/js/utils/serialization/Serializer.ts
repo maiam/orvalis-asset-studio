@@ -41,6 +41,9 @@ export const Serializer = {
         layers: serializedLayers,
         hiddenFrames: piskel.hiddenFrames,
         ...(piskel.voxelPreview ? { voxelPreview: piskel.voxelPreview } : {}),
+        ...(piskel.articulationRig
+          ? { articulationRig: piskel.articulationRig }
+          : {}),
         ...(piskel.animationCycles
           ? { animationCycles: piskel.animationCycles }
           : {}),

@@ -319,3 +319,11 @@ A opção `?animation=demo` edita e reproduz ciclos e salva seus dados no
 pelo remapeamento e o histórico permite desfazer. Ver
 [CYCLE-EDITOR.md](phases/08-characters-animation/CYCLE-EDITOR.md).
 Próximo: 08.02, montagem de partes 2D e hierarquia. UV e manifesto pendentes.
+
+## Fase 08.02: primeiro recorte de articulação 2D
+
+O modo `?rig=demo` monta até oito partes, com pivôs inteiros, giro em
+passos de 90°, hierarquia acíclica e duas poses rasterizáveis na timeline.
+Preservam-se o desenho original, a pose no documento e o histórico.
+Ver [RIG-POSES.md](phases/08-characters-animation/RIG-POSES.md).
+Próximo: verificar CI e publicação deste recorte. UV e manifesto não iniciados.

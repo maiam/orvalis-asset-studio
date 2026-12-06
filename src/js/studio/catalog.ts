@@ -1,5 +1,45 @@
 // English source messages are stable keys; absent entries fall back to English.
 export const portuguese: Record<string, string> = {
+  "Use the captured canvas size and a smaller timeline to add the two frames.":
+    "Use o tamanho da tela capturada e uma timeline menor para adicionar os quadros.",
+  "Two frames added without changing the originals.":
+    "Dois quadros adicionados sem mudar os originais.",
+  "Rasterized rig": "Articulação rasterizada",
+  "Add rest and pose to timeline": "Adicionar repouso e pose à timeline",
+  "Play rest and pose": "Alternar repouso e pose",
+  "Pose saved in the document.": "Pose salva no documento.",
+  "Save pose": "Salvar pose",
+  "Use 2–8 visible layers in a canvas up to 128 × 128.":
+    "Use de 2 a 8 camadas visíveis em uma tela de até 128 × 128.",
+  "Layers captured as independent parts.":
+    "Camadas capturadas como partes independentes.",
+  "Capture frame layers": "Capturar camadas do quadro",
+  "The example needs a canvas from 12 × 12 to 128 × 128.":
+    "O exemplo precisa de uma tela de 12 × 12 a 128 × 128.",
+  "Example loaded. Choose a rotation for the arm.":
+    "Exemplo montado. Escolha um giro para o braço.",
+  Hand: "Mão",
+  Arm: "Braço",
+  Torso: "Tronco",
+  "Load articulation example": "Montar exemplo",
+  "Use whole pixels and choose a parent outside the part's descendants.":
+    "Use pixels inteiros e escolha uma parte pai que não seja descendente.",
+  "Pose preview updated. Save to keep it.":
+    "Prévia atualizada. Salve para manter a pose.",
+  "No parent": "Sem parte pai",
+  "In Rest pose, click the preview to set the selected part's pivot.":
+    "Em repouso, clique na prévia para marcar o pivô da parte selecionada.",
+  "Edited pose": "Pose editada",
+  "Rest pose": "Em repouso",
+  "Rig preview": "Prévia da articulação",
+  "Offset Y": "Deslocamento Y",
+  "Offset X": "Deslocamento X",
+  Rotation: "Giro",
+  "Parent part": "Parte pai",
+  "Rig part": "Parte do personagem",
+  "Start with the example or capture the visible layers of the current frame.":
+    "Comece pelo exemplo ou capture as camadas visíveis do quadro atual.",
+  "2D articulation (demo)": "Articulação 2D (demo)",
   "Tiny Town collection (demo)": "Coleção Tiny Town (demo)",
   "Collection category": "Categoria da coleção",
   "All categories": "Todas as categorias",

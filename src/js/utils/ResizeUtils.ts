@@ -38,6 +38,7 @@ export const ResizeUtils = {
     // propagate savepath to new Piskel
     resizedPiskel.savePath = piskel.savePath;
     resizedPiskel.hiddenFrames = [...piskel.hiddenFrames];
+    resizedPiskel.articulationRig = structuredClone(piskel.articulationRig);
     resizedPiskel.voxelPreview = structuredClone(piskel.voxelPreview);
     resizedPiskel.precisionAudit = structuredClone(piskel.precisionAudit);
     resizedPiskel.proceduralRecipes = structuredClone(piskel.proceduralRecipes);
