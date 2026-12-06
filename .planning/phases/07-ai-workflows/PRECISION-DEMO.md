@@ -22,8 +22,7 @@ visível, o perfil ativo manda; o acesso da UI não concede permissões extras.
 O Studio adiciona IDs e revisão lidos pela API v1 e recusa uma resposta se
 o documento, o alvo ou o perfil mudou durante a preparação.
 
-A UI exibe a lista com posição e cor, não executa o lote. Na integração
-seguinte, a aceitação deverá revalidar a seleção, a revisão e o perfil e
-usar um lote v1 reversível; o formato de proposta não concede autorização
-para editá-lo. Não há serviço remoto, envio de desenho ou persistência
+A geração exibe a lista com posição e cor, sem executar mudanças. O fluxo
+de [revisão e aplicação explícita](PRECISION-REVIEW.md) é descrito separadamente;
+o formato de proposta não concede autorização para editor, armazenamento ou rede. Não há serviço remoto, envio de desenho ou persistência
 automática.

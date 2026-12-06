@@ -59,3 +59,18 @@ Base técnica: `95515e7bda77f1c60fb4bc7a5a432efa342ed801` (conteúdo da 07.02).
 - Lint/TypeScript, build, 324 claims e diff check passaram. A CI de Linux/macOS
   continua obrigatória na PR. Sem rede de IA, execução automática ou deploy
   manual; aceitação e comparação do efeito ficam para 07.04.
+
+## 07.04 — Prévia nativa, seleção e aplicação em lote
+
+Base técnica: `482c9c60b709cbca1b92d24173cb07861c47d668` (conteúdo da 07.03).
+- 231 testes unitários (44 arquivos), incluindo prévia por PNG do lote,
+  descarte sem alterar histórico, aplicação parcial, rejeição de propostas
+  não emitidas pelo fluxo, reuso bloqueado e recusa após edição externa.
+- Quatro testes Playwright passaram no Chromium contra build estático.
+  A jornada nova confere antes/depois sem tocar no original, invalida a
+  prévia ao trocar a seleção, aplica só o retângulo e verifica desfazer e
+  refazer com uma ação cada. A referência artística continua passando:
+  seu teste admite apenas o cursor GET local já esperado após fechar a janela.
+- Lint/TypeScript, build, 324 claims e diff check: PASS. CI oficial pendente.
+- Diagnóstico é do documento proposto, não do modelo. O fluxo só é visível
+  na demo opt-in e não oferece escrita em arquivo nem provedor remoto.

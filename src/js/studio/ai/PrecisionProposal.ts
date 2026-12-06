@@ -45,7 +45,9 @@ export type PrecisionDraft = Readonly<{
 }>;
 
 export class PrecisionProposalError extends Error {
-  constructor(readonly code: "invalid" | "stale" | "unavailable" | "policy") {
+  constructor(
+    readonly code: "invalid" | "stale" | "unavailable" | "policy" | "limit"
+  ) {
     super(code);
   }
 }
@@ -101,16 +103,18 @@ function surface(list: unknown, index: number): string {
   return id(record(list[integer(index, 0, list.length - 1)]).id);
 }
 
-type Target = Readonly<{
+export type PrecisionTarget = Readonly<{
   guard: DocumentGuard;
   width: number;
   height: number;
   policy: PrecisionPolicy;
+  layerCount: number;
+  frameCount: number;
 }>;
-async function capture(
+export async function capturePrecisionTarget(
   api: InternalCommandApi,
   readPolicy: () => PrecisionPolicy
-): Promise<Target> {
+): Promise<PrecisionTarget> {
   const result = await api.execute({
     version: 1,
     requestId: "precision-document",
@@ -123,6 +127,8 @@ async function capture(
   const document = result.result;
   const policy = readPolicy();
   return {
+    layerCount: Array.isArray(document.layers) ? document.layers.length : 0,
+    frameCount: Array.isArray(document.frames) ? document.frames.length : 0,
     width: integer(document.width, 1, 4096),
     height: integer(document.height, 1, 4096),
     guard: {
@@ -141,7 +147,7 @@ async function capture(
   };
 }
 
-function readColor(value: unknown, target: Target): RGBA {
+function readColor(value: unknown, target: PrecisionTarget): RGBA {
   if (!Array.isArray(value) || value.length !== 4) {
     throw new PrecisionProposalError("invalid");
   }
@@ -171,7 +177,7 @@ function readColor(value: unknown, target: Target): RGBA {
 
 function compile(
   input: unknown,
-  target: Target,
+  target: PrecisionTarget,
   requestId: string
 ): PrecisionCommand[] {
   const result = record(input);
@@ -286,6 +292,12 @@ export const demoPrecisionProvider: ProposalProvider = {
   }
 };
 
+const issued = new WeakMap<PrecisionDraft, string>();
+
+export function precisionOrigin(draft: PrecisionDraft): string | undefined {
+  return issued.get(draft);
+}
+
 // The only request this flow can execute against CommandApi is getDocument.
 // Returned write envelopes are data for future explicit review, never sent here.
 export async function preparePrecisionProposal(
@@ -306,7 +318,7 @@ export async function preparePrecisionProposal(
     throw new PrecisionProposalError("unavailable");
   }
   signal.throwIfAborted();
-  const start = await capture(api, readPolicy);
+  const start = await capturePrecisionTarget(api, readPolicy);
   signal.throwIfAborted();
   const requestId = crypto.randomUUID();
   const raw = await provider.propose(
@@ -326,15 +338,26 @@ export async function preparePrecisionProposal(
     signal
   );
   signal.throwIfAborted();
-  const end = await capture(api, readPolicy);
+  const end = await capturePrecisionTarget(api, readPolicy);
   signal.throwIfAborted();
   if (JSON.stringify(start) !== JSON.stringify(end)) {
     throw new PrecisionProposalError("stale");
   }
-  return {
+  const commands = compile(raw, start, requestId);
+  for (const command of commands) {
+    Object.freeze(command.args.rgba);
+    if (command.command === "fillRectangle") {
+      Object.freeze(command.args.rect);
+    }
+    Object.freeze(command.args);
+    Object.freeze(command);
+  }
+  const draft = Object.freeze({
     instruction,
     providerId: provider.capabilities.providerId,
     policyFingerprint: JSON.stringify(start.policy),
-    commands: compile(raw, start, requestId)
-  };
+    commands: Object.freeze(commands)
+  });
+  issued.set(draft, JSON.stringify(start));
+  return draft;
 }

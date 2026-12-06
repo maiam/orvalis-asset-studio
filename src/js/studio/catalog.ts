@@ -1,5 +1,23 @@
 // English source messages are stable keys; absent entries fall back to English.
 export const portuguese: Record<string, string> = {
+  Before: "Antes",
+  After: "Depois",
+  "Preview selection": "Prévia da seleção",
+  "Apply selected commands": "Aplicar comandos selecionados",
+  "Local simulation. One command per line. Apply only after reviewing.":
+    "Simulação local. Um comando por linha. Aplique só depois de revisar.",
+  "Preview the selection before applying.":
+    "Confira a prévia da seleção antes de aplicar.",
+  "Selection preview ready. Your drawing is unchanged.":
+    "Prévia pronta. Seu desenho não foi alterado.",
+  "Selection applied. You can undo it in one step.":
+    "Seleção aplicada. Você pode desfazer em um passo.",
+  "No pixels changed.": "Nenhum pixel foi alterado.",
+  "This document is too large for a comparison preview.":
+    "O documento é grande demais para a prévia comparativa.",
+  "{width} × {height} · Dimensions: {dimensions} · Palette: {palette} · Alpha: {alpha} · Other findings: {unchecked}":
+    "{width} × {height} · Dimensões: {dimensions} · Paleta: {palette} · Transparência: {alpha} · Outros avisos: {unchecked}",
+
   "Precision proposals (demo)": "Propostas de precisão (demo)",
   "Local simulation. One command per line. No changes are applied.":
     "Simulação local. Um comando por linha. Nenhuma alteração é aplicada.",
