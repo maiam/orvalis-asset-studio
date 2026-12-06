@@ -212,3 +212,13 @@ A fachada e os comandos ainda não foram implementados. F06-01 a F06-04 aguardam
 verificação executável. Sem mudança de runtime, endpoint, dependência ou release.
 Próxima ação: 06.02, implementar a fachada e os primeiros comandos usando o
 controlador, o histórico e os serviços reais do Studio.
+
+## Fase 06.02 em andamento: primeira fatia da API interna
+
+A fachada v1 foi iniciada no módulo `src/js/studio/commands/CommandApi.ts`.
+Descoberta, rascunho 16×16, operações RGBA, camada e quadro funcionam via
+controlador real, sem cliques. Um comando inválido ou obsoleto não altera o
+desenho. Validação local em [VERIFICATION.md](phases/06-command-api/VERIFICATION.md).
+Não há endpoint, botão novo, publicação ou dependência adicional.
+Próximo passo ainda no 06.02: perfil/paleta, validação, geração, exportação PNG e
+persistência no repositório existente; lotes e undo/redo da API ficam no 06.03.

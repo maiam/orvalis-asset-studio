@@ -1,0 +1,277 @@
+import { Events } from "@/Events";
+import { PiskelController } from "@/controller/piskel/PiskelController";
+import { PublicPiskelController } from "@/controller/piskel/PublicPiskelController";
+import { Frame } from "@/model/Frame";
+import { Layer } from "@/model/Layer";
+import { Piskel } from "@/model/Piskel";
+import { Descriptor } from "@/model/piskel/Descriptor";
+import { createCommandApi } from "@/studio/commands/CommandApi";
+import { NativeHistory } from "@/studio/precision/NativeHistory";
+import { describe, expect, it, vi } from "vitest";
+
+type DocumentInfo = {
+  documentId: string;
+  revision: number;
+  width: number;
+  height: number;
+  layers: { id: string }[];
+  frames: { id: string }[];
+};
+function fixture(replace = true) {
+  const original = Piskel.fromLayers(
+    [Layer.fromFrames("Initial", [new Frame(2, 2)])],
+    12,
+    new Descriptor("Fixture", "")
+  );
+  const controller = new PublicPiskelController(new PiskelController(original));
+  const api = createCommandApi(controller, {
+    canReplaceDocument: () => replace
+  });
+  let seq = 0;
+  function send(command: string, args: object = {}, version = 1) {
+    return api.execute({
+      version,
+      requestId: "request-" + ++seq,
+      command,
+      args
+    });
+  }
+  async function data(
+    command: string,
+    args: object = {}
+  ): Promise<DocumentInfo> {
+    const response = await send(command, args);
+    if (!response.ok) {
+      throw new Error(response.error.code);
+    }
+    const { documentId, revision, width, height, layers, frames } =
+      response.result;
+    function ids(items: unknown): { id: string }[] {
+      if (!Array.isArray(items)) {
+        throw new Error("Expected document handles");
+      }
+      return items.map((item: unknown) => {
+        if (
+          typeof item !== "object" ||
+          item === null ||
+          !("id" in item) ||
+          typeof item.id !== "string"
+        ) {
+          throw new Error("Expected an opaque ID");
+        }
+        return { id: item.id };
+      });
+    }
+    if (
+      typeof documentId !== "string" ||
+      typeof revision !== "number" ||
+      typeof width !== "number" ||
+      typeof height !== "number"
+    ) {
+      throw new Error("Expected document descriptor");
+    }
+    return {
+      documentId,
+      revision,
+      width,
+      height,
+      layers: ids(layers),
+      frames: ids(frames)
+    };
+  }
+  async function draft(): Promise<DocumentInfo> {
+    const current = await data("getDocument");
+    return data("createAsset", {
+      name: "Tile",
+      width: 16,
+      height: 16,
+      replaceDocument: edit(current)
+    });
+  }
+  return { api, controller, original, send, data, draft };
+}
+function edit(info: DocumentInfo) {
+  return { documentId: info.documentId, expectedRevision: info.revision };
+}
+function target(info: DocumentInfo, layer = 0, frame = 0) {
+  return {
+    ...edit(info),
+    layerId: info.layers[layer].id,
+    frameId: info.frames[frame].id
+  };
+}
+
+describe("Internal command API", () => {
+  it("negotiates versions and advertises only the available commands", async () => {
+    const { api, send, controller } = fixture();
+    expect(createCommandApi(controller)).toBe(api);
+    expect(await send("capabilities", {}, 2)).toMatchObject({
+      version: 1,
+      ok: true,
+      result: {
+        versions: [1],
+        commands: expect.arrayContaining([
+          "createAsset",
+          "setPixel",
+          "fillRectangle"
+        ]),
+        library: false,
+        worker: false
+      }
+    });
+    expect(await send("getDocument", {}, 2)).toMatchObject({
+      ok: false,
+      error: { code: "UNSUPPORTED_VERSION" }
+    });
+    expect(await send("beginBatch")).toMatchObject({
+      ok: false,
+      error: { code: "UNKNOWN_COMMAND" }
+    });
+    expect(await api.execute({ command: "getDocument" })).toMatchObject({
+      ok: false,
+      requestId: null,
+      error: { code: "INVALID_REQUEST" }
+    });
+  });
+
+  it("cannot replace the active document without explicit matching state and host approval", async () => {
+    const { original, controller, send, data } = fixture(false);
+    const info = await data("getDocument");
+    const args = { name: "Tile", width: 16, height: 16 };
+    expect(await send("createAsset", args)).toMatchObject({
+      ok: false,
+      error: { code: "STALE_DOCUMENT" }
+    });
+    expect(
+      await send("createAsset", { ...args, replaceDocument: edit(info) })
+    ).toMatchObject({ ok: false, error: { code: "UNAVAILABLE" } });
+    expect(await send("createAsset", { ...args, width: 4097 })).toMatchObject({
+      ok: false,
+      error: { code: "LIMIT_EXCEEDED" }
+    });
+    expect(controller.getPiskel()).toBe(original);
+  });
+
+  it("creates a 16×16 draft and publishes exact RGBA, without a history event for no-op", async () => {
+    const { controller, draft, send } = fixture();
+    const info = await draft();
+    expect(info).toMatchObject({ width: 16, height: 16, revision: 0 });
+    expect(info.layers).toHaveLength(1);
+    expect(info.frames).toHaveLength(1);
+    const publish = vi.spyOn($, "publish");
+    const args = { ...target(info), x: 3, y: 5, rgba: [255, 80, 0, 128] };
+    expect(await send("setPixel", args)).toMatchObject({
+      ok: true,
+      result: { changed: true, revision: 1 }
+    });
+    expect(controller.getCurrentFrame().getPixel(3, 5)).toBe(0x800050ff);
+    expect(controller.getCurrentFrame().getPixel(4, 5)).toBe(0);
+    expect(
+      await send("setPixel", { ...args, expectedRevision: 1 })
+    ).toMatchObject({ ok: true, result: { changed: false, revision: 1 } });
+    expect(
+      publish.mock.calls.filter(([event]) => event === Events.PISKEL_SAVE_STATE)
+    ).toHaveLength(1);
+  });
+
+  it("preserves stable IDs through appends and keeps frames synchronized across layers", async () => {
+    const { controller, draft, send, data } = fixture();
+    const initial = await draft();
+    expect(await send("createFrame", edit(initial))).toMatchObject({
+      ok: true,
+      result: { revision: 1 }
+    });
+    const oneLayer = await data("getDocument");
+    expect(
+      await send("createLayer", { ...edit(oneLayer), name: "Detail" })
+    ).toMatchObject({ ok: true, result: { revision: 2 } });
+    const current = await data("getDocument");
+    expect(current.layers[0]).toEqual(initial.layers[0]);
+    expect(current.frames[0]).toEqual(initial.frames[0]);
+    expect(current.frames[1]).toEqual(oneLayer.frames[1]);
+    expect(
+      controller.getLayers().map((layer) => layer.getFrames().length)
+    ).toEqual([2, 2]);
+    const rect = { x: 14, y: 14, width: 2, height: 2 };
+    expect(
+      await send("fillRectangle", {
+        ...target(current, 1, 1),
+        rect,
+        rgba: [1, 2, 3, 128]
+      })
+    ).toMatchObject({ ok: true, result: { revision: 3 } });
+    expect(
+      await send("replaceColor", {
+        ...target(current, 1, 1),
+        expectedRevision: 3,
+        from: [1, 2, 3, 128],
+        to: [4, 5, 6, 128]
+      })
+    ).toMatchObject({ ok: true, result: { revision: 4 } });
+    expect(
+      await send("setAlpha", {
+        ...target(current, 1, 1),
+        expectedRevision: 4,
+        rect,
+        alpha: 0
+      })
+    ).toMatchObject({ ok: true, result: { revision: 5 } });
+    const updated = controller.getLayerAt(1).getFrameAt(1);
+    expect(updated.getPixel(15, 15)).toBe(0x00060504);
+    expect(updated.getPixel(13, 15)).toBe(0);
+    expect(controller.getLayerAt(0).getFrameAt(1).getPixel(15, 15)).toBe(0);
+  });
+
+  it("rejects invalid, stale or foreign edits without changing bytes or sending history events", async () => {
+    const { controller, draft, send, data } = fixture();
+    const info = await draft();
+    const publish = vi.spyOn($, "publish");
+    const before = NativeHistory.serialize(controller.getPiskel());
+    const args = { ...target(info), x: 0, y: 0, rgba: [1, 2, 3, 4] };
+    expect(await send("setPixel", { ...args, x: -1 })).toMatchObject({
+      ok: false,
+      error: { code: "OUT_OF_BOUNDS" }
+    });
+    expect(
+      await send("setPixel", { ...args, rgba: [1, 2, 3, 256] })
+    ).toMatchObject({ ok: false, error: { code: "INVALID_ARGUMENT" } });
+    expect(await send("setPixel", { ...args, bonus: true })).toMatchObject({
+      ok: false,
+      error: { code: "INVALID_ARGUMENT" }
+    });
+    expect(await send("setPixel", { ...args, frameId: "wrong" })).toMatchObject(
+      { ok: false, error: { code: "NOT_FOUND" } }
+    );
+    expect(
+      await send("fillRectangle", {
+        ...target(info),
+        rect: { x: 14, y: 14, width: 3, height: 2 },
+        rgba: [1, 2, 3, 255]
+      })
+    ).toMatchObject({ ok: false, error: { code: "OUT_OF_BOUNDS" } });
+    expect(NativeHistory.serialize(controller.getPiskel())).toEqual(before);
+    expect(
+      publish.mock.calls.filter(([event]) => event === Events.PISKEL_SAVE_STATE)
+    ).toHaveLength(0);
+
+    // A real tool edit modifies the Frame outside the API.
+    controller.getCurrentFrame().setPixel(6, 7, 0xff0000ff);
+    expect(await send("setPixel", args)).toMatchObject({
+      ok: false,
+      error: { code: "STALE_DOCUMENT" }
+    });
+    expect(controller.getCurrentFrame().getPixel(6, 7)).toBe(0xff0000ff);
+    const current = await data("getDocument");
+    const request = { ...target(current), x: 0, y: 0, rgba: [1, 2, 3, 4] };
+    const [first, stale] = await Promise.all([
+      send("setPixel", request),
+      send("setPixel", { ...request, x: 1 })
+    ]);
+    expect(first.ok).toBe(true);
+    expect(stale).toMatchObject({
+      ok: false,
+      error: { code: "STALE_DOCUMENT" }
+    });
+    expect(controller.getCurrentFrame().getPixel(1, 0)).toBe(0);
+  });
+});

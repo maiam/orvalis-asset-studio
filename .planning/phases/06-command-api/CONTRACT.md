@@ -1,7 +1,7 @@
 # Fase 06.01 — Contrato da API interna de comandos v1
 
-**Status:** especificação. A fachada, os comandos e o adaptador não existem
-como API executável nesta entrega. A versão do protocolo é independente da
+**Status:** especificação da v1 completa. A fachada implementa apenas a primeira
+fatia do 06.02; veja [VERIFICATION.md](VERIFICATION.md). Não há adaptador externo. A versão do protocolo é independente da
 versão do produto e do formato `.piskel`.
 
 ## Transporte, versão e resultados
