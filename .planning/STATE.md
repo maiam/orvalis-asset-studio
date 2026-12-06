@@ -327,3 +327,10 @@ passos de 90°, hierarquia acíclica e duas poses rasterizáveis na timeline.
 Preservam-se o desenho original, a pose no documento e o histórico.
 Ver [RIG-POSES.md](phases/08-characters-animation/RIG-POSES.md).
 Próximo: verificar CI e publicação deste recorte. UV e manifesto não iniciados.
+
+## Fase 08.02: exemplo visual para experimentar a articulação
+
+Boneco original com ombro marcado, braço e luva distintos, comparação lado a
+lado e atalho para testar a herança da pose sem montar camadas. Ver
+[RIG-POSES.md](phases/08-characters-animation/RIG-POSES.md).
+UV e manifesto não iniciados.

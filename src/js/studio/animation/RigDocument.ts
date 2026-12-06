@@ -51,29 +51,35 @@ export function rigFromLayers(document: Piskel, index: number): Rig {
   return { version: 1, width, height, parts };
 }
 
-export function demoRig(width: number, height: number, names: string[]): Rig {
+export function demoRig(
+  width: number,
+  height: number,
+  names: readonly [string, string, string, string]
+): Rig {
+  // The original 32×32 character remains pixel-perfect in a larger canvas.
+  // A small or unsupported editor canvas can still preview the standalone demo.
   if (
-    width < 12 ||
-    height < 12 ||
+    width < 32 ||
+    height < 32 ||
     width > MAX_RIG_SIDE ||
     height > MAX_RIG_SIDE
   ) {
-    throw new Error("Unsupported demo size");
+    width = height = 32;
   }
-  // A deliberately simple geometric fixture, not official game artwork.
-  const cx = Math.floor(width / 2) - 1,
-    cy = Math.floor(height / 2) - 2;
-  const rect = (
-    x: number,
-    y: number,
-    w: number,
-    h: number,
-    color: number[]
-  ) => {
+  const x = Math.floor((width - 32) / 2);
+  const y = Math.floor((height - 32) / 2);
+  type Swatch = readonly [r: number, g: number, b: number];
+  type Shape = [left: number, top: number, w: number, h: number, ink: Swatch];
+  const outline = [35, 38, 54] as const;
+  const blue = [48, 121, 215] as const;
+  const yellow = [255, 206, 78] as const;
+  const draw = (...shapes: Shape[]) => {
     const buf = new Uint8Array(width * height * 4);
-    for (let row = y; row < y + h; row++) {
-      for (let col = x; col < x + w; col++) {
-        buf.set(color, (row * width + col) * 4);
+    for (const [left, top, w, h, ink] of shapes) {
+      for (let row = top; row < top + h; row++) {
+        for (let col = left; col < left + w; col++) {
+          buf.set([...ink, 255], ((y + row) * width + x + col) * 4);
+        }
       }
     }
     return encodeRigPixels(buf);
@@ -89,8 +95,8 @@ export function demoRig(width: number, height: number, names: string[]): Rig {
     id,
     name: names[index],
     parent,
-    pivotX,
-    pivotY,
+    pivotX: x + pivotX,
+    pivotY: y + pivotY,
     rgba,
     offsetX: 0,
     offsetY: 0,
@@ -106,25 +112,67 @@ export function demoRig(width: number, height: number, names: string[]): Rig {
         "body",
         0,
         null,
-        cx,
-        cy,
-        rect(cx - 2, cy, 4, 6, [82, 160, 116, 255])
+        15,
+        16,
+        draw(
+          [10, 12, 11, 12, outline],
+          [9, 14, 3, 8, outline],
+          [11, 13, 9, 10, [67, 145, 117]],
+          [11, 21, 9, 2, [212, 145, 84]],
+          [14, 21, 2, 2, [255, 223, 149]],
+          [11, 23, 4, 5, outline],
+          [16, 23, 4, 5, outline],
+          [12, 24, 2, 3, [92, 102, 135]],
+          [17, 24, 2, 3, [92, 102, 135]],
+          [10, 27, 5, 2, outline],
+          [16, 27, 5, 2, outline]
+        )
       ),
       part(
         "arm",
         1,
         "body",
-        cx + 2,
-        cy,
-        rect(cx + 2, cy, 2, 4, [232, 129, 76, 255])
+        20,
+        13,
+        draw(
+          [19, 13, 4, 2, outline],
+          [18, 15, 5, 7, outline],
+          [19, 14, 3, 7, blue],
+          [21, 15, 1, 5, [100, 181, 246]],
+          [19, 20, 3, 1, [40, 73, 140]]
+        )
       ),
       part(
         "hand",
         2,
         "arm",
-        cx + 2,
-        cy + 4,
-        rect(cx + 2, cy + 4, 2, 2, [247, 202, 117, 255])
+        20,
+        21,
+        draw(
+          [18, 21, 5, 3, outline],
+          [19, 24, 3, 1, outline],
+          [19, 22, 3, 2, yellow],
+          [18, 22, 1, 1, yellow]
+        )
+      ),
+      part(
+        "head",
+        3,
+        "body",
+        15,
+        12,
+        draw(
+          [12, 3, 7, 1, outline],
+          [10, 4, 11, 7, outline],
+          [11, 10, 10, 3, outline],
+          [11, 5, 9, 3, [101, 67, 67]],
+          [12, 4, 6, 1, [150, 94, 75]],
+          [12, 8, 8, 4, [237, 167, 113]],
+          [14, 7, 6, 2, [252, 197, 141]],
+          [15, 9, 1, 1, outline],
+          [18, 9, 1, 1, outline],
+          [17, 11, 2, 1, [155, 80, 75]]
+        )
       )
     ]
   };
