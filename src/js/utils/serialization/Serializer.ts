@@ -1,11 +1,9 @@
 import { Constants } from "@/Constants";
-import { app } from "@/app";
 import type { Frame } from "@/model/Frame";
 import type { Layer } from "@/model/Layer";
 import type { Piskel } from "@/model/Piskel";
 import { FramesheetRenderer } from "@/rendering/FramesheetRenderer";
 import { ArrayUtils } from "@/utils/Array";
-import { assertInitialized } from "@/utils/core";
 import type { LayerChunk, SerializedLayer } from "./Deserializer";
 
 const areChunksValid = function (chunks: LayerChunk[]): boolean {
@@ -37,10 +35,7 @@ export const Serializer = {
       piskel: {
         name: piskel.getDescriptor().name,
         description: piskel.getDescriptor().description,
-        fps: assertInitialized(
-          app.piskelController,
-          "piskelController"
-        ).getFPS(),
+        fps: piskel.getFPS(),
         height: piskel.getHeight(),
         width: piskel.getWidth(),
         layers: serializedLayers,

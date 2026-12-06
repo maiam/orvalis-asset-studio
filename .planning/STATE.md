@@ -222,3 +222,13 @@ desenho. Validação local em [VERIFICATION.md](phases/06-command-api/VERIFICATI
 Não há endpoint, botão novo, publicação ou dependência adicional.
 Próximo passo ainda no 06.02: perfil/paleta, validação, geração, exportação PNG e
 persistência no repositório existente; lotes e undo/redo da API ficam no 06.03.
+
+## Fase 06.02: comandos previstos implementados na branch
+
+A fachada interna já integra paleta de trabalho, perfil/validação, worker
+procedural, PNG nativo e revisão da biblioteca local. A biblioteca só é
+habilitada por injeção do repositório pelo host. Testes com IndexedDB isolado
+verificam persistência e conflito de revisão; não há ativação na UI nem
+endpoint remoto. A confirmação de entrega segue o fluxo de PR/CI do projeto.
+Próximo incremento: 06.03, lote transacional e undo/redo usando o histórico
+existente, sem incluir a gravação da biblioteca no lote.

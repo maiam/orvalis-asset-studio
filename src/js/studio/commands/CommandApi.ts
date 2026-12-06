@@ -2,9 +2,32 @@ import { Constants } from "@/Constants";
 import type { PublicPiskelController } from "@/controller/piskel/PublicPiskelController";
 import { Frame } from "@/model/Frame";
 import { Layer } from "@/model/Layer";
+import { Palette } from "@/model/Palette";
 import { Piskel } from "@/model/Piskel";
 import { Descriptor } from "@/model/piskel/Descriptor";
+import { captureDocument } from "@/studio/library/EditorBridge";
+import type { LibraryRepository } from "@/studio/library/Repository";
+import { encodePixels, LibraryError } from "@/studio/library/Schema";
 import { NativeHistory } from "@/studio/precision/NativeHistory";
+import { exportNativePng } from "@/studio/precision/NativePng";
+import {
+  defaultProfile,
+  parseProfile,
+  rgbaHex,
+  type ProjectProfile
+} from "@/studio/precision/Profile";
+import { activeProject } from "@/studio/precision/ProjectContext";
+import { validateDocument } from "@/studio/precision/Validator";
+import {
+  applyToDocument,
+  checkProjectRules
+} from "@/studio/procedural/ApplyGeneration";
+import { GenerationService } from "@/studio/procedural/GenerationService";
+import {
+  GenerationError,
+  normalizeRecipe,
+  rgbaDigest
+} from "@/studio/procedural/Recipe";
 
 const VERSION = 1;
 const COMMANDS = [
@@ -16,7 +39,12 @@ const COMMANDS = [
   "replaceColor",
   "setAlpha",
   "createLayer",
-  "createFrame"
+  "createFrame",
+  "setPalette",
+  "validateAsset",
+  "generateTexture",
+  "exportPNG",
+  "saveAsset"
 ] as const;
 const DIMENSION = 4096;
 const SAMPLES = 64_000_000;
@@ -32,6 +60,9 @@ type ErrorCode =
   | "OUT_OF_BOUNDS"
   | "LIMIT_EXCEEDED"
   | "STALE_DOCUMENT"
+  | "RECIPE_REJECTED"
+  | "LIBRARY_CONFLICT"
+  | "STORAGE_ERROR"
   | "UNAVAILABLE"
   | "INTERNAL_ERROR";
 export type CommandResponse = {
@@ -49,6 +80,8 @@ export type InternalCommandApi = {
 // Library panel is not wired to this API: new drafts must not inherit its asset.
 export type CommandOptions = {
   canReplaceDocument?: (document: Piskel) => boolean;
+  library?: LibraryRepository;
+  generation?: Pick<GenerationService, "generate">;
 };
 
 type DocumentState = {
@@ -60,6 +93,7 @@ type DocumentState = {
   layers: Layer[];
   frameLayout: string;
   signature: string;
+  palette: Palette;
 };
 class CommandError extends Error {
   constructor(
@@ -209,7 +243,8 @@ function describe(state: DocumentState): JsonObject {
       id,
       name: state.document.getLayerAt(i).getName()
     })),
-    frames: state.frameIds.map((id) => ({ id }))
+    frames: state.frameIds.map((id) => ({ id })),
+    palette: [...state.palette.getColors()]
   };
 }
 const EDIT_ARGS = ["documentId", "expectedRevision"] as const;
@@ -226,7 +261,10 @@ export function createCommandApi(
   if (existing) {
     return existing;
   }
-  const canReplaceDocument = options.canReplaceDocument;
+  const { canReplaceDocument, library } = options;
+  const generator =
+    options.generation ??
+    (typeof Worker !== "undefined" ? new GenerationService() : undefined);
   let state: DocumentState | undefined;
   let queue: Promise<void> = Promise.resolve();
 
@@ -249,7 +287,12 @@ export function createCommandApi(
         ),
         layers: [...layers],
         frameLayout: nextLayout,
-        signature: nextSignature
+        signature: nextSignature,
+        palette: new Palette(
+          "orvalis-command-" + crypto.randomUUID(),
+          "Paleta de trabalho",
+          []
+        )
       };
     } else {
       const layersChanged =
@@ -294,20 +337,70 @@ export function createCommandApi(
     return current;
   }
 
-  function apply(command: Command, args: JsonObject): JsonObject {
+  function publish(
+    active: DocumentState,
+    next: Piskel,
+    extra: JsonObject
+  ): JsonObject {
+    controller.setPiskel(next, { preserveState: true });
+    if (typeof extra.layerId === "string") {
+      active.layerIds.push(extra.layerId);
+    }
+    if (typeof extra.frameId === "string") {
+      active.frameIds.push(extra.frameId);
+    }
+    active.document = next;
+    active.signature = signature(next);
+    active.frameLayout = frameLayout(next);
+    active.layers = [...next.getLayers()];
+    active.revision++;
+    return { ...extra, revision: active.revision, changed: true };
+  }
+
+  function frameIndex(active: DocumentState, value: unknown): number {
+    const index = active.frameIds.indexOf(identifier(value, "args.frameId"));
+    if (index < 0) {
+      return fail("NOT_FOUND", "Quadro não encontrado.", "args.frameId");
+    }
+    return index;
+  }
+
+  function profile(): {
+    projectId: string | null;
+    version: number | null;
+    rules: ProjectProfile;
+  } {
+    return {
+      projectId: activeProject?.id ?? null,
+      version: activeProject?.profileVersion ?? null,
+      rules: activeProject?.profile
+        ? parseProfile(activeProject.profile)
+        : defaultProfile()
+    };
+  }
+
+  async function apply(
+    command: Command,
+    args: JsonObject
+  ): Promise<JsonObject> {
     if (command === "capabilities") {
       shape(args, []);
       return {
         versions: [VERSION],
-        commands: [...COMMANDS],
+        commands: COMMANDS.filter(
+          (name) =>
+            (name !== "saveAsset" || library) &&
+            (name !== "generateTexture" || generator)
+        ),
         limits: {
           dimension: DIMENSION,
           samples: SAMPLES,
           layers: STRUCTURE_LIMIT,
-          frames: STRUCTURE_LIMIT
+          frames: STRUCTURE_LIMIT,
+          palette: Constants.MAX_PALETTE_COLORS
         },
-        library: false,
-        worker: false
+        library: Boolean(library),
+        worker: Boolean(generator)
       };
     }
     const current = sync(controller.getWrappedPiskelController().piskel);
@@ -363,6 +456,330 @@ export function createCommandApi(
         return fail("INTERNAL_ERROR", "Não foi possível iniciar o rascunho.");
       }
       return describe(result);
+    }
+
+    if (command === "setPalette") {
+      shape(args, [...EDIT_ARGS, "palette"]);
+      const active = requireEdit(current, args);
+      if (
+        !Array.isArray(args.palette) ||
+        args.palette.length > Constants.MAX_PALETTE_COLORS
+      ) {
+        return fail(
+          "INVALID_ARGUMENT",
+          "Informe uma lista de cores RGBA dentro do limite.",
+          "args.palette"
+        );
+      }
+      const rules = profile().rules;
+      const colors = [
+        ...new Set(
+          Array.from(args.palette, (color: unknown, i) => {
+            const pixel = rgba(color, "args.palette." + i);
+            const hex = rgbaHex(pixel);
+            const alpha = pixel >>> 24;
+            if (
+              (rules.alpha === "opaque" && alpha !== 255) ||
+              (rules.alpha === "binary" && alpha !== 0 && alpha !== 255) ||
+              (rules.palette.length && !rules.palette.includes(hex))
+            ) {
+              return fail(
+                "INVALID_ARGUMENT",
+                "A cor não é permitida pelo perfil ativo.",
+                "args.palette." + i
+              );
+            }
+            return hex;
+          })
+        )
+      ];
+      const previous = active.palette.getColors();
+      const changed =
+        colors.length !== previous.length ||
+        colors.some((color, i) => color !== previous[i]);
+      if (changed) {
+        active.palette.setColors(colors);
+        active.revision++;
+      }
+      return {
+        revision: active.revision,
+        changed,
+        palette: [...active.palette.getColors()]
+      };
+    }
+
+    if (command === "validateAsset" || command === "exportPNG") {
+      shape(
+        args,
+        command === "validateAsset" ? EDIT_ARGS : [...EDIT_ARGS, "frameId"]
+      );
+      const active = requireEdit(current, args);
+      const document = active.document;
+      const width = document.getWidth();
+      const height = document.getHeight();
+      checkSize(width, height, active.layerIds.length, active.frameIds.length);
+      if (command === "validateAsset") {
+        return {
+          ...validateDocument(document, profile().rules),
+          revision: active.revision
+        };
+      }
+      const revision = active.revision;
+      const png = exportNativePng(
+        document,
+        1,
+        frameIndex(active, args.frameId)
+      );
+      return {
+        revision,
+        mimeType: "image/png",
+        width,
+        height,
+        base64: encodePixels(new Uint8Array(await png.arrayBuffer()))
+      };
+    }
+
+    if (command === "generateTexture") {
+      shape(args, [...TARGET_ARGS, "x", "y", "mode", "recipe"]);
+      const active = requireEdit(current, args);
+      if (!generator) {
+        return fail("UNAVAILABLE", "Worker de geração indisponível.");
+      }
+      const layer = active.layerIds.indexOf(
+        identifier(args.layerId, "args.layerId")
+      );
+      const frame = frameIndex(active, args.frameId);
+      if (layer < 0) {
+        return fail("NOT_FOUND", "Camada não encontrada.", "args.layerId");
+      }
+      const mode = args.mode;
+      if (mode !== "replace" && mode !== "new-layer") {
+        return fail(
+          "INVALID_ARGUMENT",
+          "Modo de geração inválido.",
+          "args.mode"
+        );
+      }
+      const x = int(args.x, "args.x");
+      const y = int(args.y, "args.y");
+      if (!object(args.recipe)) {
+        return fail(
+          "RECIPE_REJECTED",
+          "Receita procedural inválida.",
+          "args.recipe"
+        );
+      }
+      const startContext = profile();
+      const work = active.palette.getColors();
+      const fallback = work.length ? work : startContext.rules.palette;
+      const recipeInput =
+        Array.isArray(args.recipe.palette) &&
+        args.recipe.palette.length === 0 &&
+        fallback.length
+          ? { ...args.recipe, palette: [...fallback] }
+          : args.recipe;
+      try {
+        const recipe = normalizeRecipe(recipeInput);
+        const document = active.document;
+        const width = document.getWidth();
+        const height = document.getHeight();
+        checkSize(
+          width,
+          height,
+          active.layerIds.length + (mode === "new-layer" ? 1 : 0),
+          active.frameIds.length
+        );
+        if (document.proceduralRecipes.length >= 128) {
+          return fail("LIMIT_EXCEEDED", "Limite de receitas no documento.");
+        }
+        if (recipe.size > width - x || recipe.size > height - y) {
+          return fail(
+            "OUT_OF_BOUNDS",
+            "A textura não cabe no destino.",
+            "args.recipe.size"
+          );
+        }
+        const guard = {
+          documentId: active.documentId,
+          expectedRevision: active.revision
+        };
+        const generated = await generator.generate(recipe);
+        const hash = await rgbaDigest(generated.rgba);
+        requireEdit(
+          sync(controller.getWrappedPiskelController().piskel),
+          guard
+        );
+        if (JSON.stringify(startContext) !== JSON.stringify(profile())) {
+          return fail(
+            "STALE_DOCUMENT",
+            "O perfil ativo mudou durante a geração."
+          );
+        }
+        checkProjectRules(generated, document, startContext.rules);
+        const record = {
+          id: crypto.randomUUID(),
+          recipe: { ...generated.recipe },
+          rgbaHash: hash,
+          target: { layer, frame, x, y, size: recipe.size }
+        };
+        const result = applyToDocument(
+          document,
+          generated,
+          { mode, layer, frame, x, y },
+          record
+        );
+        const layerId =
+          mode === "new-layer"
+            ? crypto.randomUUID()
+            : active.layerIds[result.layer];
+        return publish(active, result.document, {
+          ...(mode === "new-layer" ? { layerId } : {}),
+          provenance: {
+            id: record.id,
+            recipe: record.recipe,
+            rgbaHash: hash,
+            target: {
+              layerId,
+              frameId: active.frameIds[frame],
+              x,
+              y,
+              size: recipe.size
+            }
+          }
+        });
+      } catch (error) {
+        if (error instanceof GenerationError) {
+          return fail(
+            error.code === "worker" ? "UNAVAILABLE" : "RECIPE_REJECTED",
+            error.code === "worker"
+              ? "Worker de geração indisponível."
+              : "A receita não pode ser aplicada ao documento.",
+            "args.recipe"
+          );
+        }
+        throw error;
+      }
+    }
+
+    if (command === "saveAsset") {
+      shape(args, [...EDIT_ARGS, "projectId", "destination"]);
+      const active = requireEdit(current, args);
+      if (!library) {
+        return fail(
+          "UNAVAILABLE",
+          "Biblioteca não configurada para esta sessão."
+        );
+      }
+      const projectId = identifier(args.projectId, "args.projectId");
+      if (!object(args.destination)) {
+        return fail(
+          "INVALID_ARGUMENT",
+          "Informe o destino.",
+          "args.destination"
+        );
+      }
+      const mode = args.destination.mode;
+      if (mode !== "new" && mode !== "revision") {
+        return fail(
+          "INVALID_ARGUMENT",
+          "Modo de salvamento inválido.",
+          "args.destination.mode"
+        );
+      }
+      const destination = shape(
+        args.destination,
+        mode === "new"
+          ? ["mode", "name", "category"]
+          : ["mode", "assetId", "expectedAssetVersion"],
+        [],
+        "args.destination"
+      );
+      const guard = {
+        documentId: active.documentId,
+        expectedRevision: active.revision
+      };
+      const document = active.document;
+      checkSize(
+        document.getWidth(),
+        document.getHeight(),
+        active.layerIds.length,
+        active.frameIds.length
+      );
+      try {
+        let assetId: string | undefined;
+        let version = 0;
+        let name = "";
+        let category = "";
+        if (mode === "new") {
+          name = label(destination.name, "args.destination.name");
+          if (
+            typeof destination.category !== "string" ||
+            destination.category.length > 120
+          ) {
+            return fail(
+              "INVALID_ARGUMENT",
+              "Categoria inválida.",
+              "args.destination.category"
+            );
+          }
+          category = destination.category;
+        } else {
+          assetId = identifier(destination.assetId, "args.destination.assetId");
+          version = int(
+            destination.expectedAssetVersion,
+            "args.destination.expectedAssetVersion",
+            1
+          );
+          const existing = (await library.load(assetId)).asset;
+          if (existing.projectId !== projectId) {
+            return fail("NOT_FOUND", "Asset não encontrado nesse projeto.");
+          }
+          if (existing.version !== version) {
+            return fail("LIBRARY_CONFLICT", "A versão da biblioteca mudou.");
+          }
+          category = existing.category;
+        }
+        requireEdit(
+          sync(controller.getWrappedPiskelController().piskel),
+          guard
+        );
+        const snapshot = await captureDocument(document);
+        requireEdit(
+          sync(controller.getWrappedPiskelController().piskel),
+          guard
+        );
+        const saved = assetId
+          ? await library.save(
+              assetId,
+              version,
+              category,
+              snapshot,
+              undefined,
+              projectId
+            )
+          : await library.createAsset(projectId, name, category, snapshot);
+        return {
+          projectId: saved.projectId,
+          assetId: saved.id,
+          revisionId: saved.headRevisionId,
+          assetVersion: saved.version,
+          digest: snapshot.digest
+        };
+      } catch (error) {
+        if (error instanceof LibraryError) {
+          if (error.code === "missing") {
+            return fail("NOT_FOUND", "Projeto ou asset não encontrado.");
+          }
+          if (error.code === "conflict" || error.code === "collision") {
+            return fail("LIBRARY_CONFLICT", "A versão da biblioteca mudou.");
+          }
+          return fail(
+            "STORAGE_ERROR",
+            "Não foi possível salvar na biblioteca local."
+          );
+        }
+        throw error;
+      }
     }
 
     const required =
@@ -475,24 +892,12 @@ export function createCommandApi(
       next = copyDocument(document);
       next.getLayerAt(layer).getFrameAt(frame).setPixels(pixels);
     }
-    controller.setPiskel(next, { preserveState: true });
-    if (typeof extra.layerId === "string") {
-      active.layerIds.push(extra.layerId);
-    }
-    if (typeof extra.frameId === "string") {
-      active.frameIds.push(extra.frameId);
-    }
-    active.document = next;
-    active.signature = signature(next);
-    active.frameLayout = frameLayout(next);
-    active.layers = [...next.getLayers()];
-    active.revision++;
-    return { ...extra, revision: active.revision, changed: true };
+    return publish(active, next, extra);
   }
 
   const api: InternalCommandApi = {
     execute(input: unknown): Promise<CommandResponse> {
-      const result = queue.then((): CommandResponse => {
+      const result = queue.then(async (): Promise<CommandResponse> => {
         let requestId: string | null = null;
         try {
           if (
@@ -536,7 +941,7 @@ export function createCommandApi(
             version: VERSION,
             requestId,
             ok: true,
-            result: apply(request.command as Command, request.args)
+            result: await apply(request.command as Command, request.args)
           };
         } catch (error) {
           return {

@@ -6,7 +6,11 @@ import { Layer } from "@/model/Layer";
 import type { Piskel } from "@/model/Piskel";
 import { NativeHistory } from "@/studio/precision/NativeHistory";
 import { activeProject } from "@/studio/precision/ProjectContext";
-import { parseProfile, rgbaHex } from "@/studio/precision/Profile";
+import {
+  parseProfile,
+  rgbaHex,
+  type ProjectProfile
+} from "@/studio/precision/Profile";
 import {
   GenerationError,
   MATERIAL_LABELS,
@@ -129,12 +133,13 @@ export function applyToDocument(
 }
 export function checkProjectRules(
   generation: Generation,
-  piskel: Piskel
+  piskel: Piskel,
+  rules: ProjectProfile | undefined = activeProject?.profile
 ): void {
-  if (!activeProject?.profile) {
+  if (!rules) {
     return;
   }
-  const profile = parseProfile(activeProject.profile),
+  const profile = parseProfile(rules),
     colors = new Set(profile.palette),
     bytes = generation.rgba;
   if (

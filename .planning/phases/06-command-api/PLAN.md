@@ -1,8 +1,8 @@
 # Fase 06 — API interna de comandos
 
 Versão alvo: 0.7.0. Incremento 06.01: [contrato v1 documentado](CONTRACT.md).
-Incremento 06.02 em andamento: descoberta, rascunho, edição RGBA, camadas e quadros.
-Veja [a verificação parcial](VERIFICATION.md).
+Incremento 06.02 implementado na branch; próximo incremento: 06.03.
+Veja [as verificações desta etapa](VERIFICATION.md).
 Entrada: Fase 05 tecnicamente verificada. Saída: todos os critérios abaixo com evidência real.
 
 ## Objetivo e entrega

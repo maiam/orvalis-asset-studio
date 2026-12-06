@@ -1,12 +1,12 @@
 # Fase 06.01 — Contrato da API interna de comandos v1
 
-**Status:** especificação da v1 completa. A fachada implementa apenas a primeira
-fatia do 06.02; veja [VERIFICATION.md](VERIFICATION.md). Não há adaptador externo. A versão do protocolo é independente da
-versão do produto e do formato `.piskel`.
+**Status:** contrato v1 documentado e comandos do 06.02 implementados na branch.
+Lotes e histórico pela API ainda não estão disponíveis. Veja [VERIFICATION.md](VERIFICATION.md).
+A versão do protocolo é independente da versão do produto e do formato `.piskel`.
 
 ## Transporte, versão e resultados
 
-A futura fachada recebe objetos JSON, no mesmo processo do editor, e retorna
+A fachada recebe objetos JSON, no mesmo processo do editor, e retorna
 uma resposta assíncrona. Não usa mouse, teclado, HTTP, servidor MCP, scripts
 arbitrários, caminhos de arquivo ou URLs remotas. Uma única fachada serializa
 comandos para a sessão ativa; não se expõe referência mutável do editor.
@@ -118,7 +118,18 @@ e usam a revisão de abertura. Resultados de edição incluem
 | `exportPNG` | `frameId`. Exporta frame composto em resolução nativa; resultado JSON tem `mimeType:"image/png"`, `width,height,base64` sem prefixo Data URL. Não baixa arquivo automaticamente. |
 | `saveAsset` | `projectId` e `destination`: `{mode:"new",name,category}` ou `{mode:"revision",assetId,expectedAssetVersion}`. Persiste, retorna IDs, nova versão e digest só após transação concluir. Fora de lote; não aprova nem publica. |
 
-Nomes e categorias respeitam validação da biblioteca. `generateTexture`
+Nomes e categorias respeitam validação da biblioteca. O consumidor injeta o
+repositório na criação da sessão para habilitar o salvamento. A paleta de
+trabalho é local à sessão do documento, aparece em `getDocument` normalizada
+para `#rrggbbaa` e elimina duplicatas preservando a primeira ocorrência.
+Uma lista vazia limpa a paleta de trabalho. A geração com paleta vazia na
+receita usa a paleta de trabalho ou, na sua ausência, a do perfil ativo;
+as regras do perfil continuam valendo e uma opção do comando não as altera.
+A edição da paleta não grava perfil do projeto nem repinta o documento.
+A validação usa o perfil ativo. Uma revisão em armazenamento confirma o
+snapshot capturado, não quebra o vínculo da interface e não marca um
+documento editado durante a gravação como salvo.
+ `generateTexture`
 preserva a receita, versão e digest pelos serviços existentes e rejeita
 aplicação se o documento ou perfil mudou enquanto o worker processava.
 
@@ -157,8 +168,7 @@ Códigos previstos: `INVALID_REQUEST`, `UNSUPPORTED_VERSION`,
 - `NativePng` para PNG; `Serializer`, `EditorBridge.captureDocument` e
   `LibraryRepository` para documentos e revisões. Não criar um segundo
   motor de edição, composição nem armazenamento.
-- Próximo incremento: **06.02**, implementar a fachada com validação e
-  os comandos do plano. No 06.03 entram lotes e histórico integrado; no
+- Próximo incremento: **06.03**, lotes e histórico integrado; no
   06.04, a fixture de 16×16, rejeição sem mutação, rollback, undo/redo e
   PNG/salvamento comparados com o editor existente. Os requisitos da fase
   permanecem pendentes até haver essas evidências executáveis.
