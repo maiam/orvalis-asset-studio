@@ -1,0 +1,94 @@
+import { createHash } from "node:crypto";
+import { readFile } from "node:fs/promises";
+import { expect, test } from "@playwright/test";
+
+test("previews the backup and historical approved revision without writing or sending", async ({
+  page
+}, testInfo) => {
+  await page.goto("/?lang=en&storage=demo");
+  const library = page.locator("#studio-library");
+  const openLibrary = async () => {
+    if (!(await page.locator("#studio-library-open").isVisible())) {
+      await page.locator("#studio-files-toggle").click();
+    }
+    await page.locator("#studio-library-open").click();
+    await expect(library).toBeVisible();
+    await expect(library).not.toHaveAttribute("aria-busy", "true");
+  };
+  await openLibrary();
+  await page.locator("#library-project-name").fill("Test project");
+  await page.locator("#library-create-project").click();
+  await expect(page.locator("#library-message")).toContainText("Project created");
+  await page.locator("#library-name").fill("Test sprite");
+  await page.locator("#library-category").fill("Test");
+  await page.locator("#library-save-new").click();
+  await expect(page.locator("#library-message")).toContainText("Revision saved");
+  await page.locator("#library-status-approved").click();
+  await expect(page.locator("#library-history")).toContainText("v1 · approved");
+  await page.locator("#library-save").click();
+  await expect(page.locator("#library-history")).toContainText("v2 · draft");
+  const publication = library.getByRole("button", {
+    name: "Preview revision publication"
+  });
+  await expect(publication).toHaveCount(1);
+
+  const requests: string[] = [];
+  page.on("request", (request) => requests.push(request.url()));
+  await page.evaluate(() => {
+    const transaction = IDBDatabase.prototype.transaction;
+    IDBDatabase.prototype.transaction = function (
+      this: IDBDatabase,
+      ...args: Parameters<IDBDatabase["transaction"]>
+    ) {
+      if (this.name === "orvalis.asset-library" && args[1] === "readwrite") {
+        throw new Error("Preview must not write to the library");
+      }
+      return transaction.apply(this, args);
+    };
+  });
+  const preview = page.locator("#library-storage-preview");
+  await publication.click();
+  await expect(preview).toContainText("Publication: Test sprite v1");
+  await expect(preview.locator('[data-preview-action="add"]')).toHaveCount(3);
+
+  await preview.getByRole("combobox").selectOption("same");
+  await expect(preview.locator("li")).toHaveCount(0);
+  await publication.click();
+  await expect(preview.locator('[data-preview-action="unchanged"]')).toHaveCount(3);
+
+  await preview.getByRole("combobox").selectOption("different");
+  await publication.click();
+  await expect(preview).toContainText("Blocked: destination differs.");
+  await expect(preview.locator('[data-preview-action="conflict"]')).toHaveCount(1);
+  await expect(preview.locator('[data-preview-action="unchanged"]')).toHaveCount(2);
+
+  await preview.getByRole("combobox").selectOption("empty");
+  await page.locator("#library-preview-backup").click();
+  await expect(preview).toContainText("Backup: Test project (includes drafts)");
+  const row = preview.locator('[data-preview-action="add"]');
+  await expect(row).toContainText("project.orvalis.json");
+  const download = page.waitForEvent("download");
+  await page.locator("#library-export").click();
+  const path = testInfo.outputPath("backup.json");
+  await (await download).saveAs(path);
+  const bytes = await readFile(path);
+  expect(JSON.parse(bytes.toString()).revisions).toHaveLength(2);
+  await expect(row.locator("details code")).toHaveText(
+    createHash("sha256").update(bytes).digest("hex")
+  );
+  expect(requests.filter((url) => /^https?:/.test(url))).toEqual([]);
+
+  await page.locator("#library-close").click();
+  await expect(library).not.toBeVisible();
+  await expect(preview.locator("li")).toHaveCount(0);
+});
+
+test("preview is not shown in the normal library", async ({ page }) => {
+  await page.goto("/?lang=en");
+  if (!(await page.locator("#studio-library-open").isVisible())) {
+    await page.locator("#studio-files-toggle").click();
+  }
+  await page.locator("#studio-library-open").click();
+  await expect(page.locator("#studio-library")).toBeVisible();
+  await expect(page.locator("#library-storage-preview")).toHaveCount(0);
+});

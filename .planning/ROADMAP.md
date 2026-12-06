@@ -16,7 +16,7 @@
 |11|1.0.0|Estabilização|
 
 Nenhuma fase posterior começa antes da verificação técnica da anterior.
-Versões são alvos; não indicam releases publicados. Fases 00–05 verificadas tecnicamente. Fase 06: contrato, comandos, lotes, verificação integral e exemplos executados; aceite conforme a CI da PR final. Fase 07 local verificada. O teste externo F07-04 está adiado por decisão do usuário. Fase 08 verificada tecnicamente no recorte de demonstração; fases 09–11 não iniciadas.
+Versões são alvos; não indicam releases publicados. Fases 00–05 verificadas tecnicamente. Fase 06: contrato, comandos, lotes, verificação integral e exemplos executados; aceite conforme a CI da PR final. Fase 07 local verificada. O teste externo F07-04 está adiado por decisão do usuário. Fase 08 verificada tecnicamente no recorte de demonstração; Fase 09 iniciada com prévia local; fases 10–11 não iniciadas.
 
 ## Planos de execução
 

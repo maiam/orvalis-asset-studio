@@ -1,5 +1,22 @@
 // English source messages are stable keys; absent entries fall back to English.
 export const portuguese: Record<string, string> = {
+  "Simulated destination": "Destino simulado",
+  "Empty destination": "Destino vazio",
+  "Identical files": "Arquivos idênticos",
+  "One different file": "Um arquivo diferente",
+  "Local preview only. Nothing is sent or saved.":
+    "Só uma prévia local. Nada é enviado nem salvo.",
+  "Preview project backup": "Prévia do backup do projeto",
+  "Preview revision publication": "Prévia da publicação desta revisão",
+  "Backup: {project} (includes drafts)": "Backup: {project} (inclui rascunhos)",
+  "Publication: {asset} v{revision}": "Publicação: {asset} v{revision}",
+  "Blocked: destination differs.":
+    "Bloqueado: o destino contém um arquivo diferente.",
+  "Preview ready.": "Prévia pronta.",
+  "Add file": "Adicionar arquivo",
+  "Unchanged file": "Arquivo sem alterações",
+  "File conflict": "Conflito de arquivo",
+
   "Download animation ZIP": "Baixar ZIP das animações",
   "Preparing saved cycles for download.":
     "Preparando o download dos ciclos salvos.",

@@ -1057,3 +1057,11 @@ body .color-picker-slider input[type="range"] {
   line-height: inherit;
   white-space: normal;
 }
+
+#library-storage-preview {
+  overflow-wrap: anywhere;
+}
+
+#library-storage-preview [data-preview-action="conflict"] > span {
+  font-weight: bold;
+}
