@@ -1,5 +1,17 @@
 // English source messages are stable keys; absent entries fall back to English.
 export const portuguese: Record<string, string> = {
+  "Paint cube faces (demo)": "Pintar faces do cubo (demo)",
+  "Paint any face below. Changes stay in this demo until you export a face.":
+    "Pinte uma das faces abaixo. Exporte a face em PNG para guardar a pintura.",
+  "Paint color": "Cor da pintura",
+  "Inspect selected face": "Ver face de frente",
+  "Undo UV stroke": "Desfazer traço",
+  "Export selected face as PNG": "Baixar PNG da face",
+  "WebGL unavailable. You can still paint and export faces.":
+    "Prévia 3D indisponível. Você ainda pode pintar e baixar as faces.",
+  "Keyboard: move with arrows, paint with Space.":
+    "Teclado: use as setas para mover e Espaço para pintar.",
+
   "Use the captured canvas size and a smaller timeline to add the two frames.":
     "Use o tamanho da tela capturada e uma timeline menor para adicionar os quadros.",
   "Two frames added without changing the originals.":
