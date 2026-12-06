@@ -477,7 +477,8 @@ export function createCommandApi(
         },
         library: Boolean(library),
         worker: Boolean(generator),
-        history: Boolean(history())
+        history: Boolean(history()),
+        batchReads: Boolean(history())
       };
     }
     const live = sync(wrapped.piskel);
@@ -584,7 +585,8 @@ export function createCommandApi(
     const hasBatchId = Object.prototype.hasOwnProperty.call(args, "batchId");
     const scoped =
       hasBatchId && batch && args.batchId === batch.id ? batch : undefined;
-    if (hasBatchId && (!scoped || !BATCHABLE.has(command))) {
+    const batchRead = command === "validateAsset" || command === "exportPNG";
+    if (hasBatchId && (!scoped || (!BATCHABLE.has(command) && !batchRead))) {
       return fail("BATCH_STATE", "O comando não pertence a um lote válido.");
     }
     if (

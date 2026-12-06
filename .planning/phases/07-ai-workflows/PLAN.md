@@ -17,7 +17,7 @@ explícita e reversível ao documento.
 
 07.03. [Propostas de precisão](PRECISION-DEMO.md): gramática local para pixel/retângulo, lista v1 validada para revisão; nada é executado e não há código arbitrário.
 
-07.04. Apresentar antes/depois e diagnóstico de dimensões, paleta e alpha; permitir aceitar, rejeitar ou aplicar parte da proposta com transação coerente.
+07.04. [Comparação antes/depois e diagnóstico](PRECISION-REVIEW.md), com aplicação explícita da seleção em um lote único e reversível, na demo local.
 
 07.05. Tratar cancelamento, limites, falha de rede, resultado atrasado e mudança de revisão durante geração; registrar o que foi aplicado.
 

@@ -28,7 +28,12 @@ test('reference preview, downloads and discard leave the real document untouched
   await page.locator('#reference-instruction').fill('Pedra cinza 32×32');
   const remote: string[] = [];
   page.on('request', request => {
-    if (/^https?:/.test(request.url())) remote.push(request.url());
+    const url = new URL(request.url());
+    // Closing the modal can load the existing editor cursor.
+    if ((url.protocol === 'http:' || url.protocol === 'https:') &&
+        !(request.method() === 'GET' && url.origin === new URL(page.url()).origin && url.pathname === '/img/cursors/pen.png')) {
+      remote.push(request.url());
+    }
   });
   await page.locator('#reference-generate').click();
   await expect(page.locator('#reference-demo-status')).toContainText('Referência pronta');

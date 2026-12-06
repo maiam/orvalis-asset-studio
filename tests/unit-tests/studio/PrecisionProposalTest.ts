@@ -11,6 +11,10 @@ import {
   demoPrecisionProvider,
   preparePrecisionProposal
 } from "@/studio/ai/PrecisionProposal";
+import {
+  applyPrecisionReview,
+  previewPrecisionReview
+} from "@/studio/ai/PrecisionReview";
 import type { ProposalProvider } from "@/studio/ai/ProposalProvider";
 import {
   createCommandApi,
@@ -215,5 +219,68 @@ describe("read-only precision proposals", () => {
         abort.signal
       )
     ).rejects.toMatchObject({ name: "AbortError" });
+  });
+});
+
+describe("precision review", () => {
+  it("previews the selected operations without edits and commits them in one step", async () => {
+    const { api, controller, history, policy } = setup();
+    const original = controller.getPiskel();
+    const before = history.getCurrentStateId();
+    const context = { api, readPolicy: () => policy };
+    const draft = await preparePrecisionProposal(
+      api,
+      demoPrecisionProvider,
+      context.readPolicy,
+      "pixel 1 2 #ff0000\nretângulo 3 4 2 2 #00ff00",
+      signal()
+    );
+    const review = await previewPrecisionReview(context, draft, [1], signal());
+    expect(review.before).not.toEqual(review.after);
+    expect(review).toMatchObject({
+      width: 16,
+      height: 16,
+      dimensions: 0,
+      palette: 0,
+      alpha: 0
+    });
+    expect(controller.getPiskel()).toBe(original);
+    expect(history.getCurrentStateId()).toBe(before);
+    expect(await applyPrecisionReview(review, signal())).toBe(true);
+    const actual = controller
+      .getPiskel()
+      .getLayerAt(0)
+      .getFrameAt(0)
+      .getPixels();
+    expect(actual[2 * 16 + 1]).toBe(0);
+    expect(actual[4 * 16 + 3]).toBe(0xff00ff00);
+    await expect(applyPrecisionReview(review, signal())).rejects.toMatchObject({
+      code: "invalid"
+    });
+  });
+
+  it("refuses applying a preview after a subsequent edit or a forged proposal", async () => {
+    const { api, controller, policy } = setup();
+    const context = { api, readPolicy: () => policy };
+    const draft = await preparePrecisionProposal(
+      api,
+      demoPrecisionProvider,
+      context.readPolicy,
+      "pixel 1 2 #ff0000",
+      signal()
+    );
+    await expect(
+      previewPrecisionReview(context, { ...draft }, [0], signal())
+    ).rejects.toMatchObject({ code: "stale" });
+    const review = await previewPrecisionReview(context, draft, [0], signal());
+    const current = controller.getPiskel();
+    current.getLayerAt(0).getFrameAt(0).setPixel(7, 7, "#00ff00");
+    await expect(applyPrecisionReview(review, signal())).rejects.toMatchObject({
+      code: "stale"
+    });
+    expect(controller.getPiskel()).toBe(current);
+    const pixels = current.getLayerAt(0).getFrameAt(0).getPixels();
+    expect(pixels[7 * 16 + 7]).toBe(0xff00ff00);
+    expect(pixels[2 * 16 + 1]).toBe(0);
   });
 });

@@ -281,3 +281,9 @@ A demo local converte instruções limitadas em propostas de pixel ou retângulo
 valida o alvo e o perfil e apresenta uma lista sem executar comandos. Ver
 [PRECISION-DEMO.md](phases/07-ai-workflows/PRECISION-DEMO.md).
 Próximo: 07.04, revisão visual antes/depois e aceitação explícita em lote.
+
+## Fase 07.04: comparação e aplicação parcial
+
+O modo demo monta antes/depois em lote temporário e só publica a seleção
+quando a pessoa confirma. Ver [PRECISION-REVIEW.md](phases/07-ai-workflows/PRECISION-REVIEW.md).
+Próximo: 07.05, limites, timeouts e proveniência da aplicação.

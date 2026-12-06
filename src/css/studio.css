@@ -849,3 +849,23 @@ body .color-picker-slider input[type="range"] {
   flex-wrap: wrap;
   gap: 6px;
 }
+
+.studio-precision-comparison:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.studio-precision-comparison figure {
+  margin: 8px 0;
+}
+.studio-precision-comparison img {
+  display: block;
+  width: 100%;
+  max-width: 160px;
+  aspect-ratio: auto;
+  background: #414950;
+  image-rendering: pixelated;
+}
+.studio-reference-demo ol label {
+  display: inline;
+}

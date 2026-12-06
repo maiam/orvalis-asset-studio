@@ -143,7 +143,9 @@ aplicação se o documento ou perfil mudou enquanto o worker processava.
   documento público quando a confirmação tem efeito.
 - Enquanto um lote está aberto, `getDocument`, `validateAsset` e `exportPNG`
   sem `batchId` veem apenas o estado confirmado; escritas separadas são
-  recusadas. Um ID de lote errado não cancela o lote existente. Um erro
+  recusadas. A extensão opcional `batchReads:true` em `capabilities` permite
+  `validateAsset` e `exportPNG` com o ID do lote ativo e o par de abertura,
+  para obter diagnósticos e PNG do rascunho sem publicá-lo. Um ID de lote errado não cancela o lote existente. Um erro
   em um pedido que referencia o lote ativo encerra aquele lote.
 - `undo` e `redo` recebem o par atual, devolvem a descrição atualizada e
   uma revisão nova. O consumidor deve usar os IDs retornados. A paleta de
