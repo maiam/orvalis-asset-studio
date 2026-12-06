@@ -50,21 +50,39 @@ test("previews the backup and historical approved revision without writing or se
   await publication.click();
   await expect(preview).toContainText("Publication: Test sprite v1");
   await expect(preview.locator('[data-preview-action="add"]')).toHaveCount(3);
+  const simulate = preview.getByRole("button", { name: "Simulate publication" });
+  const receipt = preview.locator("#library-simulated-receipt");
+  const status = preview.locator("#library-simulation-status");
+  await expect(receipt).toHaveCount(0);
+  await simulate.click();
+  await expect(status).toContainText("1 of 3 files staged. No receipt yet.");
+  await expect(receipt).toHaveCount(0);
+  await preview.getByRole("button", { name: "Resume simulation" }).click();
+  await expect(status).toContainText("3 files staged, 0 reused. No files sent.");
+  await expect(receipt).toHaveCount(1);
+  await expect(receipt.locator("li")).toHaveCount(3);
+
 
   await preview.getByRole("combobox").selectOption("same");
   await expect(preview.locator("li")).toHaveCount(0);
   await publication.click();
   await expect(preview.locator('[data-preview-action="unchanged"]')).toHaveCount(3);
+  await simulate.click();
+  await expect(status).toContainText("0 files staged, 3 reused. No files sent.");
+  await expect(receipt).toHaveCount(1);
 
   await preview.getByRole("combobox").selectOption("different");
   await publication.click();
   await expect(preview).toContainText("Blocked: destination differs.");
+  await expect(simulate).toHaveCount(0);
+  await expect(receipt).toHaveCount(0);
   await expect(preview.locator('[data-preview-action="conflict"]')).toHaveCount(1);
   await expect(preview.locator('[data-preview-action="unchanged"]')).toHaveCount(2);
 
   await preview.getByRole("combobox").selectOption("empty");
   await page.locator("#library-preview-backup").click();
   await expect(preview).toContainText("Backup: Test project (includes drafts)");
+  await expect(simulate).toHaveCount(0);
   const row = preview.locator('[data-preview-action="add"]');
   await expect(row).toContainText("project.orvalis.json");
   const download = page.waitForEvent("download");

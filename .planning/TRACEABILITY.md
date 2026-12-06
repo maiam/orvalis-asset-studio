@@ -14,7 +14,7 @@ responsável, um critério observável no plano e uma evidência exigida no fech
 | F06-01 a F06-04 | [06 — API interna de comandos](phases/06-command-api/PLAN.md) | Planejados | VERIFICATION.md da fase, ainda não produzido |
 | F07-01 a F07-04 | [07 — Inteligência artificial](phases/07-ai-workflows/PLAN.md) | Planejados | VERIFICATION.md da fase, ainda não produzido |
 | F08-01 a F08-04 | [08 — Personagens e animações](phases/08-characters-animation/PLAN.md) | Verificados no recorte demo | [VERIFICATION.md](phases/08-characters-animation/VERIFICATION.md): ciclos, articulação, UV, exportação e compatibilidade |
-| F09-01 a F09-04 | [09 — Armazenamento e integrações](phases/09-storage-integrations/PLAN.md) | F09-01 parcial (prévia local); restantes abertos | [Verificação F09](phases/09-storage-integrations/VERIFICATION.md) |
+| F09-01 a F09-04 | [09 — Armazenamento e integrações](phases/09-storage-integrations/PLAN.md) | F09-01 e F09-04 parciais no simulado; integrações reais abertas | [Verificação F09](phases/09-storage-integrations/VERIFICATION.md) |
 | F10-01 a F10-04 | [10 — Aplicativo desktop](phases/10-desktop-app/PLAN.md) | Planejados | VERIFICATION.md da fase, ainda não produzido |
 | F11-01 a F11-04 | [11 — Estabilização e lançamento](phases/11-stabilization-release/PLAN.md) | Planejados | VERIFICATION.md da fase, ainda não produzido |
 

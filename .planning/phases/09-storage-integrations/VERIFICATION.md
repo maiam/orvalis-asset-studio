@@ -19,3 +19,16 @@ A primeira execução de navegador não encontrou o binário Chromium do sistema
 o teste seguinte corrigiu o acionamento do menu em viewport largo, que já
 pode abrir expandido. A passagem final usa Chromium funcional e respeita
 o estado inicial do menu, sem alteração do runtime para contornar o teste.
+
+## 09.03 — simulação, interrupção e retomada
+
+Base: PR #23 (`83bbb8f5bde5e9ace549c2ec64ef4551f675092a`).
+Linux, Node 24, Chromium local. Lint/TypeScript (oito avisos herdados),
+build, spec-check (324/324) e Vitest (265, incluindo quatro casos novos) passam.
+Os unitários conferem retomada sem duplicação; recuperação da confirmação
+perdida; reutilização de arquivos; bloqueio/vencimento do plano e cancelamento.
+O fluxo Playwright usa a Biblioteca real: não há comprovante após a primeira
+interrupção; a retomada gera um só comprovante de três arquivos; um destino
+idêntico reaproveita os três e o divergente não oferece execução. A verificação
+continua interceptando escrita na Biblioteca e observando requisições HTTP.
+O recorte não valida conta, recurso remoto, persistência de tentativa ou release.

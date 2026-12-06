@@ -1,11 +1,16 @@
 import { localizeText, t } from "@/studio/I18n";
 import { type Candidate, previewFiles } from "./LocalPreview";
+import {
+  type PublicationSource,
+  SimulatedPublication
+} from "./SimulatedPublication";
 
 export class PreviewPanel {
   readonly root: HTMLDivElement = document.createElement("div");
   private result = document.createElement("div");
   private scenario = document.createElement("select");
   private request = 0;
+  private simulation?: SimulatedPublication;
 
   constructor() {
     this.root.id = "library-storage-preview";
@@ -32,12 +37,15 @@ export class PreviewPanel {
 
   clear(): void {
     this.request++;
+    this.simulation?.cancel();
+    this.simulation = undefined;
     this.result.replaceChildren();
   }
 
   async show(
     title: string,
-    read: () => Promise<readonly Candidate[]>
+    read: () => Promise<readonly Candidate[]>,
+    source?: PublicationSource
   ): Promise<void> {
     this.clear();
     const request = this.request;
@@ -98,6 +106,98 @@ export class PreviewPanel {
       list.append(row);
     }
     this.result.append(list);
+    if (source && !preview.blocked) {
+      this.addSimulation(
+        new SimulatedPublication(source, preview, baseline),
+        read,
+        baseline,
+        request
+      );
+    }
     this.result.focus();
+  }
+  private addSimulation(
+    simulation: SimulatedPublication,
+    read: () => Promise<readonly Candidate[]>,
+    baseline: ReadonlyMap<string, string>,
+    request: number
+  ): void {
+    this.simulation = simulation;
+    const status = document.createElement("p");
+    status.id = "library-simulation-status";
+    status.setAttribute("role", "status");
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "studio-button";
+    localizeText(button, "Simulate publication");
+    let resume = false;
+    button.addEventListener("click", async () => {
+      button.disabled = true;
+      localizeText(status, "Checking the planned files again.");
+      try {
+        const files = await read();
+        if (this.request !== request || !this.root.closest("dialog[open]")) {
+          return;
+        }
+        const result = await simulation.run(
+          files,
+          baseline,
+          resume ? undefined : "after-first-file"
+        );
+        if (this.request !== request || !this.root.closest("dialog[open]")) {
+          return;
+        }
+        if (result.state === "interrupted") {
+          resume = true;
+          status.textContent = t(
+            "Simulation interrupted: {staged} of {total} files staged. No receipt yet.",
+            {
+              staged: result.staged,
+              total: result.total
+            }
+          );
+          localizeText(button, "Resume simulation");
+          button.disabled = false;
+        } else if (result.state === "complete") {
+          status.textContent = t(
+            "Simulation complete: {sent} files staged, {reused} reused. No files sent.",
+            {
+              sent: result.receipt.transferred,
+              reused: result.receipt.reused
+            }
+          );
+          this.showReceipt(result.receipt.files);
+          button.remove();
+          status.tabIndex = -1;
+          status.focus();
+        } else {
+          localizeText(status, "Plan changed. Create a new preview.");
+        }
+      } catch {
+        if (this.request === request && this.root.closest("dialog[open]")) {
+          simulation.cancel();
+          localizeText(status, "Plan changed. Create a new preview.");
+        }
+      }
+    });
+    this.result.append(button, status);
+  }
+
+  private showReceipt(
+    files: readonly { path: string; sha256: string }[]
+  ): void {
+    const receipt = document.createElement("details");
+    receipt.id = "library-simulated-receipt";
+    const title = document.createElement("summary");
+    localizeText(title, "Simulated receipt");
+    receipt.append(title);
+    const list = document.createElement("ul");
+    for (const { path, sha256 } of files) {
+      const row = document.createElement("li");
+      row.textContent = `${path} · SHA-256 ${sha256}`;
+      list.append(row);
+    }
+    receipt.append(list);
+    this.result.append(receipt);
   }
 }
