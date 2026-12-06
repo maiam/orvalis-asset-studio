@@ -202,3 +202,13 @@ Em 2026-12-01, o usuário definiu o domínio previsto do site:
 https://orvalis-asset-studio.pensamentos.online. Ver PROJECT.md e ADR-041.
 Este registro é documental; DNS, TLS, provedor e deploy não foram configurados
 ou verificados nesta entrega. Fase 06 não iniciada; publicação não autorizada.
+
+## Fase 06 iniciada: contrato da API interna
+
+O usuário autorizou começar pelo incremento 06.01. Contrato v1 definido em
+[CONTRACT.md](phases/06-command-api/CONTRACT.md): envelope e erros, capacidades,
+IDs e RGBA, edição em lote, histórico e fronteira da biblioteca local.
+A fachada e os comandos ainda não foram implementados. F06-01 a F06-04 aguardam
+verificação executável. Sem mudança de runtime, endpoint, dependência ou release.
+Próxima ação: 06.02, implementar a fachada e os primeiros comandos usando o
+controlador, o histórico e os serviços reais do Studio.

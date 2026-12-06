@@ -1,6 +1,7 @@
 # Fase 06 — API interna de comandos
 
-Versão alvo: 0.7.0. Planejada; implementação não iniciada e condicionada às fases anteriores.
+Versão alvo: 0.7.0. Incremento 06.01: [contrato v1 documentado](CONTRACT.md).
+Implementação da fachada e dos comandos ainda não iniciada.
 Entrada: Fase 05 tecnicamente verificada. Saída: todos os critérios abaixo com evidência real.
 
 ## Objetivo e entrega
