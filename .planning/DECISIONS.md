@@ -127,3 +127,7 @@
   Adaptador de teste primeiro; API de imagens opcional por servidor para ensaio
   autorizado. Sem chave no navegador ou rede implícita. Ver
   [contrato da Fase 07](phases/07-ai-workflows/CONTRACT.md).
+
+- ADR-043 (2026-12-06): ciclos locais e rig 2D limitado, amostragem nativa e
+  UV restrita ao cubo. A Fase 07 local foi verificada sem habilitar provedor.
+  Ver [contrato da Fase 08](phases/08-characters-animation/CYCLE-CONTRACT.md).

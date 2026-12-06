@@ -301,3 +301,13 @@ A demo revisa PNG estático exportado de Ilustrador ou Ateliê sem upload,
 aplicação ou conta remota. Ver [EXTERNAL-HANDOFF.md](phases/07-ai-workflows/EXTERNAL-HANDOFF.md).
 F07-04 e o fechamento da fase 07 seguem abertos: falta ensaio com provedor
 real autorizado e evidência da integração. Fase 08 não iniciada.
+
+## Fase 08.01a: base dos ciclos de animação
+
+A fase 07 local está integrada (PRs #9–#14) e verificada com cinco cenários
+no site publicado. O ensaio externo F07-04 segue adiado; não é requisito
+de execução do núcleo local de animação.
+Contrato, temporização, amostragem de quadro composto e remapeamento
+explícito em [CYCLE-CONTRACT.md](phases/08-characters-animation/CYCLE-CONTRACT.md).
+Próxima entrega: associar ciclos à timeline, ao histórico e à persistência
+com UI e verificação de ida/volta. Rig e UV ainda não implementados.
