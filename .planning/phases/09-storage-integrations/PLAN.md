@@ -1,6 +1,6 @@
 # Fase 09 — Armazenamento e integrações
 
-Versão alvo: 0.10.0. Iniciada no recorte local (09.01–09.02); integrações reais ainda não iniciadas.
+Versão alvo: 0.10.0. Iniciada no recorte local (09.01–09.03); integrações reais ainda não iniciadas.
 Entrada: Fase 08 tecnicamente verificada. Saída: todos os critérios abaixo com evidência real.
 
 ## Objetivo e entrega

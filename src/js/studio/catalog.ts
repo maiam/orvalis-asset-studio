@@ -1,5 +1,14 @@
 // English source messages are stable keys; absent entries fall back to English.
 export const portuguese: Record<string, string> = {
+  "Simulate publication": "Simular publicação",
+  "Checking the planned files again.": "Conferindo os arquivos da prévia.",
+  "Simulation interrupted: {staged} of {total} files staged. No receipt yet.":
+    "Simulação interrompida: {staged} de {total} arquivos preparados. Ainda sem comprovante.",
+  "Resume simulation": "Retomar simulação",
+  "Simulation complete: {sent} files staged, {reused} reused. No files sent.":
+    "Simulação concluída: {sent} arquivos preparados e {reused} reaproveitados. Nada foi enviado.",
+  "Plan changed. Create a new preview.": "O plano mudou. Gere uma nova prévia.",
+  "Simulated receipt": "Comprovante simulado",
   "Simulated destination": "Destino simulado",
   "Empty destination": "Destino vazio",
   "Identical files": "Arquivos idênticos",

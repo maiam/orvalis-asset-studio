@@ -46,6 +46,24 @@ O botão de exportação portátil preexistente continua funcionando.
 
 Não há leitura de versão remota, confirmação real de escrita, credencial,
 retomada de upload ou mudança de schema. F09-01 tem evidência parcial
-local; F09-02 a F09-04 não estão fechados. O próximo incremento é 09.03:
-preparar execução/recibos e falhas retomáveis primeiro com adaptadores
-controlados. As fases 09.04 e 09.05 cobrem autenticação e testes reais.
+local; F09-02 a F09-04 não estão fechados. O incremento 09.03 descrito abaixo acrescenta execução, comprovante e falha
+retomável em memória. As fases 09.04 e 09.05 cobrem autenticação e testes reais.
+
+## 09.03 — executar e retomar uma publicação simulada
+
+Na prévia de uma revisão aprovada, escolha **Destino vazio** e clique em
+**Simular publicação**. O simulador prepara o primeiro arquivo e para antes de
+emitir comprovante. Clique em **Retomar simulação** para preparar os dois
+restantes e ver o comprovante com os caminhos e SHA-256. **Arquivos idênticos**
+gera um comprovante reaproveitando tudo; um destino divergente não oferece
+execução. Abrir outra prévia, mudar o cenário, fechar a Biblioteca ou recarregar
+descarta esta sessão. A retomada não é persistida.
+
+O simulado revalida a revisão aprovada, os hashes e o estado observado do
+destino antes de continuar. O progresso interno guarda caminhos e hashes,
+não cópias dos arquivos. O comprovante final vincula origem, destino
+simulado, arquivos preparados ou reaproveitados e seus hashes. O núcleo
+testa também perda do comprovante após a conclusão: uma nova tentativa
+devolve o mesmo comprovante sem duplicar arquivos. Esta falha adicional não
+é um botão da demo. Não há upload real, autenticação, gravação na Biblioteca,
+mudança de schema ou configuração de release.

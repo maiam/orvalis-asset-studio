@@ -650,7 +650,8 @@ export class LibraryPanel {
                   loaded.asset,
                   revision
                 );
-              }
+              },
+              { projectId: a.projectId, assetId: a.id, revisionId: r.id }
             ),
           row
         );

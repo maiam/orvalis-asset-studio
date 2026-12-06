@@ -368,3 +368,14 @@ ou envio. Ver [LOCAL-PREVIEW.md](phases/09-storage-integrations/LOCAL-PREVIEW.md
 e [VERIFICATION.md](phases/09-storage-integrations/VERIFICATION.md).
 Próxima ação após revisão/CI: 09.03, simular execução e retomada de falhas;
 nenhuma integração real ou lançamento autorizado.
+
+## Fase 09.03: execução simulada e retomada
+
+Após a PR #23, o usuário autorizou testar a execução simulada sem contas
+ou uploads. Na prévia de uma revisão aprovada, o Studio simula interrupção
+após o primeiro arquivo, retoma sem duplicação e emite comprovante
+somente quando conclui. A sessão vive apenas na Biblioteca aberta;
+alterar a prévia ou fechar descarta o progresso. Ver
+[LOCAL-PREVIEW.md](phases/09-storage-integrations/LOCAL-PREVIEW.md).
+Próxima ação após revisão/CI: decidir escopo e modelo de autenticação
+em 09.04, sem presumir autorização de conexão ou de destino real.
