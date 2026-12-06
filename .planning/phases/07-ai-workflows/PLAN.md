@@ -13,7 +13,7 @@ explícita e reversível ao documento.
 
 07.01. Contrato de provedor e capacidades definido em [CONTRACT.md](CONTRACT.md), com ADR-042 e descoberta sem rede. Sem integração real neste incremento.
 
-07.02. Gerar proposta artística como referência/camada separada, preservando origem, parâmetros e resolução original; conversão para pixel art é operação explícita.
+07.02. [Referência isolada simulada](REFERENCE-DEMO.md) com prévia, descarte e download na resolução original. Conversão ou aplicação não são implícitas; integração real continua pendente.
 
 07.03. Traduzir instruções de precisão em lista de comandos validada da Fase 06, nunca código arbitrário.
 

@@ -24,3 +24,20 @@ de versão e o teste não usa mais o cast.
 F07-01 a F07-04 ainda não estão aceitos integralmente: geração, revisão,
 aplicação, falhas/concorrência e o ensaio autorizado com provedor real não
 fazem parte de 07.01. Nenhum segredo, serviço, release ou deploy alterado.
+
+## 07.02 — Prévia isolada e descartável
+
+Base: `213079f843b549c6d0d4c847f966d018794e0ef2` (07.01 integrada).
+Linux, Node 24, Chromium headless alternativo; sem tráfego ao provedor.
+
+- 226/226 testes unitários (43 arquivos), incluindo saída determinística e
+  cópia dos pixels, limites, provedor remoto recusado e resposta tardia.
+- 2/2 testes locais no build estático com Playwright: modo normal sem botão;
+  demo em português, validação de texto, prévia, PNG 32×32, JSON de origem,
+  descarte, foco, nenhum pedido de rede e documento/histórico idênticos.
+- Lint/TypeScript, 324 claims de especificação, build e diff check: PASS.
+  O TypeScript inicialmente exigiu o retorno explícito de `parseReference`;
+  corrigido antes da verificação final. CI obrigatória ainda fica a cargo da PR.
+- A referência não é aplicada nem convertida automaticamente. F07-01 só
+  comprovado no caminho de prévia e descarte; revisão com aplicação integrada
+  e ensaio de provedor real continuam pendentes.

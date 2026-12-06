@@ -1,5 +1,19 @@
 // English source messages are stable keys; absent entries fall back to English.
 export const portuguese: Record<string, string> = {
+  "Art reference (demo)": "Referência artística (demo)",
+  "Local stone simulation. No AI service or drawing changes.":
+    "Simulação local de pedra. Sem serviço de IA e sem alterar seu desenho.",
+  "Describe a reference": "Descreva uma referência",
+  "Enter a reference description.": "Descreva a referência antes de gerar.",
+  "Generating reference…": "Gerando referência…",
+  "Could not generate the reference.": "Não foi possível gerar a referência.",
+  "Reference ready. Your drawing is unchanged.":
+    "Referência pronta. Seu desenho não foi alterado.",
+  "Discard reference": "Descartar referência",
+  "Reference discarded.": "Referência descartada.",
+  "Download reference PNG": "Baixar referência em PNG",
+  "Download reference details": "Baixar dados da referência",
+
   "Saved revision": "Revisão salva",
   "Voxel preview": "Prévia voxel",
   "Front face": "Frente (+Z)",
