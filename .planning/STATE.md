@@ -202,3 +202,43 @@ Em 2026-12-01, o usuário definiu o domínio previsto do site:
 https://orvalis-asset-studio.pensamentos.online. Ver PROJECT.md e ADR-041.
 Este registro é documental; DNS, TLS, provedor e deploy não foram configurados
 ou verificados nesta entrega. Fase 06 não iniciada; publicação não autorizada.
+
+## Fase 06 iniciada: contrato da API interna
+
+O usuário autorizou começar pelo incremento 06.01. Contrato v1 definido em
+[CONTRACT.md](phases/06-command-api/CONTRACT.md): envelope e erros, capacidades,
+IDs e RGBA, edição em lote, histórico e fronteira da biblioteca local.
+A fachada e os comandos ainda não foram implementados. F06-01 a F06-04 aguardam
+verificação executável. Sem mudança de runtime, endpoint, dependência ou release.
+Próxima ação: 06.02, implementar a fachada e os primeiros comandos usando o
+controlador, o histórico e os serviços reais do Studio.
+
+## Fase 06.02 em andamento: primeira fatia da API interna
+
+A fachada v1 foi iniciada no módulo `src/js/studio/commands/CommandApi.ts`.
+Descoberta, rascunho 16×16, operações RGBA, camada e quadro funcionam via
+controlador real, sem cliques. Um comando inválido ou obsoleto não altera o
+desenho. Validação local em [VERIFICATION.md](phases/06-command-api/VERIFICATION.md).
+Não há endpoint, botão novo, publicação ou dependência adicional.
+Próximo passo ainda no 06.02: perfil/paleta, validação, geração, exportação PNG e
+persistência no repositório existente; lotes e undo/redo da API ficam no 06.03.
+
+## Fase 06.02: comandos previstos implementados na branch
+
+A fachada interna já integra paleta de trabalho, perfil/validação, worker
+procedural, PNG nativo e revisão da biblioteca local. A biblioteca só é
+habilitada por injeção do repositório pelo host. Testes com IndexedDB isolado
+verificam persistência e conflito de revisão; não há ativação na UI nem
+endpoint remoto. A confirmação de entrega segue o fluxo de PR/CI do projeto.
+Próximo incremento: 06.03, lote transacional e undo/redo usando o histórico
+existente, sem incluir a gravação da biblioteca no lote.
+
+## Fase 06.03: lotes e histórico implementados na branch
+
+A fachada agrupa edições num rascunho isolado, publica no controlador uma vez
+e reaproveita o histórico nativo. Cancelamento, erro intermediário e mudança
+externa descartam a cópia sem reverter outra edição. A versão confirmada e o
+IndexedDB não participam do rascunho. Paleta de trabalho preservada somente no
+histórico em memória. Próximo: 06.04, fixture consumidora integral e comparação
+com o editor; 06.05, exemplos executáveis e limites. CI obrigatória via PR
+continua pendente e não houve publicação.

@@ -276,12 +276,19 @@ export class LibraryRepository {
     expectedVersion: number,
     category: string,
     snapshot: Snapshot,
-    name?: string
+    name?: string,
+    expectedProjectId?: string
   ): Promise<Asset> {
     const updatedName = name === undefined ? undefined : nameValue(name);
     const s = await validateSnapshot(snapshot),
       cat = this.category(category);
     return this.update(assetId, expectedVersion, (a, tx) => {
+      if (
+        expectedProjectId !== undefined &&
+        a.projectId !== expectedProjectId
+      ) {
+        throw new LibraryError("missing");
+      }
       const req = tx.objectStore("revisions").get(a.headRevisionId);
       req.onsuccess = () => {
         const old = req.result as Revision;

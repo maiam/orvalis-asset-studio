@@ -21,9 +21,7 @@ import {
 } from "./Schema";
 
 export async function captureDocument(piskel: Piskel): Promise<Snapshot> {
-  const serialized = JSON.parse(Serializer.serialize(piskel));
-  serialized.piskel.fps = piskel.getFPS();
-  const document = JSON.stringify(serialized);
+  const document = Serializer.serialize(piskel);
   // Render using existing services; this method also supports imports without replacing editor state.
   const frame = LayerUtils.mergeFrameAt(piskel.getLayers(), 0);
   const canvas =
