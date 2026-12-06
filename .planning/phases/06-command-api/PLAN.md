@@ -1,8 +1,8 @@
 # Fase 06 — API interna de comandos
 
 Versão alvo: 0.7.0. Incremento 06.01: [contrato v1 documentado](CONTRACT.md).
-Incrementos 06.02–06.04 implementados; próximo incremento: 06.05.
-Veja [as verificações desta etapa](VERIFICATION.md).
+Incrementos 06.01–06.05 executados. A aprovação final exige os quatro checks da PR de fechamento e sua integração na main.
+Veja [a verificação](VERIFICATION.md) e [os exemplos e limites](USAGE.md).
 Entrada: Fase 05 tecnicamente verificada. Saída: todos os critérios abaixo com evidência real.
 
 ## Objetivo e entrega
