@@ -1,5 +1,18 @@
 // English source messages are stable keys; absent entries fall back to English.
 export const portuguese: Record<string, string> = {
+  "Review an external PNG (demo)": "Revisar PNG externo (demo)",
+  "Choose a local PNG from Ilustrador or Ateliê. Nothing is uploaded or applied.":
+    "Escolha um PNG local do Ilustrador ou do Ateliê. Nada é enviado nem aplicado.",
+  "Reference source (your selection)": "Origem da referência (sua escolha)",
+  "Local PNG file": "Arquivo PNG local",
+  "Reference preview": "Prévia da referência",
+  "Review PNG": "Revisar PNG",
+  "Choose a PNG to review.": "Escolha um PNG para revisar.",
+  "Reading the PNG locally…": "Lendo o PNG localmente…",
+  "The file is not a supported still PNG.":
+    "O arquivo não é um PNG estático compatível.",
+  "Download original PNG": "Baixar PNG original",
+
   "Last recorded application: {count} command(s), revision {from} → {to}.":
     "Última aplicação registrada: {count} comando(s), revisão {from} → {to}.",
 

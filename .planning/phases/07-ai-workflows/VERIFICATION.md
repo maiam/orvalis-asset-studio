@@ -90,3 +90,20 @@ Base: `3999183323bd4bf815c9028f6bdeb8bb5d10a3c3` (07.04 integrada).
 - O primeiro ensaio tratou instrução fora da gramática local como falha do
   adaptador; o parser passou a devolver uma proposta inválida para o
   validador, e os testes passaram depois. Nada enviado a um provedor real.
+
+## 07.06 — Adaptadores locais; provedor real pendente
+
+Base técnica `565c77fa7f532e663032fce61f5e21834484ca64` (conteúdo da 07.05).
+- 238/238 unitários (46 arquivos) em Chromium: atribuição das duas origens,
+  imagem sem redimensionamento, rejeição de chunks truncados, dimensão
+  excessiva, animação e arquivo que apenas declara MIME de PNG.
+- 5/5 integrações no build estático: as quatro jornadas anteriores e a de
+  escolher PNG local, revisar a resolução, rebaixar bytes idênticos,
+  rejeitar PNG inválido, nenhum upload, manter foco e não alterar
+  desenho/histórico. Lint/TypeScript, build, diff check e 324 claims PASS.
+- O handoff é manual e foi verificado com arquivo sintético, não com
+  conta ou serviço de IA. F07-04 ainda **não** está integralmente aceito.
+  Ver [EXTERNAL-HANDOFF.md](EXTERNAL-HANDOFF.md) para o ensaio real pendente.
+- A checagem estática final encontrou um spread opcional na fixture. O teste
+  foi corrigido, formatado e a suíte de 238 unitários foi executada novamente
+  com lint e TypeScript aprovados.
