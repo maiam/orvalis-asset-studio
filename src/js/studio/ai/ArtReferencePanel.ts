@@ -1,3 +1,4 @@
+import { ProviderFailure } from "./ProviderDeadline";
 import { applyTranslations, localizeText, t } from "@/studio/I18n";
 import { encodePng } from "@/studio/precision/NativePng";
 import { type ArtReference, ArtReferenceSession } from "./ArtReference";
@@ -121,9 +122,13 @@ export function mountArtReferenceDemo(): void {
         metadata.disabled = false;
         tell("Reference ready. Your drawing is unchanged.");
       },
-      () => {
+      (error: unknown) => {
         clear();
-        tell("Could not generate the reference.");
+        tell(
+          error instanceof ProviderFailure && error.code === "timeout"
+            ? "The proposal timed out. Try again."
+            : "Could not generate the reference."
+        );
       }
     );
   });

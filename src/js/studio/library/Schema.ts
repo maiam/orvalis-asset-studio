@@ -1,3 +1,4 @@
+import { readPrecisionAudit } from "@/studio/ai/PrecisionAudit";
 import { readMapping } from "@/studio/voxel/Mapping";
 import { readProceduralRecords } from "@/studio/procedural/Recipe";
 import { parseProfile, type ProjectProfile } from "@/studio/precision/Profile";
@@ -157,6 +158,7 @@ export async function validateSnapshot(
   try {
     readMapping(piskel.voxelPreview);
     readProceduralRecords(piskel.proceduralRecipes);
+    readPrecisionAudit(piskel.precisionAudit);
   } catch {
     throw new LibraryError("invalid");
   }

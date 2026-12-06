@@ -1,3 +1,4 @@
+import { readPrecisionAudit } from "@/studio/ai/PrecisionAudit";
 import { readMapping } from "@/studio/voxel/Mapping";
 import { readProceduralRecords } from "@/studio/procedural/Recipe";
 import { Constants } from "@/Constants";
@@ -39,6 +40,7 @@ export type SerializedPiskel = {
     layers: string[];
     hiddenFrames?: number[];
     proceduralRecipes?: unknown;
+    precisionAudit?: unknown;
     voxelPreview?: unknown;
   };
 };
@@ -113,6 +115,7 @@ export class Deserializer {
     );
     this.hiddenFrames = piskelData.hiddenFrames || [];
     this.piskel_.voxelPreview = readMapping(piskelData.voxelPreview);
+    this.piskel_.precisionAudit = readPrecisionAudit(piskelData.precisionAudit);
     this.piskel_.proceduralRecipes = readProceduralRecords(
       piskelData.proceduralRecipes
     );

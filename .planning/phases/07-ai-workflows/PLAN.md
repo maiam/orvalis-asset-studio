@@ -19,7 +19,7 @@ explícita e reversível ao documento.
 
 07.04. [Comparação antes/depois e diagnóstico](PRECISION-REVIEW.md), com aplicação explícita da seleção em um lote único e reversível, na demo local.
 
-07.05. Tratar cancelamento, limites, falha de rede, resultado atrasado e mudança de revisão durante geração; registrar o que foi aplicado.
+07.05. [Resiliência e registro local](RESILIENCE.md): cancelamento, limite de tempo, falha simulada e respostas tardias; registro versionado acompanha o lote confirmado.
 
 07.06. Preparar adaptadores para Ilustrador/Ateliê quando disponíveis, sem tornar plugins dependência obrigatória do produto.
 

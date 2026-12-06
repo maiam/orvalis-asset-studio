@@ -1,5 +1,13 @@
 // English source messages are stable keys; absent entries fall back to English.
 export const portuguese: Record<string, string> = {
+  "Last recorded application: {count} command(s), revision {from} → {to}.":
+    "Última aplicação registrada: {count} comando(s), revisão {from} → {to}.",
+
+  "The proposal timed out. Try again.":
+    "A proposta demorou demais. Tente novamente.",
+  "The provider could not respond. Your drawing is unchanged.":
+    "O provedor não respondeu. Seu desenho não foi alterado.",
+
   Before: "Antes",
   After: "Depois",
   "Preview selection": "Prévia da seleção",

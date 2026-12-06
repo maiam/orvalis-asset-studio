@@ -23,5 +23,5 @@ recusa a prévia; não redimensiona o documento.
 
 Não há envio externo, salvamento automático na biblioteca por este fluxo,
 integração com provedor real ou mudança no formato .piskel. A experiência
-continua restrita a pixels/retângulos simulados. Proveniência durável,
-timeouts e ensaio autorizado com provedor real seguem pendentes.
+continua restrita a pixels/retângulos simulados. O [registro local e os timeouts](RESILIENCE.md) foram definidos em 07.05;
+o ensaio autorizado com provedor real segue pendente.

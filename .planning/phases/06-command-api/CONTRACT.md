@@ -178,6 +178,16 @@ Códigos previstos: `INVALID_REQUEST`, `UNSUPPORTED_VERSION`,
 `HISTORY_UNAVAILABLE`, `RECIPE_REJECTED`, `UNAVAILABLE`,
 `LIBRARY_CONFLICT`, `STORAGE_ERROR`, `INTERNAL_ERROR`.
 
+### Registro opcional da revisão de precisão
+
+Com `precisionAudit:true` em `capabilities`, `beginBatch` aceita
+`precisionSource:"local-precision-demo-v1"` para o simulador local.
+Esse lote é limitado a oito operações e 4.096 pixels, com comandos de pixel
+ou retângulo. O host constrói o registro das operações validadas e o publica
+apenas no mesmo commit que muda o documento. Um lote cancelado ou sem efeito
+líquido não gera registro; desfazer/refazer acompanha os pixels. Sem o
+argumento os lotes v1 existentes não mudam.
+
 ## Encaixe no código e verificação
 
 - `PublicPiskelController` / `PiskelController.setPiskel` para a publicação

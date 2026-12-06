@@ -1,3 +1,4 @@
+import type { PrecisionAudit } from "@/studio/ai/PrecisionAudit";
 import type { VoxelMapping } from "@/studio/voxel/Mapping";
 import type { ProceduralRecord } from "@/studio/procedural/Recipe";
 import { Events } from "@/Events";
@@ -21,6 +22,7 @@ export class Piskel {
   fps: number;
   hiddenFrames: number[];
   proceduralRecipes: ProceduralRecord[];
+  precisionAudit: PrecisionAudit[];
   voxelPreview?: VoxelMapping;
   // Internal command working palette; retained by in-memory history only.
   commandPalette?: string[];
@@ -40,6 +42,7 @@ export class Piskel {
       this.fps = fps;
       this.hiddenFrames = [];
       this.proceduralRecipes = [];
+      this.precisionAudit = [];
     } else {
       throw new Error(
         "Missing arguments in Piskel constructor : " +

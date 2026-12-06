@@ -1,3 +1,4 @@
+import { captureDocument, decodeDocument } from "@/studio/library/EditorBridge";
 import { PiskelController } from "@/controller/piskel/PiskelController";
 import { PublicPiskelController } from "@/controller/piskel/PublicPiskelController";
 import { Frame } from "@/model/Frame";
@@ -254,9 +255,58 @@ describe("precision review", () => {
       .getPixels();
     expect(actual[2 * 16 + 1]).toBe(0);
     expect(actual[4 * 16 + 3]).toBe(0xff00ff00);
+    const audit = controller.getPiskel().precisionAudit;
+    expect(audit).toEqual([
+      {
+        version: 1,
+        source: "local-precision-demo-v1",
+        fromRevision: 0,
+        toRevision: 1,
+        operations: [
+          {
+            command: "fillRectangle",
+            layer: 0,
+            frame: 0,
+            x: 3,
+            y: 4,
+            width: 2,
+            height: 2,
+            rgba: 0xff00ff00
+          }
+        ]
+      }
+    ]);
+    const snapshot = await captureDocument(controller.getPiskel());
+    expect(
+      (await decodeDocument(snapshot.document, snapshot.pixels)).precisionAudit
+    ).toEqual(audit);
+
     await expect(applyPrecisionReview(review, signal())).rejects.toMatchObject({
       code: "invalid"
     });
+  });
+
+  it("does not record a net no-op", async () => {
+    const { api, controller, policy } = setup();
+    const context = { api, readPolicy: () => policy };
+    const first = controller.getPiskel();
+    const draft = await preparePrecisionProposal(
+      api,
+      demoPrecisionProvider,
+      context.readPolicy,
+      "pixel 1 2 #ff0000\npixel 1 2 #00000000",
+      signal()
+    );
+    const review = await previewPrecisionReview(
+      context,
+      draft,
+      [0, 1],
+      signal()
+    );
+    expect(review.before).toBe(review.after);
+    expect(await applyPrecisionReview(review, signal())).toBe(false);
+    expect(controller.getPiskel()).toBe(first);
+    expect(first.precisionAudit).toHaveLength(0);
   });
 
   it("refuses applying a preview after a subsequent edit or a forged proposal", async () => {
