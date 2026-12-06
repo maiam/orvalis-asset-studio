@@ -1,3 +1,4 @@
+import { readRig } from "@/studio/animation/Rig";
 import { readAnimationCycles } from "@/studio/animation/Cycles";
 import { cycleLayout } from "@/studio/animation/DocumentCycles";
 import { readPrecisionAudit } from "@/studio/ai/PrecisionAudit";
@@ -25,6 +26,7 @@ export const NativeHistory = {
         proceduralRecipes: piskel.proceduralRecipes,
         precisionAudit: piskel.precisionAudit,
         animationCycles: piskel.animationCycles,
+        articulationRig: piskel.articulationRig,
         layers: layers.map((layer) => ({
           name: layer.getName(),
           opacity: layer.getOpacity(),
@@ -66,6 +68,7 @@ export const NativeHistory = {
       proceduralRecipes?: unknown;
       precisionAudit?: unknown;
       animationCycles?: unknown;
+      articulationRig?: unknown;
       voxelPreview?: unknown;
       commandPalette?: string[];
       layers: { name: string; opacity: number; frames: number }[];
@@ -101,6 +104,7 @@ export const NativeHistory = {
       meta.animationCycles,
       cycleLayout(piskel)
     );
+    piskel.articulationRig = readRig(meta.articulationRig);
     callback(piskel);
   }
 };

@@ -1,3 +1,4 @@
+import { readRig } from "@/studio/animation/Rig";
 import { readTinyTownSource, type TinyTownSource } from "./TinyTownSource";
 import { readAnimationCycles } from "@/studio/animation/Cycles";
 import { readPrecisionAudit } from "@/studio/ai/PrecisionAudit";
@@ -160,6 +161,7 @@ export async function validateSnapshot(
   const piskel = record(document.piskel);
   try {
     readMapping(piskel.voxelPreview);
+    readRig(piskel.articulationRig);
     readProceduralRecords(piskel.proceduralRecipes);
     readPrecisionAudit(piskel.precisionAudit);
     readAnimationCycles(piskel.animationCycles, {

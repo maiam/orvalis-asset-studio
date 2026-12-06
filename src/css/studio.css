@@ -904,3 +904,30 @@ body .color-picker-slider input[type="range"] {
   outline: 2px solid currentColor;
   outline-offset: -2px;
 }
+
+.studio-rig-stage {
+  display: inline-block;
+  position: relative;
+  max-width: 100%;
+}
+
+.studio-rig-stage canvas {
+  display: block;
+  width: 192px;
+  max-width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+  background: #4d565e;
+  cursor: crosshair;
+}
+
+.studio-rig-pivot:not([hidden]) {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border: 1px solid white;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 1px #252a32;
+  pointer-events: none;
+}

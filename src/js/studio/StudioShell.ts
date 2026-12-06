@@ -1,3 +1,4 @@
+import { mountRigDemo } from "./animation/RigPanel";
 import { mountCycleDemo } from "./animation/CyclePanel";
 import { mountPngHandoffDemo } from "./ai/PngHandoffPanel";
 import { mountPrecisionProposalDemo } from "./ai/PrecisionProposalPanel";
@@ -17,6 +18,7 @@ export function initStudioShell(): void {
   new ProceduralPanel();
   new VoxelPanel();
   mountCycleDemo();
+  mountRigDemo();
   mountArtReferenceDemo();
   mountPngHandoffDemo();
   mountPrecisionProposalDemo();

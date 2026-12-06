@@ -1,3 +1,4 @@
+import type { Rig } from "@/studio/animation/Rig";
 import type { AnimationCycles } from "@/studio/animation/Cycles";
 import type { PrecisionAudit } from "@/studio/ai/PrecisionAudit";
 import type { VoxelMapping } from "@/studio/voxel/Mapping";
@@ -25,6 +26,7 @@ export class Piskel {
   proceduralRecipes: ProceduralRecord[];
   precisionAudit: PrecisionAudit[];
   animationCycles?: AnimationCycles;
+  articulationRig?: Rig;
   voxelPreview?: VoxelMapping;
   // Internal command working palette; retained by in-memory history only.
   commandPalette?: string[];

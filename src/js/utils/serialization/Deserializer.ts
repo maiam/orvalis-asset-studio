@@ -1,3 +1,4 @@
+import { readRig } from "@/studio/animation/Rig";
 import { readAnimationCycles } from "@/studio/animation/Cycles";
 import { cycleLayout } from "@/studio/animation/DocumentCycles";
 import { readPrecisionAudit } from "@/studio/ai/PrecisionAudit";
@@ -44,6 +45,7 @@ export type SerializedPiskel = {
     proceduralRecipes?: unknown;
     precisionAudit?: unknown;
     animationCycles?: unknown;
+    articulationRig?: unknown;
     voxelPreview?: unknown;
   };
 };
@@ -124,6 +126,7 @@ export class Deserializer {
     );
     this.hiddenFrames = piskelData.hiddenFrames || [];
     this.piskel_.voxelPreview = readMapping(piskelData.voxelPreview);
+    this.piskel_.articulationRig = readRig(piskelData.articulationRig);
     this.piskel_.precisionAudit = readPrecisionAudit(piskelData.precisionAudit);
     this.piskel_.proceduralRecipes = readProceduralRecords(
       piskelData.proceduralRecipes

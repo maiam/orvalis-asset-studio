@@ -1,6 +1,6 @@
 # Fase 08 — Personagens e animações
 
-Versão alvo: 0.9.0. Ciclos locais 08.01a/b implementados; entregas posteriores pendentes.
+Versão alvo: 0.9.0. Ciclos 08.01a/b e primeiro recorte da articulação 08.02 implementados; entregas posteriores pendentes.
 Entrada: escopo local da Fase 07 tecnicamente verificado; ensaio externo F07-04 adiado pelo usuário e independente deste fluxo local. Saída: todos os critérios abaixo com evidência real.
 
 ## Objetivo e entrega
@@ -13,7 +13,7 @@ frames/camadas e o preview voxel, preservando a edição pixel a pixel.
 
 08.01. Adicionar conjuntos de animação com nome, direção, duração e pivô, sem número fixo de poses. [Base 08.01a: contrato, temporização e snapshot](CYCLE-CONTRACT.md); [08.01b: criação, timeline, preview e persistência](CYCLE-EDITOR.md).
 
-08.02. Criar montagem por partes com transformações 2D, pivôs e hierarquia sem ciclos; interpolação/configuração explícitas e rasterização em frames para exportar.
+08.02. Criar montagem por partes com transformações 2D, pivôs e hierarquia sem ciclos; interpolação/configuração explícitas e rasterização em frames para exportar. [Recorte inicial: repouso e pose, transição em degrau](RIG-POSES.md).
 
 08.03. Introduzir mapa UV 2D para o cubo da Fase 05 e atualização de suas faces; preservar coordenadas nativas e nearest neighbor.
 

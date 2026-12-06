@@ -279,6 +279,7 @@ function signature(document: Piskel): string {
     proceduralRecipes: document.proceduralRecipes,
     precisionAudit: document.precisionAudit,
     animationCycles: document.animationCycles,
+    articulationRig: document.articulationRig,
     layers: document
       .getLayers()
       .map((layer) => [

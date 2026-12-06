@@ -1,3 +1,5 @@
+import { readRig } from "@/studio/animation/Rig";
+import { appendRigFrames } from "@/studio/animation/RigDocument";
 import { readAnimationCycles } from "@/studio/animation/Cycles";
 import { cycleLayout } from "@/studio/animation/DocumentCycles";
 import { Events, type StateInfo } from "@/Events";
@@ -76,6 +78,28 @@ export class PublicPiskelController {
       $.publish(Events.PISKEL_SAVE_STATE, { type: HistoryService.SNAPSHOT });
       $.publish(Events.PISKEL_RESET);
     }
+  }
+
+  setArticulationRig(input: unknown): void {
+    const document = this.getPiskel();
+    const next = readRig(input);
+    if (JSON.stringify(next) !== JSON.stringify(document.articulationRig)) {
+      document.articulationRig = next;
+      $.publish(Events.PISKEL_SAVE_STATE, { type: HistoryService.SNAPSHOT });
+      $.publish(Events.PISKEL_RESET);
+    }
+  }
+
+  bakeArticulationRig(input: unknown, layerName: string): number {
+    const document = this.getPiskel();
+    const start = appendRigFrames(document, input, layerName);
+    this.setPiskel(document, {
+      selection: {
+        frameIndex: start + 1,
+        layerIndex: document.getLayers().length - 1
+      }
+    });
+    return start;
   }
 
   getStateInfo_(): { frameIndex: number; layerIndex: number } {
