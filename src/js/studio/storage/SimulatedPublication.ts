@@ -20,6 +20,7 @@ export type SimulatedReceipt = {
 
 export type SimulationResult =
   | { state: "conflict" }
+  | { state: "access-ended" }
   | { state: "interrupted"; staged: number; total: number }
   | { state: "unconfirmed" }
   | { state: "complete"; receipt: SimulatedReceipt };
@@ -71,11 +72,20 @@ export class SimulatedPublication {
   async run(
     files: readonly Candidate[],
     destination: ReadonlyMap<string, string>,
+    allowed: () => boolean,
     failure?: Failure
   ): Promise<SimulationResult> {
+    if (!allowed()) {
+      this.cancel();
+      return { state: "access-ended" };
+    }
     // Preview checks the byte hashes again even when resuming. Changes to
     // unrelated destination files also invalidate the confirmed snapshot.
     const current = await previewFiles(files, destination);
+    if (!allowed()) {
+      this.cancel();
+      return { state: "access-ended" };
+    }
     if (
       this.closed ||
       current.blocked ||

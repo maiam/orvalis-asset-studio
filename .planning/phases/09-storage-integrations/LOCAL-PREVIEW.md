@@ -67,3 +67,7 @@ testa também perda do comprovante após a conclusão: uma nova tentativa
 devolve o mesmo comprovante sem duplicar arquivos. Esta falha adicional não
 é um botão da demo. Não há upload real, autenticação, gravação na Biblioteca,
 mudança de schema ou configuração de release.
+
+A partir de 09.04, escolha um dos alvos fictícios e use **Permitir acesso
+simulado** antes de gerar a prévia que deseja executar. A permissão é
+revogável e não afeta backup, exportação ou edição locais. Ver [ACCESS.md](ACCESS.md).

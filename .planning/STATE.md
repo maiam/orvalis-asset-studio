@@ -379,3 +379,13 @@ alterar a prévia ou fechar descarta o progresso. Ver
 [LOCAL-PREVIEW.md](phases/09-storage-integrations/LOCAL-PREVIEW.md).
 Próxima ação após revisão/CI: decidir escopo e modelo de autenticação
 em 09.04, sem presumir autorização de conexão ou de destino real.
+
+## Fase 09.04: isolamento de destino e revogação simulada
+
+Com a PR #24 integrada, o usuário autorizou preparar controle de acesso
+sem conectar contas. A demo vincula a permissão à pasta ou repositório,
+branch e caminho selecionados; troca de destino e revogação invalidam
+uma tentativa pendente sem alterar a Biblioteca. [ACCESS.md](phases/09-storage-integrations/ACCESS.md)
+registra os escopos recomendados, a fronteira de credenciais e os limites
+do simulado. Próximo: escolher, com autorização do usuário, um destino de
+teste para 09.05; o fechamento completo depende de evidência real.

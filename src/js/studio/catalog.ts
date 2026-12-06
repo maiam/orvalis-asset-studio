@@ -1,5 +1,21 @@
 // English source messages are stable keys; absent entries fall back to English.
 export const portuguese: Record<string, string> = {
+  "Destination for simulated access": "Destino da permissão simulada",
+  "Demo Drive: test folder": "Drive de demonstração: pasta de teste",
+  "Demo GitHub: demo-assets / sprites":
+    "GitHub de demonstração: demo-assets / sprites",
+  "Allow simulated access": "Permitir acesso simulado",
+  "Revoke simulated access": "Revogar acesso simulado",
+  "Access granted only for this simulated destination.":
+    "Acesso permitido só para este destino simulado.",
+  "No simulated access. No accounts are connected.":
+    "Sem permissão simulada. Nenhuma conta está conectada.",
+  "Access removed. Your local library is unchanged.":
+    "Permissão removida. Sua biblioteca local não mudou.",
+  "Allow simulated access, then create a new preview to run it.":
+    "Permita o acesso simulado e gere uma nova prévia para executar.",
+  "Access ended. Allow access and create a new preview.":
+    "O acesso terminou. Permita o acesso e gere uma nova prévia.",
   "Simulate publication": "Simular publicação",
   "Checking the planned files again.": "Conferindo os arquivos da prévia.",
   "Simulation interrupted: {staged} of {total} files staged. No receipt yet.":
