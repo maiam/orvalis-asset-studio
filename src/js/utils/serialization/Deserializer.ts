@@ -1,3 +1,5 @@
+import { readAnimationCycles } from "@/studio/animation/Cycles";
+import { cycleLayout } from "@/studio/animation/DocumentCycles";
 import { readPrecisionAudit } from "@/studio/ai/PrecisionAudit";
 import { readMapping } from "@/studio/voxel/Mapping";
 import { readProceduralRecords } from "@/studio/procedural/Recipe";
@@ -41,6 +43,7 @@ export type SerializedPiskel = {
     hiddenFrames?: number[];
     proceduralRecipes?: unknown;
     precisionAudit?: unknown;
+    animationCycles?: unknown;
     voxelPreview?: unknown;
   };
 };
@@ -67,8 +70,14 @@ export class Deserializer {
   piskel_: Piskel | null;
   layers_: Layer[];
   hiddenFrames: number[] | undefined;
+  onError_: ((error: unknown) => void) | undefined;
 
-  constructor(data: SerializedPiskel, callback: DeserializeCallback) {
+  constructor(
+    data: SerializedPiskel,
+    callback: DeserializeCallback,
+    onError?: (error: unknown) => void
+  ) {
+    this.onError_ = onError;
     this.layersToLoad_ = 0;
     this.data_ = data;
     this.callback_ = callback;
@@ -84,7 +93,7 @@ export class Deserializer {
     try {
       let deserializer;
       if (isCurrentVersion(data)) {
-        deserializer = new Deserializer(data, onSuccess);
+        deserializer = new Deserializer(data, onSuccess, onError);
       } else if (isVersion1(data)) {
         deserializer = new Deserializer_v1(data, onSuccess);
       } else {
@@ -169,9 +178,12 @@ export class Deserializer {
         this.layers_[index] = layer;
         this.onLayerLoaded_();
       })
-      .catch(function (error: Error) {
-        console.error("Failed to deserialize layer");
-        console.error(error);
+      .catch((error: unknown) => {
+        if (this.onError_) {
+          this.onError_(error);
+        } else {
+          console.error("Failed to deserialize layer", error);
+        }
       });
 
     return layer;
@@ -187,6 +199,10 @@ export class Deserializer {
       piskel.hiddenFrames = assertInitialized(
         this.hiddenFrames,
         "hiddenFrames"
+      );
+      piskel.animationCycles = readAnimationCycles(
+        this.data_.piskel.animationCycles,
+        cycleLayout(piskel)
       );
       this.callback_(piskel);
     }

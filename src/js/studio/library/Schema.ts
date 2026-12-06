@@ -1,3 +1,4 @@
+import { readAnimationCycles } from "@/studio/animation/Cycles";
 import { readPrecisionAudit } from "@/studio/ai/PrecisionAudit";
 import { readMapping } from "@/studio/voxel/Mapping";
 import { readProceduralRecords } from "@/studio/procedural/Recipe";
@@ -159,6 +160,11 @@ export async function validateSnapshot(
     readMapping(piskel.voxelPreview);
     readProceduralRecords(piskel.proceduralRecipes);
     readPrecisionAudit(piskel.precisionAudit);
+    readAnimationCycles(piskel.animationCycles, {
+      width: Number(v.width),
+      height: Number(v.height),
+      frameCount: Number(v.frames)
+    });
   } catch {
     throw new LibraryError("invalid");
   }

@@ -1,3 +1,5 @@
+import { readAnimationCycles } from "@/studio/animation/Cycles";
+import { cycleLayout } from "@/studio/animation/DocumentCycles";
 import { readPrecisionAudit } from "@/studio/ai/PrecisionAudit";
 import { readMapping } from "@/studio/voxel/Mapping";
 import { readProceduralRecords } from "@/studio/procedural/Recipe";
@@ -22,6 +24,7 @@ export const NativeHistory = {
         commandPalette: piskel.commandPalette,
         proceduralRecipes: piskel.proceduralRecipes,
         precisionAudit: piskel.precisionAudit,
+        animationCycles: piskel.animationCycles,
         layers: layers.map((layer) => ({
           name: layer.getName(),
           opacity: layer.getOpacity(),
@@ -62,6 +65,7 @@ export const NativeHistory = {
       savePath: string | null;
       proceduralRecipes?: unknown;
       precisionAudit?: unknown;
+      animationCycles?: unknown;
       voxelPreview?: unknown;
       commandPalette?: string[];
       layers: { name: string; opacity: number; frames: number }[];
@@ -93,6 +97,10 @@ export const NativeHistory = {
     piskel.commandPalette = meta.commandPalette;
     piskel.proceduralRecipes = readProceduralRecords(meta.proceduralRecipes);
     piskel.precisionAudit = readPrecisionAudit(meta.precisionAudit);
+    piskel.animationCycles = readAnimationCycles(
+      meta.animationCycles,
+      cycleLayout(piskel)
+    );
     callback(piskel);
   }
 };

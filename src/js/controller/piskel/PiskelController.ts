@@ -1,3 +1,8 @@
+import {
+  remapInsertedFrame,
+  remapDeletedFrame,
+  remapMovedFrame
+} from "@/studio/animation/DocumentCycles";
 import { Events } from "@/Events";
 import { app } from "@/app";
 import { Frame } from "@/model/Frame";
@@ -159,6 +164,7 @@ export class PiskelController {
       l.addFrameAt(this.createEmptyFrame_(), index);
     });
 
+    remapInsertedFrame(this.getPiskel(), index);
     this.onFrameAddedAt_(index);
   }
 
@@ -183,9 +189,11 @@ export class PiskelController {
   }
 
   removeFrameAt(index: number): void {
+    const previousCount = this.getFrameCount();
     this.getLayers().forEach(function (l) {
       l.removeFrameAt(index);
     });
+    remapDeletedFrame(this.getPiskel(), index, previousCount);
 
     // Update the array of hidden frames since some hidden indexes might have shifted.
     assertInitialized(this.piskel, "piskel").hiddenFrames = assertInitialized(
@@ -212,9 +220,13 @@ export class PiskelController {
   }
 
   duplicateFrameAt(index: number): void {
+    const previousCount = this.getFrameCount();
     this.getLayers().forEach(function (l) {
       l.duplicateFrameAt(index);
     });
+    if (this.getFrameCount() > previousCount) {
+      remapInsertedFrame(this.getPiskel(), index);
+    }
     this.onFrameAddedAt_(index + 1);
   }
 
@@ -240,6 +252,7 @@ export class PiskelController {
     this.getLayers().forEach(function (l) {
       l.moveFrame(fromIndex, toIndex);
     });
+    remapMovedFrame(this.getPiskel(), fromIndex, toIndex);
 
     // Update the array of hidden frames since some hidden indexes might have shifted.
     assertInitialized(this.piskel, "piskel").hiddenFrames = assertInitialized(

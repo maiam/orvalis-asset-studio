@@ -1,8 +1,8 @@
 # 08.01a — Contrato e núcleo dos ciclos
 
-A primeira entrega é interna: valida ciclos e permite amostragem temporal
-e de pixels em uma cópia do documento. Ainda não salva ciclos em .piskel
-nem altera a régua de quadros, a UI de preview ou os exportadores.
+A primeira entrega 08.01a valida ciclos e permite amostragem temporal e
+de pixels em uma cópia do documento. A [08.01b](CYCLE-EDITOR.md) integra
+o núcleo à timeline, à prévia opt-in, ao histórico e à persistência.
 Arquivos antigos sem ciclos continuam seguindo o fluxo anterior.
 
 ## Dados v1

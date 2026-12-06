@@ -1,3 +1,4 @@
+import { remapInsertedFrame } from "@/studio/animation/DocumentCycles";
 import { Frame } from "@/model/Frame";
 import { Layer } from "@/model/Layer";
 import type { Piskel } from "@/model/Piskel";
@@ -93,5 +94,6 @@ export const MergeUtils = {
     piskel.getLayers().forEach(function (l) {
       l.addFrameAt(MergeUtils.createEmptyFrame_(piskel), index);
     });
+    remapInsertedFrame(piskel, index);
   }
 };
