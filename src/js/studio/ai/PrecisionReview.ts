@@ -1,3 +1,4 @@
+import { LOCAL_PRECISION_SOURCE } from "./PrecisionAudit";
 import type { InternalCommandApi } from "@/studio/commands/CommandApi";
 import {
   type PrecisionCommand,
@@ -93,12 +94,17 @@ async function withBatch<T>(
   draft: PrecisionDraft,
   selected: readonly PrecisionCommand[],
   signal: AbortSignal,
-  finish: (guard: Fields, frameId: string) => Promise<T>
+  finish: (guard: Fields, frameId: string) => Promise<T>,
+  record = false
 ): Promise<T> {
   const target = await check(context, draft, signal);
   const { documentId, expectedRevision, frameId } = target.guard;
   const guard = { documentId, expectedRevision };
-  const batch = await execute(context.api, "beginBatch", guard);
+  const batch = await execute(
+    context.api,
+    "beginBatch",
+    record ? { ...guard, precisionSource: LOCAL_PRECISION_SOURCE } : guard
+  );
   const batchId = batch.batchId;
   if (typeof batchId !== "string") {
     throw new PrecisionProposalError("unavailable");
@@ -219,9 +225,19 @@ export async function applyPrecisionReview(
   }
   approvals.delete(review);
   const { context, draft, selected } = approved;
-  return withBatch(context, draft, selected, signal, async (scope) => {
-    signal.throwIfAborted();
-    const result = await execute(context.api, "commitBatch", scope);
-    return result.changed === true;
-  });
+  if (draft.providerId !== LOCAL_PRECISION_SOURCE) {
+    throw new PrecisionProposalError("unavailable");
+  }
+  return withBatch(
+    context,
+    draft,
+    selected,
+    signal,
+    async (scope) => {
+      signal.throwIfAborted();
+      const result = await execute(context.api, "commitBatch", scope);
+      return result.changed === true;
+    },
+    true
+  );
 }

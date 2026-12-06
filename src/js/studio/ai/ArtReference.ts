@@ -1,3 +1,4 @@
+import { requestProposal } from "./ProviderDeadline";
 import { generateTexture } from "@/studio/procedural/Engine";
 import { defaultRecipe } from "@/studio/procedural/Recipe";
 import {
@@ -113,7 +114,8 @@ export class ArtReferenceSession {
     const controller = new AbortController();
     this.pending = controller;
     try {
-      const result = await this.provider.propose(
+      const result = await requestProposal(
+        this.provider,
         {
           version: AI_PROPOSAL_VERSION,
           requestId: `reference-${++this.sequence}`,

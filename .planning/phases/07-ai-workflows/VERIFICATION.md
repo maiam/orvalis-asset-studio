@@ -74,3 +74,19 @@ Base técnica: `482c9c60b709cbca1b92d24173cb07861c47d668` (conteúdo da 07.03).
 - Lint/TypeScript, build, 324 claims e diff check: PASS. CI oficial pendente.
 - Diagnóstico é do documento proposto, não do modelo. O fluxo só é visível
   na demo opt-in e não oferece escrita em arquivo nem provedor remoto.
+
+## 07.05 — Resiliência e proveniência local
+
+Base: `3999183323bd4bf815c9028f6bdeb8bb5d10a3c3` (07.04 integrada).
+- 236 unitários em Chromium (45 arquivos): timeout interrompe a espera mesmo
+  se o adaptador não cooperar, rejeição tardia é observada sem efeito e falhas
+  não vazam erros internos. Commit parcial grava apenas comandos escolhidos;
+  cancelamento, edição obsoleta e no-op não gravam histórico. O registro
+  sobrevive ao ciclo de serialização e reabertura da Biblioteca.
+- Quatro integrações em Chromium no build estático: prévias, descarte, aplicar
+  parte da seleção com registro, desfazer/refazer também o registro, e
+  ausência de chamadas de serviço. Lint/TypeScript, build e spec-check (324
+  claims) passaram. CI oficial segue necessária no PR.
+- O primeiro ensaio tratou instrução fora da gramática local como falha do
+  adaptador; o parser passou a devolver uma proposta inválida para o
+  validador, e os testes passaram depois. Nada enviado a um provedor real.

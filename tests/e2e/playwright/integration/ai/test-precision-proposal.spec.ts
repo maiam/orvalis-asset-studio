@@ -51,6 +51,7 @@ test('before/after preview can apply a subset as a single undoable edit', async 
     return [px[3 * w + 2], px[5 * w + 4], px[6 * w + 5]];
   });
   const initial = await read();
+  const audit = () => page.evaluate(() => window.pskl.app.piskelController.getPiskel().precisionAudit);
   const open = page.locator('#studio-precision-demo-open');
   await open.click();
   await page.locator('#precision-demo-instruction').fill('pixel 2 3 #ff0000\nretângulo 4 5 2 2 #00ff00');
@@ -71,11 +72,15 @@ test('before/after preview can apply a subset as a single undoable edit', async 
   await expect(execute).toBeEnabled();
   await execute.click();
   await expect(page.locator('#precision-demo-status')).toHaveText('Seleção aplicada. Você pode desfazer em um passo.');
+  await expect(page.locator('#precision-demo-audit')).toContainText('Última aplicação registrada: 1 comando(s)');
   await page.locator('#precision-demo-close').click();
+  expect(await audit()).toHaveLength(1);
   expect(await read()).toEqual([initial[0], 0xff00ff00, 0xff00ff00]);
   await undo(page);
   await expect.poll(read).toEqual(initial);
+  expect(await audit()).toHaveLength(0);
   await page.waitForTimeout(100);
   await redo(page);
   await expect.poll(read).toEqual([initial[0], 0xff00ff00, 0xff00ff00]);
+  expect(await audit()).toHaveLength(1);
 });

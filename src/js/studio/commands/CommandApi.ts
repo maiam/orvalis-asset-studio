@@ -1,3 +1,9 @@
+import {
+  LOCAL_PRECISION_SOURCE,
+  MAX_PRECISION_RECORDS,
+  type PrecisionAuditOperation,
+  readPrecisionAudit
+} from "@/studio/ai/PrecisionAudit";
 import { Constants } from "@/Constants";
 import { app } from "@/app";
 import type { PublicPiskelController } from "@/controller/piskel/PublicPiskelController";
@@ -121,6 +127,7 @@ type DocumentState = {
   signature: string;
 };
 type CommandBatch = {
+  precisionOperations?: PrecisionAuditOperation[];
   id: string;
   opening: { documentId: string; expectedRevision: number };
   original: ArrayBuffer;
@@ -269,6 +276,7 @@ function signature(document: Piskel): string {
     hiddenFrames: document.hiddenFrames,
     voxelPreview: document.voxelPreview,
     proceduralRecipes: document.proceduralRecipes,
+    precisionAudit: document.precisionAudit,
     layers: document
       .getLayers()
       .map((layer) => [
@@ -478,12 +486,19 @@ export function createCommandApi(
         library: Boolean(library),
         worker: Boolean(generator),
         history: Boolean(history()),
-        batchReads: Boolean(history())
+        batchReads: Boolean(history()),
+        precisionAudit: Boolean(history())
       };
     }
     const live = sync(wrapped.piskel);
     if (command === "beginBatch") {
-      shape(args, EDIT_ARGS);
+      shape(args, EDIT_ARGS, ["precisionSource"]);
+      if (
+        "precisionSource" in args &&
+        args.precisionSource !== LOCAL_PRECISION_SOURCE
+      ) {
+        return fail("INVALID_ARGUMENT", "Origem de revisão indisponível.");
+      }
       const active = requireEdit(live, args);
       const service = history();
       if (!service) {
@@ -505,6 +520,9 @@ export function createCommandApi(
       const copy = restoreDocument(snapshot);
       batch = {
         id: crypto.randomUUID(),
+        ...(args.precisionSource === LOCAL_PRECISION_SOURCE
+          ? { precisionOperations: [] }
+          : {}),
         original: snapshot,
         opening: {
           documentId: active.documentId,
@@ -547,6 +565,20 @@ export function createCommandApi(
       // structure do not become visible in the live session.
       if (!changed) {
         return { revision: active.revision, changed: false };
+      }
+      if (open.precisionOperations?.length) {
+        working.document.precisionAudit = readPrecisionAudit([
+          ...working.document.precisionAudit.slice(
+            -(MAX_PRECISION_RECORDS - 1)
+          ),
+          {
+            version: 1,
+            source: LOCAL_PRECISION_SOURCE,
+            fromRevision: active.revision,
+            toRevision: active.revision + 1,
+            operations: open.precisionOperations
+          }
+        ]);
       }
       const result = publish(active, working.document, {});
       active.layerIds = [...working.layerIds];
@@ -602,6 +634,17 @@ export function createCommandApi(
       );
     }
     if (scoped) {
+      if (
+        scoped.precisionOperations &&
+        command !== "setPixel" &&
+        command !== "fillRectangle" &&
+        !batchRead
+      ) {
+        return fail(
+          "BATCH_STATE",
+          "O lote de precisão aceita apenas pixel e retângulo."
+        );
+      }
       liveFor(scoped);
       // The common implementation validates identical arguments and uses an
       // isolated document; only the batch envelope is removed.
@@ -1081,6 +1124,26 @@ export function createCommandApi(
           : command === "replaceColor"
             ? rgba(args.to, "args.to")
             : rgba(args.rgba, "args.rgba");
+      if (scoped?.precisionOperations) {
+        if (command !== "setPixel" && command !== "fillRectangle") {
+          return fail("BATCH_STATE", "Operação não permitida.");
+        }
+        const past = scoped.precisionOperations;
+        const area = past.reduce((sum, op) => sum + op.width * op.height, 0);
+        if (past.length >= 8 || area + w * h > 4096) {
+          return fail("LIMIT_EXCEEDED", "O lote de precisão excede o limite.");
+        }
+        past.push({
+          command,
+          layer,
+          frame,
+          x,
+          y,
+          width: w,
+          height: h,
+          rgba: to
+        });
+      }
       const pixels = document.getLayerAt(layer).getFrameAt(frame).getPixels();
       let changed = false;
       for (let row = y; row < y + h; row++) {

@@ -1,3 +1,4 @@
+import { requestProposal } from "./ProviderDeadline";
 import type { InternalCommandApi } from "@/studio/commands/CommandApi";
 import { type ProjectProfile, parseProfile } from "@/studio/precision/Profile";
 import {
@@ -277,7 +278,7 @@ export const demoPrecisionProvider: ProposalProvider = {
       }
       const r = rect.exec(clean);
       if (!r) {
-        throw new PrecisionProposalError("invalid");
+        return null; // The Studio rejects the whole malformed proposal.
       }
       return {
         command: "fillRectangle",
@@ -321,7 +322,8 @@ export async function preparePrecisionProposal(
   const start = await capturePrecisionTarget(api, readPolicy);
   signal.throwIfAborted();
   const requestId = crypto.randomUUID();
-  const raw = await provider.propose(
+  const raw = await requestProposal(
+    provider,
     {
       version: AI_PROPOSAL_VERSION,
       kind: "precision",

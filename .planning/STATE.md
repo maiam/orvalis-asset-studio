@@ -287,3 +287,10 @@ Próximo: 07.04, revisão visual antes/depois e aceitação explícita em lote.
 O modo demo monta antes/depois em lote temporário e só publica a seleção
 quando a pessoa confirma. Ver [PRECISION-REVIEW.md](phases/07-ai-workflows/PRECISION-REVIEW.md).
 Próximo: 07.05, limites, timeouts e proveniência da aplicação.
+
+## Fase 07.05: resiliência e registro local
+
+Propostas são limitadas no tempo e não retomam após cancelamento. Lotes de
+precisão confirmados registram somente parâmetros estruturados no documento.
+Ver [RESILIENCE.md](phases/07-ai-workflows/RESILIENCE.md). Próximo: 07.06,
+adaptadores opcionais e ensaio real mediante autorização de uso.

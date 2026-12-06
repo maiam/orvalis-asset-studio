@@ -1,3 +1,4 @@
+import { ProviderFailure } from "./ProviderDeadline";
 import { app } from "@/app";
 import { createCommandApi } from "@/studio/commands/CommandApi";
 import { applyTranslations, localizeText, t } from "@/studio/I18n";
@@ -56,6 +57,8 @@ export function mountPrecisionProposalDemo(): void {
   status.setAttribute("role", "status");
   const list = document.createElement("ol");
   list.id = "precision-demo-list";
+  const audit = document.createElement("p");
+  audit.id = "precision-demo-audit";
   const actions = document.createElement("div");
   actions.className = "studio-reference-actions";
   const comparison = document.createElement("div");
@@ -85,9 +88,25 @@ export function mountPrecisionProposalDemo(): void {
     list,
     comparison,
     report,
+    audit,
     actions
   );
   document.body.append(dialog);
+
+  const showAudit = () => {
+    const records = app.piskelController?.getPiskel()?.precisionAudit ?? [];
+    const entry = records[records.length - 1];
+    audit.textContent = entry
+      ? t(
+          "Last recorded application: {count} command(s), revision {from} → {to}.",
+          {
+            count: entry.operations.length,
+            from: entry.fromRevision,
+            to: entry.toRevision
+          }
+        )
+      : "";
+  };
 
   let pending: AbortController | undefined;
   let draft: PrecisionDraft | undefined;
@@ -142,6 +161,14 @@ export function mountPrecisionProposalDemo(): void {
     };
   };
   const tellError = (error: unknown) => {
+    if (error instanceof ProviderFailure) {
+      status.textContent = t(
+        error.code === "timeout"
+          ? "The proposal timed out. Try again."
+          : "The provider could not respond. Your drawing is unchanged."
+      );
+      return;
+    }
     const code =
       error instanceof PrecisionProposalError ? error.code : "unavailable";
     status.textContent = t(
@@ -291,6 +318,7 @@ export function mountPrecisionProposalDemo(): void {
             new AbortController().signal
           );
           clear();
+          showAudit();
           status.textContent = t(
             changed
               ? "Selection applied. You can undo it in one step."
@@ -325,6 +353,7 @@ export function mountPrecisionProposalDemo(): void {
     clear();
     input.value = "";
     applyTranslations(dialog);
+    showAudit();
     before.alt = t("Before");
     after.alt = t("After");
     dialog.showModal();
