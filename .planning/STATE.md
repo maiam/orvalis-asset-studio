@@ -274,3 +274,10 @@ em 32×32, com PNG e dados de origem. Não altera a arte nem o histórico.
 Ver [REFERENCE-DEMO.md](phases/07-ai-workflows/REFERENCE-DEMO.md).
 Próximo: 07.03, preparar propostas de precisão validadas pela API da Fase 06;
 não ativar provedor real nem aplicar comandos de forma automática.
+
+## Fase 07.03: sugestões de precisão sem aplicação
+
+A demo local converte instruções limitadas em propostas de pixel ou retângulo,
+valida o alvo e o perfil e apresenta uma lista sem executar comandos. Ver
+[PRECISION-DEMO.md](phases/07-ai-workflows/PRECISION-DEMO.md).
+Próximo: 07.04, revisão visual antes/depois e aceitação explícita em lote.

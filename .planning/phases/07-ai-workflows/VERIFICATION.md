@@ -41,3 +41,21 @@ Linux, Node 24, Chromium headless alternativo; sem tráfego ao provedor.
 - A referência não é aplicada nem convertida automaticamente. F07-01 só
   comprovado no caminho de prévia e descarte; revisão com aplicação integrada
   e ensaio de provedor real continuam pendentes.
+
+## 07.03 — Lista de comandos de precisão sem aplicação
+
+Base técnica: `95515e7bda77f1c60fb4bc7a5a432efa342ed801` (conteúdo da 07.02).
+- 229 testes unitários em Chromium (44 arquivos). Os novos testes verificam
+  compatibilidade dos comandos em lote descartado na API v1 real, sem etapa
+  de histórico; geometria, tamanho, paleta, alpha, comandos/IDs extras e
+  obsolescência/cancelamento. A compatibilidade do lote é exercitada apenas
+  no teste, não pelo fluxo da UI.
+- Três integrações passaram no build estático no Chromium: duas da referência
+  artística e uma da proposta de precisão em português, com comparação da
+  arte/histórico antes e depois, rejeição de coordenadas e foco ao fechar.
+  O primeiro ensaio detectou o download local do cursor após fechar a janela;
+  a verificação admite apenas esse GET estático e continua recusando chamadas
+  a provedores e outros pedidos durante a revisão.
+- Lint/TypeScript, build, 324 claims e diff check passaram. A CI de Linux/macOS
+  continua obrigatória na PR. Sem rede de IA, execução automática ou deploy
+  manual; aceitação e comparação do efeito ficam para 07.04.
