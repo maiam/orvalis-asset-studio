@@ -7,6 +7,10 @@ Fonte candidata: https://huggingface.co/datasets/Angais/pixel-art-atlas-1.4m . C
 
 Critérios de saída: (1) registrar revisão e schema reais; (2) ler 100 registros de amostra determinística, registrar dimensões, alpha e hashes RGBA, erros e latência; (3) verificar unicidade global de row_id ou adotar chave composta revisão/split/shard/linha; (4) demonstrar recuperação individual e paginação; (5) registrar decisão de licença e custo antes de SB-01. Nenhum resultado de execução é presumido. A prova técnica de 100 sprites está registrada em [VERIFICATION.md](VERIFICATION.md); a liberação para uso comercial e redistribuição segue pendente.
 
+## Pipeline local de arte original
+
+[Pipeline de produção](ORIGINALS.md): o Atlas entra apenas como inventário de temas, não como fornecedor de imagens. O lote piloto foi produzido e validado localmente. A linha remota SB-01 a SB-06 não é liberada por esta decisão.
+
 ## Contrato candidato
 Provider search(query, filters, cursor, limit) retorna itens e cursor opaco; getSprite(id) retorna bytes PNG e metadados; limites, cancelamento, timeout e erros explícitos. Metadados: provider, dataset, revision, split, shard, row, sourceId, caption, subject, width, height, license, sourceUrl, digest. Não inventar campos ausentes. Cache separado da biblioteca. Importação explícita, sem substituir documento sujo; preservar pixels e origem. Sem publicação automática.
 
