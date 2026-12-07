@@ -37,3 +37,14 @@ A CI da PR é a verificação cruzada em Linux/macOS.
 
 Próximo recorte, separado: prévia de iluminação lateral (NM-03) para
 validar visualmente o relevo em materiais repetidos.
+
+### Referência visual da mensagem de receita incompatível
+
+Na primeira [CI da PR #29](https://github.com/maiam/orvalis-asset-studio/actions/runs/47736611963),
+lint e ambas as integrações passaram. A comparação visual sinalizou dois
+pixels em cada uma das três repetições da mesma tela. O artefato do job
+trouxe três capturas idênticas (850×696). A comparação RGB bruta encontrou
+três pixels alterados, todos na borda antialias do primeiro caractere da
+mensagem; nenhum controle, posição ou restante da imagem mudou.
+Apenas essa referência foi atualizada com a captura exata da CI; tolerância
+e asserções permanecem inalteradas.
