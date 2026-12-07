@@ -1,6 +1,6 @@
 import type { Piskel } from "@/model/Piskel";
 // Native-size export avoids canvas premultiplication/quantization of partial alpha.
-// PNG RGBA8, filter 0, zlib stored blocks. Decodable by ordinary PNG readers.
+// PNG RGB8/RGBA8, filter 0, zlib stored blocks. Decodable by ordinary PNG readers.
 const crcTable = Uint32Array.from({ length: 256 }, (_, n) => {
   let c = n;
   for (let k = 0; k < 8; k++) {
@@ -26,23 +26,25 @@ function chunk(type: string, data: Uint8Array): Uint8Array {
 export function encodePng(
   width: number,
   height: number,
-  rgba: Uint8Array
+  pixels: Uint8Array,
+  mode: "rgba" | "rgb" = "rgba"
 ): Blob {
+  const stride = mode === "rgba" ? 4 : 3;
   if (
     !Number.isInteger(width) ||
     !Number.isInteger(height) ||
     width < 1 ||
     height < 1 ||
     width * height > 64_000_000 ||
-    rgba.length !== width * height * 4
+    pixels.length !== width * height * stride
   ) {
     throw new Error("Invalid PNG dimensions");
   }
-  const raw = new Uint8Array(height * (width * 4 + 1));
+  const raw = new Uint8Array(height * (width * stride + 1));
   for (let y = 0; y < height; y++) {
     raw.set(
-      rgba.subarray(y * width * 4, (y + 1) * width * 4),
-      y * (width * 4 + 1) + 1
+      pixels.subarray(y * width * stride, (y + 1) * width * stride),
+      y * (width * stride + 1) + 1
     );
   }
   const deflate = new Uint8Array(
@@ -73,7 +75,7 @@ export function encodePng(
   view.setUint32(0, width);
   view.setUint32(4, height);
   header[8] = 8;
-  header[9] = 6;
+  header[9] = mode === "rgba" ? 6 : 2;
   return new Blob(
     [
       new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10]),

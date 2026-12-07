@@ -1,7 +1,17 @@
 import GeneratorWorker from "./GeneratorWorker?worker&inline";
 import { GenerationError, normalizeRecipe, type Recipe } from "./Recipe";
 import type { GeneratorResponse } from "./GeneratorWorker";
-export type Generation = { recipe: Recipe; rgba: Uint8Array; elapsed: number };
+import {
+  NORMAL_MAP_VERSION,
+  validateNormalStrength,
+  type NormalMap
+} from "./NormalMap";
+export type Generation = {
+  recipe: Recipe;
+  rgba: Uint8Array;
+  elapsed: number;
+  normalMap?: NormalMap;
+};
 export class GenerationService {
   private sequence = 0;
   private worker: Worker | undefined;
@@ -14,10 +24,13 @@ export class GenerationService {
     this.reject?.(new GenerationError("cancelled"));
     this.reject = undefined;
   }
-  generate(input: unknown): Promise<Generation> {
+  generate(input: unknown, normalStrength?: number): Promise<Generation> {
     this.cancel();
     const recipe = normalizeRecipe(input),
       id = ++this.sequence;
+    if (normalStrength !== undefined) {
+      validateNormalStrength(recipe, normalStrength);
+    }
     return new Promise((resolve, reject) => {
       const worker = this.factory();
       this.worker = worker;
@@ -41,7 +54,15 @@ export class GenerationService {
           reject(new GenerationError("worker"));
           return;
         }
+        const { normalMap } = response;
+        const validNormalMap =
+          normalStrength === undefined
+            ? normalMap === undefined
+            : normalMap?.version === NORMAL_MAP_VERSION &&
+              normalMap.rgb instanceof ArrayBuffer &&
+              normalMap.rgb.byteLength === recipe.size * recipe.size * 3;
         if (
+          !validNormalMap ||
           !(response.rgba instanceof ArrayBuffer) ||
           response.rgba.byteLength !== recipe.size * recipe.size * 4
         ) {
@@ -53,7 +74,15 @@ export class GenerationService {
         resolve({
           recipe,
           rgba: new Uint8Array(response.rgba),
-          elapsed: response.elapsed
+          elapsed: response.elapsed,
+          ...(normalMap
+            ? {
+                normalMap: {
+                  version: NORMAL_MAP_VERSION,
+                  rgb: new Uint8Array(normalMap.rgb)
+                }
+              }
+            : {})
         });
       };
       worker.onerror = (event) => {
@@ -70,7 +99,7 @@ export class GenerationService {
         }
       };
       try {
-        worker.postMessage({ id, recipe });
+        worker.postMessage({ id, recipe, normalStrength });
       } catch {
         finish();
         reject(new GenerationError("worker"));

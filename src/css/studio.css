@@ -756,6 +756,17 @@ body .color-picker-slider input[type="range"] {
 .studio-procedural input {
   width: 125px;
 }
+.studio-procedural .procedural-normal-enabled {
+  width: auto;
+  min-width: 24px;
+  min-height: 24px;
+}
+.procedural-preview .procedural-normal-preview {
+  display: block;
+  width: 128px;
+  height: 128px;
+  margin: 0 auto 8px;
+}
 .studio-procedural select {
   min-width: 120px;
 }
