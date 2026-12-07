@@ -769,6 +769,13 @@ export const portuguese: Record<string, string> = {
   "Rename asset": "Renomear asset",
   "Duplicate asset": "Duplicar asset",
   Copy: "Cópia",
+  "Export stone top for Orvalis (pilot)":
+    "Exportar topo da pedra para o Orvalis (piloto)",
+  "Export sand for Orvalis (pilot)": "Exportar areia para o Orvalis (piloto)",
+  "Texture package downloaded. Nothing was published.":
+    "Pacote da textura baixado. Nada foi publicado.",
+  "Use an approved, single-frame, opaque 32 × 32 texture matching the project palette.":
+    "Use uma textura aprovada de 32 × 32, opaca, com um único quadro e dentro da paleta do projeto.",
   "Open revision": "Abrir revisão",
   draft: "Rascunho",
   review: "Em revisão",
