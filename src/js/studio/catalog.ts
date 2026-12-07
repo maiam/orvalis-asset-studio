@@ -267,6 +267,11 @@ export const portuguese: Record<string, string> = {
   Diamond: "Losango",
   Geometry: "Geometria",
   "Leaf coverage (0–100)": "Cobertura de folhas (0–100)",
+  "Generate normal map": "Gerar normal map",
+  "Relief strength (0–100)": "Intensidade do relevo (0–100)",
+  "Normal map preview": "Prévia do normal map",
+  "Download texture PNG": "Baixar textura PNG",
+  "Download normal map PNG": "Baixar normal map PNG",
   "Generate preview": "Gerar prévia",
   "Cancel generation": "Cancelar geração",
   "Generation cancelled. Your drawing is unchanged.":

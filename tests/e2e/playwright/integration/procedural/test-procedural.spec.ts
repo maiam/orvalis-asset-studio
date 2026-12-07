@@ -1,6 +1,7 @@
 import test,{expect,Page} from '@playwright/test';
 import fs from 'node:fs/promises';
 import {createHash} from 'node:crypto';
+import {inflateSync} from 'node:zlib';
 import {openEditor,undo,redo,wait,setPrimaryColor,drawAtPixel,openExportSettingsPanel,downloadPngExport,downloadPiskelFile} from '../../testutils';
 import vectors from '../../../../unit-tests/studio/fixtures/procedural-v1.json';
 const materials=['sand','stone','soil','grass','wood','leaves'];
@@ -89,4 +90,46 @@ test('partial-alpha project palette stays exact through generation, native PNG a
  await open(page);await generate(page,'sand',7);await page.locator('#procedural-apply').click();await expect(page.locator('#studio-procedural')).not.toBeVisible();const result=await model(page),rgba=result.layers[result.layer].frames[0];expect(digest(rgba)).toBe(vectors.vectors.find(v=>v.recipe.material==='sand'&&v.recipe.seed===7)!.sha256);
  await openExportSettingsPanel(page);const png=await downloadPngExport(page);expect([png.width,png.height]).toEqual([16,32]);expect(Array.from({length:256},(_,i)=>png.rgbaAt(i%16,Math.floor(i/16)))).toEqual(rgba.map(n=>[n&255,(n>>>8)&255,(n>>>16)&255,n>>>24]));
  await save(page,'Partial');await page.locator('#library-close').click();await page.reload();await library(page);await select(page,'Partial');await openAsset(page);expect((await model(page)).layers).toEqual(result.layers);expect((await model(page)).recipes).toEqual(result.recipes);
+});
+
+test('offline normal map exports two aligned native PNGs without changing the document', async ({page,context}) => {
+  await openEditor(page); await fixture(page);
+  const before = await model(page);
+  await context.setOffline(true);
+  await open(page);
+  await page.locator('#procedural-normal-enabled').check();
+  await generate(page, 'stone');
+  const normalPreview = page.locator('#procedural-normal-preview');
+  await expect(normalPreview).toBeVisible();
+  const capture = async (id: string, filename: string) => {
+    const pending = page.waitForEvent('download');
+    await page.locator(id).click();
+    const dl = await pending;
+    expect(dl.suggestedFilename()).toBe(filename);
+    return fs.readFile((await dl.path())!);
+  };
+  const color = await capture('#procedural-download-color', 'stone-16-123456789.png');
+  const normal = await capture('#procedural-download-normal', 'stone-16-123456789_normal.png');
+  const raw = (png: Buffer, format: number, stride: number) => {
+    expect([png.readUInt32BE(16), png.readUInt32BE(20), png[24], png[25]]).toEqual([16,16,8,format]);
+    expect(png.toString('ascii',37,41)).toBe('IDAT');
+    const rows = inflateSync(png.subarray(41, 41 + png.readUInt32BE(33)));
+    const step = 1 + 16 * stride;
+    return Buffer.concat(Array.from({length:16}, (_, y) => rows.subarray(y*step+1,(y+1)*step)));
+  };
+  const rgb = raw(normal, 2, 3);
+  expect(createHash('sha256').update(rgb).digest('hex')).toBe('9e1ec65810c19ff14727bdddb81cfd0c0ec9c600c5530ba5bc65c4493931d241');
+  expect(createHash('sha256').update(raw(color, 6, 4)).digest('hex')).toBe(vectors.vectors.find(v=>v.recipe.material==='stone'&&v.recipe.size===16&&v.recipe.seed===123456789)!.sha256);
+  expect(await model(page)).toEqual(before);
+  await page.locator('#procedural-normal-strength').fill('0');
+  await expect(normalPreview).not.toBeVisible();
+  await expect(page.locator('#procedural-download-normal')).not.toBeVisible();
+  await expect(page.locator('#procedural-apply')).toBeDisabled();
+  await page.locator('#procedural-generate').click();
+  await ready(page);
+  expect(await normalPreview.evaluate((c: HTMLCanvasElement)=>Array.from(c.getContext('2d')!.getImageData(0,0,1,1).data))).toEqual([128,128,255,255]);
+  await generate(page, 'wood');
+  await expect(page.locator('#procedural-normal-enabled')).not.toBeVisible();
+  await expect(normalPreview).not.toBeVisible();
+  expect(await model(page)).toEqual(before);
 });

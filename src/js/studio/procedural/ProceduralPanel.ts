@@ -1,6 +1,7 @@
 import { app } from "@/app";
 import { Events } from "@/Events";
 import { t, applyTranslations } from "@/studio/I18n";
+import { encodePng } from "@/studio/precision/NativePng";
 import { PRESETS, defaultProfile } from "@/studio/precision/Profile";
 import {
   activeProject,
@@ -8,6 +9,7 @@ import {
 } from "@/studio/precision/ProjectContext";
 import { applyGeneration, documentToken } from "./ApplyGeneration";
 import { GenerationService, type Generation } from "./GenerationService";
+import { supportsNormalMap } from "./NormalMap";
 import {
   defaultRecipe,
   GenerationError,
@@ -32,6 +34,11 @@ export class ProceduralPanel {
   private y = this.number(0, 4095, 0);
   private saved = document.createElement("select");
   private canvas = document.createElement("canvas");
+  private normalOptions = document.createElement("div");
+  private normalEnabled = document.createElement("input");
+  private normalStrength = this.number(0, 100, 50);
+  private normalOutput = document.createElement("div");
+  private normalCanvas = document.createElement("canvas");
   private swatches = document.createElement("div");
   private profile = document.createElement("p");
   private message = document.createElement("p");
@@ -71,7 +78,32 @@ export class ProceduralPanel {
     this.canvas.setAttribute("aria-label", t("Generated texture preview"));
     this.swatches.id = "procedural-swatches";
     this.swatches.className = "procedural-swatches";
-    preview.append(this.canvas, this.swatches);
+    this.normalOutput.hidden = true;
+    this.normalOutput.id = "procedural-normal-output";
+    this.normalCanvas.id = "procedural-normal-preview";
+    this.normalCanvas.className = "procedural-normal-preview";
+    const label = document.createElement("p");
+    label.id = "procedural-normal-label";
+    label.dataset.i18n = "Normal map preview";
+    label.textContent = t(label.dataset.i18n);
+    this.normalCanvas.setAttribute("aria-labelledby", label.id);
+    this.normalOutput.append(
+      label,
+      this.normalCanvas,
+      this.button(
+        "Download texture PNG",
+        "procedural-download-color",
+        () => this.exportGenerated(false),
+        this.normalOutput
+      ),
+      this.button(
+        "Download normal map PNG",
+        "procedural-download-normal",
+        () => this.exportGenerated(true),
+        this.normalOutput
+      )
+    );
+    preview.append(this.canvas, this.swatches, this.normalOutput);
     layout.append(parameters, preview);
     this.dialog.append(layout);
     for (const material of MATERIALS) {
@@ -116,6 +148,21 @@ export class ProceduralPanel {
       this.coverage,
       "procedural-coverage"
     );
+    this.normalEnabled.type = "checkbox";
+    this.normalEnabled.className = "procedural-normal-enabled";
+    this.field(
+      this.normalOptions,
+      "Generate normal map",
+      this.normalEnabled,
+      "procedural-normal-enabled"
+    );
+    this.field(
+      this.normalOptions,
+      "Relief strength (0–100)",
+      this.normalStrength,
+      "procedural-normal-strength"
+    );
+    parameters.append(this.normalOptions);
     this.material.addEventListener("change", () => {
       this.coverage.value =
         this.material.value === "leaves" &&
@@ -132,7 +179,9 @@ export class ProceduralPanel {
       this.distribution,
       this.featureSize,
       this.geometry,
-      this.coverage
+      this.coverage,
+      this.normalEnabled,
+      this.normalStrength
     ]) {
       input.addEventListener("input", () => this.invalidate());
       input.addEventListener("change", () => this.invalidate());
@@ -179,6 +228,9 @@ export class ProceduralPanel {
         void this.generate(recipe);
       } catch (error) {
         this.error(error);
+        if (error instanceof GenerationError && error.code === "unsupported") {
+          this.normalOptions.hidden = true;
+        }
       }
     });
     this.message.id = "procedural-message";
@@ -271,7 +323,8 @@ export class ProceduralPanel {
   private button(
     label: string,
     id: string,
-    action: () => void
+    action: () => void,
+    parent: HTMLElement = this.dialog
   ): HTMLButtonElement {
     const button = document.createElement("button");
     button.type = "button";
@@ -280,7 +333,7 @@ export class ProceduralPanel {
     button.dataset.i18n = label;
     button.textContent = t(label);
     button.addEventListener("click", action);
-    this.dialog.append(button);
+    parent.append(button);
     return button;
   }
   private populate(recipe: Recipe): void {
@@ -321,9 +374,12 @@ export class ProceduralPanel {
       .getContext("2d")
       ?.clearRect(0, 0, this.canvas.width, this.canvas.height);
     this.swatches.replaceChildren();
+    this.normalOutput.hidden = true;
     this.updateActions();
   }
   private updateActions(): void {
+    this.normalOptions.hidden = !supportsNormalMap(this.material.value);
+    this.normalStrength.disabled = !this.normalEnabled.checked;
     if (this.apply) {
       this.apply.disabled = !this.result || this.generating || this.applying;
     }
@@ -384,7 +440,11 @@ export class ProceduralPanel {
       this.generating = true;
       this.updateActions();
       this.tell("Generating preview…");
-      const result = await this.service.generate(recipe);
+      const strength =
+        supportsNormalMap(recipe.material) && this.normalEnabled.checked
+          ? this.normalStrength.valueAsNumber
+          : undefined;
+      const result = await this.service.generate(recipe, strength);
       if (request !== this.request || !this.dialog.open) {
         return;
       }
@@ -406,6 +466,21 @@ export class ProceduralPanel {
           0,
           0
         );
+      if (result.normalMap) {
+        const { size } = result.recipe;
+        const pixels = new Uint8ClampedArray(size * size * 4);
+        for (let i = 0; i < size * size; i++) {
+          pixels[i * 4] = result.normalMap.rgb[i * 3];
+          pixels[i * 4 + 1] = result.normalMap.rgb[i * 3 + 1];
+          pixels[i * 4 + 2] = result.normalMap.rgb[i * 3 + 2];
+          pixels[i * 4 + 3] = 255;
+        }
+        this.normalCanvas.width = this.normalCanvas.height = size;
+        this.normalCanvas
+          .getContext("2d")
+          ?.putImageData(new ImageData(pixels, size, size), 0, 0);
+        this.normalOutput.hidden = false;
+      }
       this.swatches.replaceChildren();
       for (const color of result.recipe.palette) {
         const swatch = document.createElement("span");
@@ -425,6 +500,23 @@ export class ProceduralPanel {
         this.updateActions();
       }
     }
+  }
+  private exportGenerated(normal: boolean): void {
+    const result = this.result;
+    if (!result?.normalMap || this.generating || this.applying) {
+      return;
+    }
+    const { size, seed, material } = result.recipe;
+    const name = `${material}-${size}-${seed}`;
+    const blob = normal
+      ? encodePng(size, size, result.normalMap.rgb, "rgb")
+      : encodePng(size, size, result.rgba);
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = normal ? `${name}_normal.png` : `${name}.png`;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
   private async applyResult(): Promise<void> {
     const result = this.result,
