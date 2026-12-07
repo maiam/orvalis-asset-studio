@@ -1,17 +1,13 @@
 # Backlog GSD — normal map junto da textura procedural
 
-Estado: planejado; sem código, migração, release ou mudança na prioridade aprovada.
+Estado: NM-01/NM-02 entregues para areia e pedra na PR #29; ver [nota de implementação](PROCEDURAL-NORMAL-MAPS-IMPLEMENTATION.md). NM-03/NM-04 seguem planejados.
 Não reabre o MVP verificado da Fase 04 nem bloqueia o piloto da Fase 09 ou o Desktop.
-Agendar o primeiro recorte (NM-01/NM-02) separadamente, após o piloto atual, quando priorizado.
 
 ## Por que e onde entra
 
-O gerador de materiais já entrega RGBA determinístico pelo worker; seu painel
-exibe o preview sem alterar o documento. Ele não retorna um campo de altura ou
-normal map. O preview voxel aplica iluminação por face e não consome normal maps.
-Ver `Engine.ts`, `GeneratorWorker.ts`, `GenerationService.ts`, `ProceduralPanel.ts`
-e `voxel/Renderer.ts`. Implementar no gerador procedural existente, não como
-dependência do Desktop nem como ajuste no motor do jogo.
+O gerador mantém a saída RGBA determinística e pode também gerar um normal map
+para areia e pedra. A prévia RGB do mapa não altera o documento. O preview voxel
+continua aplicando iluminação por face e não consome normal maps.
 
 ## Experiência proposta
 

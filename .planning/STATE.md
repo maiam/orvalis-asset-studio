@@ -394,4 +394,4 @@ teste para 09.05; o fechamento completo depende de evidência real.
 
 Pedro pediu planejar normal maps junto da geração de texturas. O recorte,
 critérios e dependências estão em [Normal map procedural](backlog/PROCEDURAL-NORMAL-MAPS.md).
-Esta entrega é documental e não inicia implementação, reabre o MVP ou altera o piloto do Drive.
+A PR #29 entregou NM-01/NM-02 para areia e pedra; ver [Implementação dos normal maps](backlog/PROCEDURAL-NORMAL-MAPS-IMPLEMENTATION.md). NM-03 (prévia sob luz) e NM-04 (vínculo à revisão e consumo) seguem planejados. Isso não reabre o MVP nem altera o piloto do Drive.

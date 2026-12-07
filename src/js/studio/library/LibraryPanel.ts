@@ -4,6 +4,11 @@ import { Events } from "@/Events";
 import { t, applyTranslations, getLocale, localizeText } from "@/studio/I18n";
 import { captureDocument, importDocument, openDocument } from "./EditorBridge";
 import { backupFiles, publicationFiles } from "@/studio/storage/LocalPreview";
+import {
+  gameTextureFilename,
+  type GameTextureTarget,
+  gameTexturePackage
+} from "@/studio/storage/GameTexturePackage";
 import { PreviewPanel } from "@/studio/storage/PreviewPanel";
 import { LibraryRepository } from "./Repository";
 import { tinyTownSource } from "./TinyTownSource";
@@ -34,6 +39,8 @@ export class LibraryPanel {
     new URLSearchParams(location.search).get("storage") === "demo"
       ? new PreviewPanel()
       : undefined;
+  private gameExportPilot =
+    new URLSearchParams(location.search).get("gameExport") === "demo";
   private copyingTile = false;
   private refreshNumber = 0;
   private status = document.createElement("p");
@@ -656,9 +663,61 @@ export class LibraryPanel {
           row
         );
       }
+      if (this.gameExportPilot && r.status === "approved") {
+        this.button(
+          "Export stone top for Orvalis (pilot)",
+          () => this.exportGameTexture(a.id, r.id, "orvalis/pedra-topo"),
+          row
+        );
+        this.button(
+          "Export sand for Orvalis (pilot)",
+          () => this.exportGameTexture(a.id, r.id, "orvalis/areia"),
+          row
+        );
+      }
       history.append(row);
     }
     this.details.append(history);
+  }
+  private async exportGameTexture(
+    assetId: string,
+    revisionId: string,
+    target: GameTextureTarget
+  ): Promise<void> {
+    const projectId = this.requireProject();
+    try {
+      const [{ asset, revisions }, projects] = await Promise.all([
+        this.repository.load(assetId),
+        this.repository.projects()
+      ]);
+      const revision = revisions.find(({ id }) => id === revisionId);
+      const project = projects.find(({ id }) => id === projectId);
+      if (!revision || !project) {
+        throw new LibraryError("missing");
+      }
+      const blob = await gameTexturePackage(project, asset, revision, target);
+      if (
+        !this.dialog.open ||
+        this.projectId !== projectId ||
+        this.selected?.id !== assetId
+      ) {
+        return;
+      }
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = gameTextureFilename(target);
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      this.message("Texture package downloaded. Nothing was published.");
+    } catch (error) {
+      if (error instanceof LibraryError) {
+        throw error;
+      }
+      this.message(
+        "Use an approved, single-frame, opaque 32 × 32 texture matching the project palette."
+      );
+    }
   }
   private requireProject(): string {
     if (!this.projectId) {

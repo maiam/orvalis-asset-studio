@@ -267,6 +267,11 @@ export const portuguese: Record<string, string> = {
   Diamond: "Losango",
   Geometry: "Geometria",
   "Leaf coverage (0–100)": "Cobertura de folhas (0–100)",
+  "Generate normal map": "Gerar normal map",
+  "Relief strength (0–100)": "Intensidade do relevo (0–100)",
+  "Normal map preview": "Prévia do normal map",
+  "Download texture PNG": "Baixar textura PNG",
+  "Download normal map PNG": "Baixar normal map PNG",
   "Generate preview": "Gerar prévia",
   "Cancel generation": "Cancelar geração",
   "Generation cancelled. Your drawing is unchanged.":
@@ -769,6 +774,13 @@ export const portuguese: Record<string, string> = {
   "Rename asset": "Renomear asset",
   "Duplicate asset": "Duplicar asset",
   Copy: "Cópia",
+  "Export stone top for Orvalis (pilot)":
+    "Exportar topo da pedra para o Orvalis (piloto)",
+  "Export sand for Orvalis (pilot)": "Exportar areia para o Orvalis (piloto)",
+  "Texture package downloaded. Nothing was published.":
+    "Pacote da textura baixado. Nada foi publicado.",
+  "Use an approved, single-frame, opaque 32 × 32 texture matching the project palette.":
+    "Use uma textura aprovada de 32 × 32, opaca, com um único quadro e dentro da paleta do projeto.",
   "Open revision": "Abrir revisão",
   draft: "Rascunho",
   review: "Em revisão",
