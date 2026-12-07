@@ -34,3 +34,7 @@ Versões são alvos; não indicam releases publicados. Fases 00–05 verificadas
 - [09-storage-integrations](phases/09-storage-integrations/PLAN.md)
 - [10-desktop-app](phases/10-desktop-app/PLAN.md)
 - [11-stabilization-release](phases/11-stabilization-release/PLAN.md)
+
+## Melhorias a priorizar
+
+- [Normal map junto da textura procedural](backlog/PROCEDURAL-NORMAL-MAPS.md): saída opcional de relevo, preservando a cor; primeiro recorte areia/pedra. Sem alterar os marcos em andamento.

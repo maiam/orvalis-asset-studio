@@ -389,3 +389,9 @@ uma tentativa pendente sem alterar a Biblioteca. [ACCESS.md](phases/09-storage-i
 registra os escopos recomendados, a fronteira de credenciais e os limites
 do simulado. Próximo: escolher, com autorização do usuário, um destino de
 teste para 09.05; o fechamento completo depende de evidência real.
+
+## Backlog: normal map procedural
+
+Pedro pediu planejar normal maps junto da geração de texturas. O recorte,
+critérios e dependências estão em [Normal map procedural](backlog/PROCEDURAL-NORMAL-MAPS.md).
+Esta entrega é documental e não inicia implementação, reabre o MVP ou altera o piloto do Drive.
