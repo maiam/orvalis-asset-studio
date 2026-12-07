@@ -29,23 +29,45 @@ export function initStudioShell(): void {
   language.addEventListener("change", () =>
     setLocale(language.value as Locale)
   );
-  for (const panel of ["files", "properties"]) {
-    const button = Dom.getElement<HTMLButtonElement>(`#studio-${panel}-toggle`);
-    const className = `studio-${panel}-collapsed`;
-    const update = () =>
-      button.setAttribute(
+  const compactTouch = matchMedia("(max-width: 640px) and (pointer: coarse)");
+  const panels = ["files", "properties"] as const;
+  const panelClass = (panel: (typeof panels)[number]) =>
+    `studio-${panel}-collapsed`;
+  const setPanelState = () => {
+    for (const panel of panels) {
+      Dom.getElement<HTMLButtonElement>(`#studio-${panel}-toggle`).setAttribute(
         "aria-expanded",
-        String(!document.body.classList.contains(className))
+        String(!document.body.classList.contains(panelClass(panel)))
       );
-    if (panel === "files" && innerWidth < 1100) {
-      document.body.classList.add(className);
     }
-    update();
+  };
+  if (innerWidth < 1100) {
+    document.body.classList.add(panelClass("files"));
+  }
+  const enterCompactTouch = () => {
+    if (compactTouch.matches) {
+      document.body.classList.add(
+        panelClass("files"),
+        panelClass("properties")
+      );
+      setPanelState();
+    }
+  };
+  enterCompactTouch();
+  compactTouch.addEventListener("change", enterCompactTouch);
+  for (const panel of panels) {
+    const button = Dom.getElement<HTMLButtonElement>(`#studio-${panel}-toggle`);
     button.addEventListener("click", () => {
-      document.body.classList.toggle(className);
-      update();
+      const collapsed = document.body.classList.toggle(panelClass(panel));
+      if (compactTouch.matches && !collapsed) {
+        document.body.classList.add(
+          panelClass(panel === "files" ? "properties" : "files")
+        );
+      }
+      setPanelState();
     });
   }
+  setPanelState();
   new ResizeObserver(() => app.drawingController?.requestRelayout_()).observe(
     Dom.getElement<HTMLElement>(".main-column")
   );
