@@ -409,6 +409,26 @@ a {
   }
 }
 
+@media (max-width: 640px) and (pointer: coarse) {
+  .studio-brand > span + span {
+    display: none;
+  }
+  .studio-header {
+    gap: 6px;
+    padding: 0 6px;
+  }
+  .studio-header-actions {
+    gap: 4px;
+  }
+  .studio-header .piskel-name {
+    min-width: 0;
+  }
+  #main-wrapper {
+    --studio-files-width: min(176px, 40vw);
+    --studio-properties-width: min(240px, 43vw);
+  }
+}
+
 .studio-timeline .tile-count.toggled {
   background-color: var(--highlight-color);
 }

@@ -30,3 +30,38 @@
 #current-user-agent {
   color: var(--highlight-color);
 }
+
+.unsupported-browser button.dialog-close {
+  appearance: none;
+  background: none;
+  color: inherit;
+  border: 0;
+  padding: 0;
+  font-family: inherit;
+  font-weight: inherit;
+}
+
+@media (pointer: coarse), (max-width: 640px) {
+  .unsupported-browser .dialog-head {
+    padding-right: 48px;
+  }
+
+  .unsupported-browser button.dialog-close {
+    width: 48px;
+    min-height: 45px;
+    margin-right: 0;
+  }
+}
+
+@media (max-width: 640px), (max-height: 300px) {
+  #dialog-container.unsupported-browser {
+    width: min(600px, calc(100vw - 24px));
+    height: min(260px, calc(100vh - 24px));
+    margin: 0;
+    transform: translate(-50%, -50%);
+  }
+
+  .unsupported-browser .dialog-content {
+    overflow-wrap: anywhere;
+  }
+}
