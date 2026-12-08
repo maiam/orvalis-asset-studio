@@ -58,3 +58,23 @@ passaram pelo verificador. A prancha, os PNGs e o manifesto foram entregues
 para revisão separadamente e não estão no Git. Próxima família sugerida:
 horta e coleta (regador, envelope de sementes, repolho e foice), a confrontar
 com os assets existentes antes de desenhar.
+
+## Catálogo local: piloto no editor
+
+Entrada de teste: `/?sprites=demo` → **Arquivos → Sprites originais (demo)**.
+O lote candidato v2, com o baú redesenhado, está incluído nativamente no
+bundle, sem requisição externa. A busca ignora acentos e encontra nomes e
+categorias. O catálogo funciona sem rede depois que o Studio carrega.
+
+**Abrir no editor** abre um novo desenho em 32×32 com a transparência do
+PNG e o identificador de origem na descrição. Se o desenho atual estiver
+sujo, o Studio pede confirmação; cancelar preserva o desenho. A ação não
+escreve na Biblioteca nem altera a revisão de um asset já aberto. Para
+guardar o sprite editado, usar **Salvar desenho como novo asset**.
+
+O lint valida o manifesto e os seis originais. Os testes de integração
+cobrem a busca, os pixels exatos em modo offline, o cancelamento e a
+navegação por toque em viewport de iPhone. A prévia vai ao Git para
+revisão; não inclui o Atlas, não habilita o catálogo por padrão e não
+altera os manifestos do jogo. Validação em Safari de um iPhone físico e
+abertura por padrão são decisões posteriores.

@@ -11,6 +11,7 @@ import {
 } from "@/studio/storage/GameTexturePackage";
 import { PreviewPanel } from "@/studio/storage/PreviewPanel";
 import { LibraryRepository } from "./Repository";
+import { mountOriginalSpriteCatalog } from "./OriginalSpriteCatalog";
 import { tinyTownSource } from "./TinyTownSource";
 import { tinyTownTiles } from "./TinyTownTiles";
 
@@ -272,6 +273,11 @@ export class LibraryPanel {
       void this.run(() => this.refresh());
     });
     this.dialog.addEventListener("close", () => button.focus());
+    mountOriginalSpriteCatalog((name, category) => {
+      this.opened = undefined;
+      this.name.value = name;
+      this.category.value = category;
+    });
     // The asset belongs to this editing session. Undo/redo and resize rebuild
     // Piskel objects; those resets must not detach the active asset.
   }

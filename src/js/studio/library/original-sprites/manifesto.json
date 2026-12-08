@@ -1,0 +1,62 @@
+[
+  {
+    "id": "lanterna-de-cais",
+    "nome": "Lanterna de cais",
+    "grupo": "Utensílios",
+    "tema_inspiracao": "ship lantern",
+    "origem": "Desenho original para Orvalis; sem pixels do Atlas",
+    "arquivo": "PNGs/lanterna-de-cais.png",
+    "dimensoes": [32, 32],
+    "sha256": "485ebb77e8496483e89649716e76cfa464599eff65b6d5af38790ba3fdfad095"
+  },
+  {
+    "id": "pao-de-viagem",
+    "nome": "Pão de viagem",
+    "grupo": "Comida",
+    "tema_inspiracao": "travel bread",
+    "origem": "Desenho original para Orvalis; sem pixels do Atlas",
+    "arquivo": "PNGs/pao-de-viagem.png",
+    "dimensoes": [32, 32],
+    "sha256": "dea252be6905cffe69b263a4e276ace55f5f7ddc16b833fe20961c50cde67ad1"
+  },
+  {
+    "id": "bau-de-ferragens",
+    "nome": "Baú de ferragens",
+    "grupo": "Mobiliário",
+    "tema_inspiracao": "storage box",
+    "origem": "Desenho original para Orvalis; sem pixels do Atlas",
+    "arquivo": "PNGs/bau-de-ferragens.png",
+    "dimensoes": [32, 32],
+    "sha256": "038955fcfcd62760035695998e24192fda4ce173c3a3f3bc32a3325c1d598de6"
+  },
+  {
+    "id": "bolsa-de-runas",
+    "nome": "Bolsa de runas",
+    "grupo": "Magia",
+    "tema_inspiracao": "rune pouch",
+    "origem": "Desenho original para Orvalis; sem pixels do Atlas",
+    "arquivo": "PNGs/bolsa-de-runas.png",
+    "dimensoes": [32, 32],
+    "sha256": "ebcdb3f6fa753f3c33c33c0c1f3283ec11f137494cc37a2a9ab19e83a4b78b49"
+  },
+  {
+    "id": "tonico-de-orvalho",
+    "nome": "Tônico de orvalho",
+    "grupo": "Alquimia",
+    "tema_inspiracao": "tonic bottle",
+    "origem": "Desenho original para Orvalis; sem pixels do Atlas",
+    "arquivo": "PNGs/tonico-de-orvalho.png",
+    "dimensoes": [32, 32],
+    "sha256": "05f75b593c34a30196c6aab93d7a5517b908d9a258ba6fe7499655631d2c27b4"
+  },
+  {
+    "id": "framboesas-do-vale",
+    "nome": "Framboesas do vale",
+    "grupo": "Coleta",
+    "tema_inspiracao": "raspberry",
+    "origem": "Desenho original para Orvalis; sem pixels do Atlas",
+    "arquivo": "PNGs/framboesas-do-vale.png",
+    "dimensoes": [32, 32],
+    "sha256": "5ee07de228feea862b5ed70d07f7caf7724a0c68473c62c6349f8dca97b36e46"
+  }
+]
