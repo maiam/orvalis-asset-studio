@@ -11,7 +11,13 @@ import { LibraryPanel } from "./library/LibraryPanel";
 import { Dom } from "@/utils/Dom";
 import { app } from "@/app";
 import { Events } from "@/Events";
-import { applyTranslations, getLocale, setLocale, type Locale } from "./I18n";
+import {
+  applyTranslations,
+  getLocale,
+  setLocale,
+  type Locale,
+  localizeText
+} from "./I18n";
 
 export function initStudioShell(): void {
   new LibraryPanel();
@@ -29,7 +35,24 @@ export function initStudioShell(): void {
   language.addEventListener("change", () =>
     setLocale(language.value as Locale)
   );
-  const compactTouch = matchMedia("(max-width: 640px) and (pointer: coarse)");
+  const compactTouch = matchMedia(
+    "(pointer: coarse) and (max-width: 640px), (pointer: coarse) and (max-width: 950px) and (max-height: 540px)"
+  );
+  const timeline = document.querySelector(".studio-timeline");
+  const timelineToggle = document.createElement("button");
+  timelineToggle.type = "button";
+  timelineToggle.className = "studio-button";
+  timelineToggle.id = "studio-mobile-timeline-toggle";
+  timelineToggle.setAttribute("aria-controls", "preview-list-wrapper");
+  localizeText(timelineToggle, "Timeline");
+  timeline?.prepend(timelineToggle);
+  const setTimelineState = (expanded: boolean) => {
+    document.body.classList.toggle("studio-mobile-timeline-open", expanded);
+    timelineToggle.setAttribute("aria-expanded", String(expanded));
+  };
+  timelineToggle.addEventListener("click", () => {
+    setTimelineState(timelineToggle.getAttribute("aria-expanded") !== "true");
+  });
   const panels = ["files", "properties"] as const;
   const panelClass = (panel: (typeof panels)[number]) =>
     `studio-${panel}-collapsed`;
@@ -45,13 +68,18 @@ export function initStudioShell(): void {
     document.body.classList.add(panelClass("files"));
   }
   const enterCompactTouch = () => {
+    document.body.classList.toggle(
+      "studio-compact-touch",
+      compactTouch.matches
+    );
+    setTimelineState(false);
     if (compactTouch.matches) {
       document.body.classList.add(
         panelClass("files"),
         panelClass("properties")
       );
-      setPanelState();
     }
+    setPanelState();
   };
   enterCompactTouch();
   compactTouch.addEventListener("change", enterCompactTouch);
