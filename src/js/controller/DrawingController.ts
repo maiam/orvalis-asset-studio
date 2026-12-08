@@ -19,9 +19,6 @@ import type { PublicPiskelController } from "./piskel/PublicPiskelController";
 const computedLineheightForScrollEvents =
   parseFloat(getComputedStyle(document.documentElement).lineHeight) || 16;
 
-/** Touch events go through the same handlers as mouse events. */
-type DrawingEvent = MouseEvent & { changedTouches?: TouchList };
-
 export class DrawingController {
   piskelController: PublicPiskelController;
   dragHandler: DragHandler;
@@ -41,6 +38,7 @@ export class DrawingController {
   _clientX: number | undefined;
   _clientY: number | undefined;
   flashColorPickerTimer: number | undefined;
+  private drawingTouchId: number | undefined;
 
   constructor(
     piskelController: PublicPiskelController,
@@ -171,9 +169,20 @@ export class DrawingController {
     window.addEventListener("mouseup", this.onMouseup_.bind(this));
     window.addEventListener("mousemove", this.onMousemove_.bind(this));
     window.addEventListener("keyup", this.onKeyup_.bind(this));
-    window.addEventListener("touchstart", this.onTouchstart_.bind(this));
-    window.addEventListener("touchmove", this.onTouchmove_.bind(this));
+    // Only a touch that starts on the canvas can control a drawing gesture.
+    // Let dialog and toolbar taps keep their native click and scroll behavior.
+    this.container.addEventListener(
+      "touchstart",
+      this.onTouchstart_.bind(this),
+      {
+        passive: false
+      }
+    );
+    window.addEventListener("touchmove", this.onTouchmove_.bind(this), {
+      passive: false
+    });
     window.addEventListener("touchend", this.onTouchend_.bind(this));
+    window.addEventListener("touchcancel", this.onTouchend_.bind(this));
 
     // Deactivate right click:
     document.body.addEventListener(
@@ -231,32 +240,69 @@ export class DrawingController {
     $.publish(Events.ZOOM_CHANGED);
   }
 
-  onTouchstart_(event: Event): void {
-    this.onMousedown_(event as DrawingEvent);
+  private getDrawingTouch(event: TouchEvent): Touch | undefined {
+    return Array.from(event.changedTouches).find(
+      ({ identifier }) => identifier === this.drawingTouchId
+    );
   }
 
-  onTouchmove_(event: Event): void {
-    this.onMousemove_(event as DrawingEvent);
-    event.preventDefault();
+  private touchMouseEvent(
+    type: "mousedown" | "mousemove" | "mouseup",
+    event: TouchEvent,
+    touch: Touch
+  ): MouseEvent {
+    // Feed the tool controller a primary-button gesture, not a second DOM click.
+    return new MouseEvent(type, {
+      clientX: touch.clientX,
+      clientY: touch.clientY,
+      button: Constants.LEFT_BUTTON,
+      buttons: type === "mouseup" ? 0 : 1,
+      altKey: event.altKey,
+      ctrlKey: event.ctrlKey,
+      metaKey: event.metaKey,
+      shiftKey: event.shiftKey
+    });
   }
 
-  onTouchend_(event: Event): void {
-    this.onMouseup_(event as DrawingEvent);
+  onTouchstart_(event: TouchEvent): void {
+    const touch = event.changedTouches[0];
+    if (!touch || this.isClicked || event.touches.length !== 1) {
+      return;
+    }
+    this.drawingTouchId = touch.identifier;
+    if (event.cancelable) {
+      event.preventDefault();
+    }
+    this.onMousedown_(this.touchMouseEvent("mousedown", event, touch));
+  }
+
+  onTouchmove_(event: TouchEvent): void {
+    const touch = this.getDrawingTouch(event);
+    if (!touch) {
+      return;
+    }
+    if (event.cancelable) {
+      event.preventDefault();
+    }
+    this.onMousemove_(this.touchMouseEvent("mousemove", event, touch));
+  }
+
+  onTouchend_(event: TouchEvent): void {
+    const touch = this.getDrawingTouch(event);
+    if (!touch) {
+      return;
+    }
+    this.drawingTouchId = undefined;
+    this.onMouseup_(this.touchMouseEvent("mouseup", event, touch));
   }
 
   /**
    * @private
    */
-  onMousedown_(event: DrawingEvent): void {
+  onMousedown_(event: MouseEvent): void {
     $.publish(Events.MOUSE_EVENT, [event, this]);
     const frame = this.piskelController.getCurrentFrame();
-    let coords = this.getSpriteCoordinates(event.clientX, event.clientY);
-    if (event.changedTouches && event.changedTouches[0]) {
-      coords = this.getSpriteCoordinates(
-        event.changedTouches[0].clientX,
-        event.changedTouches[0].clientY
-      );
-    }
+    const coords = this.getSpriteCoordinates(event.clientX, event.clientY);
 
     this.isClicked = true;
 
@@ -290,13 +336,9 @@ export class DrawingController {
   /**
    * @private
    */
-  onMousemove_(event: DrawingEvent): void {
+  onMousemove_(event: MouseEvent): void {
     this._clientX = event.clientX;
     this._clientY = event.clientY;
-    if (event.changedTouches && event.changedTouches[0]) {
-      this._clientX = event.changedTouches[0].clientX;
-      this._clientY = event.changedTouches[0].clientY;
-    }
 
     const currentTime = new Date().getTime();
     // Throttling of the mousemove event:
@@ -450,18 +492,12 @@ export class DrawingController {
   /**
    * @private
    */
-  onMouseup_(event: DrawingEvent): void {
+  onMouseup_(event: MouseEvent): void {
     if (!this.isClicked) {
       return;
     }
 
-    let coords = this.getSpriteCoordinates(event.clientX, event.clientY);
-    if (event.changedTouches && event.changedTouches[0]) {
-      coords = this.getSpriteCoordinates(
-        event.changedTouches[0].clientX,
-        event.changedTouches[0].clientY
-      );
-    }
+    const coords = this.getSpriteCoordinates(event.clientX, event.clientY);
 
     // A mouse button was clicked on the drawing canvas before this mouseup event,
     // the user was probably drawing on the canvas.

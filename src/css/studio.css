@@ -409,6 +409,26 @@ a {
   }
 }
 
+@media (max-width: 640px) and (pointer: coarse) {
+  .studio-brand > span + span {
+    display: none;
+  }
+  .studio-header {
+    gap: 6px;
+    padding: 0 6px;
+  }
+  .studio-header-actions {
+    gap: 4px;
+  }
+  .studio-header .piskel-name {
+    min-width: 0;
+  }
+  #main-wrapper {
+    --studio-files-width: min(176px, 40vw);
+    --studio-properties-width: min(240px, 43vw);
+  }
+}
+
 .studio-timeline .tile-count.toggled {
   background-color: var(--highlight-color);
 }
@@ -735,6 +755,17 @@ body .color-picker-slider input[type="range"] {
 }
 .studio-procedural input {
   width: 125px;
+}
+.studio-procedural .procedural-normal-enabled {
+  width: auto;
+  min-width: 24px;
+  min-height: 24px;
+}
+.procedural-preview .procedural-normal-preview {
+  display: block;
+  width: 128px;
+  height: 128px;
+  margin: 0 auto 8px;
 }
 .studio-procedural select {
   min-width: 120px;

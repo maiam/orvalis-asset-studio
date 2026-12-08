@@ -1,3 +1,8 @@
+import {
+  normalMapV1,
+  validateNormalStrength,
+  type NormalMap
+} from "./NormalMap";
 import { normalizeRecipe, type Recipe } from "./Recipe";
 // v1 contract: uint32 LCG, integer coordinate mixing and row-major consumption.
 export function randomStream(seed: number): () => number {
@@ -65,14 +70,23 @@ function field(r: Recipe, x: number, y: number): number {
         : mix(coarse, noise(r.seed, x, y, 113), 50);
   }
 }
-export function generateTexture(input: unknown): {
+export function generateTexture(
+  input: unknown,
+  normalStrength?: number
+): {
   recipe: Recipe;
   rgba: Uint8Array;
+  normalMap?: NormalMap;
 } {
   const r = normalizeRecipe(input),
     size = r.size,
     rgba = new Uint8Array(size * size * 4),
     next = randomStream(r.seed);
+  if (normalStrength !== undefined) {
+    validateNormalStrength(r, normalStrength);
+  }
+  const heights =
+    normalStrength === undefined ? undefined : new Uint8Array(size * size);
   const colors = r.palette
     .filter((c) => c.slice(7) !== "00")
     .map((c) => [1, 3, 5, 7].map((i) => parseInt(c.slice(i, i + 2), 16)));
@@ -116,11 +130,20 @@ export function generateTexture(input: unknown): {
     for (let x = 0; x < size; x++) {
       const index = y * size + x,
         grain = next() >>> 24;
+      const structure = field(r, x, y);
+      if (heights) {
+        // Share the recipe's material signal, not palette colors or random color grain.
+        heights[index] =
+          r.material === "sand"
+            ? Math.floor((structure * 18) / 100)
+            : r.geometry === "material"
+              ? mix(structure, noise(r.seed, x, y, 173), 23)
+              : structure;
+      }
       const value =
         128 +
         Math.floor(
-          ((mix(field(r, x, y), grain, r.distribution) - 128) * r.intensity) /
-            100
+          ((mix(structure, grain, r.distribution) - 128) * r.intensity) / 100
         );
       if (visible[index]) {
         rgba.set(
@@ -134,6 +157,13 @@ export function generateTexture(input: unknown): {
         );
       }
     }
+  }
+  if (heights && normalStrength !== undefined) {
+    return {
+      recipe: r,
+      rgba,
+      normalMap: normalMapV1(size, heights, rgba, normalStrength)
+    };
   }
   return { recipe: r, rgba };
 }
