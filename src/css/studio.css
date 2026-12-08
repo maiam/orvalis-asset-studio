@@ -1096,3 +1096,47 @@ body .color-picker-slider input[type="range"] {
 #library-storage-preview [data-preview-action="conflict"] > span {
   font-weight: bold;
 }
+
+.original-sprites-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 158px), 1fr));
+  gap: 10px;
+}
+
+.original-sprite-card {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  text-align: center;
+  min-width: 0;
+  border: 1px solid #47535b;
+  border-radius: 8px;
+  padding: 12px 6px;
+  background: #192229;
+}
+
+.original-sprite-card img {
+  image-rendering: pixelated;
+  background: #24323b;
+  border-radius: 6px;
+}
+
+.original-sprite-card h3 {
+  font-size: 14px;
+}
+
+.original-sprite-card p {
+  margin: 4px 0;
+}
+
+.original-sprite-card .studio-button {
+  min-height: 44px;
+}
+
+#original-sprites-search {
+  min-height: 36px;
+}
+
+#original-sprites-dialog[aria-busy="true"] .original-sprite-card button {
+  cursor: progress;
+}
