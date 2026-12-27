@@ -405,3 +405,14 @@ Ver [DRIVE-PILOT.md](phases/09-storage-integrations/DRIVE-PILOT.md).
 O ensaio por transporte injetado não comprova OAuth ou Drive reais. Próximo:
 autorizar pasta privada de teste e preparar o cliente OAuth Web do Studio
 para a primeira execução com arquivo fictício. GitHub real não iniciado.
+
+## Manutenção de segurança: ws e flatted (2026-12-27)
+
+A pedido do Pedro, para tirar as 6 falhas altas que a Hostinger lista no site
+(ws 8.23.0 e flatted 3.4.4, ambas dependências de teste via Vitest), o
+lockfile passou para ws 8.23.4 e flatted 3.6.1, dentro das faixas que o
+Vitest 5.1.0 já aceita. Nenhuma dependência nova nem mudança em `package.json`,
+código, workflow ou publicação. Lockfile gerado com npm 11 (mantém os campos
+`libc`). Local: lint PASS (8 avisos herdados) e `npm audit` 0; unitários e e2e
+ficam com a CI da PR (o navegador do Playwright não está neste ambiente).
+Não abre nem fecha fase do roteiro.
